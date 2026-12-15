@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bone",
+    {
+      "id": "#c:bones",
+      "required": false
+    },
+    {
+      "id": "#forge:bones",
+      "required": false
+    }
+  ]
+}

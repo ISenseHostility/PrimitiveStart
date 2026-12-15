@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "primitivestart:item/reinforced_bone_pickaxe"
+  }
+}

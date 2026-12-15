@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "##",
+    "##"
+  ],
+  "key": {
+    "C": {
+      "tag": "primitivestart:copper_ingots"
+    },
+    "#": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "minecraft:smithing_table"
+  }
+}

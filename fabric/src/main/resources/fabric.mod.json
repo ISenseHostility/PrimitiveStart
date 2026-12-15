@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/primitive-start",
+    "sources": "https://github.com/ISenseHostility/PrimitiveStart",
+    "issues": "https://github.com/ISenseHostility/PrimitiveStart/issues"
+  },
+  "license": "${license}",
+  "icon": "${mod_id}.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "tech.jarno.primitivestart.fabric.FabricPrimitiveStart"
+    ],
+    "client": [
+      "tech.jarno.primitivestart.fabric.client.FabricPrimitiveStartClient"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "${fabric_loader_version_range}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "balm": "${balm_fabric_version_range}"
+  }
+}
