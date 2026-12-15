@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tech.jarno.primitivestart.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemPredicateMixin",
+    "PlayerInteractOnMixin",
+    "ShearsBlockCheckMixin",
+    "ShearsCheckMixin",
+    "TripWireBlockMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

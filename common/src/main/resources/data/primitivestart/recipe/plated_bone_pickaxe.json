@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "primitivestart:plating_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "primitivestart:reinforced_bone_pickaxe"
+  },
+  "addition": {
+    "tag": "primitivestart:gold_ingots"
+  },
+  "result": {
+    "id": "primitivestart:plated_bone_pickaxe"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "primitivestart:sticks"
+    }
+  },
+  "result": {
+    "id": "primitivestart:improvised_planks"
+  }
+}
