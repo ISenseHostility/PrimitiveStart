@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "minecraft:raw_gold"
+    "minecraft:raw_gold",
+    {
+      "id": "#c:raw_materials/gold",
+      "required": false
+    },
+    {
+      "id": "#forge:raw_materials/gold",
+      "required": false
+    }
   ]
 }

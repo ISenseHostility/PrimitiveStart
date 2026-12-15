@@ -78,8 +78,9 @@ public final class ModEvents {
     }
 
     /**
-     * Shears on a chicken pluck a feather. Called from the Forge/NeoForge EntityInteract event and from a Fabric mixin on
-     * Player#interactOn (the same place Forge fires its event), because Balm has no common event for it.
+     * Shears (or anything in {@code #primitivestart:feather_plucker}) on a chicken pluck a feather. Called from the
+     * Forge/NeoForge EntityInteract event and from a Fabric mixin on Player#interactOn (the same place Forge fires its
+     * event), because Balm has no common event for it.
      *
      * @return a consuming result when the interaction was handled, otherwise {@link InteractionResult#PASS}
      */
@@ -89,7 +90,7 @@ public final class ModEvents {
         }
 
         ItemStack stack = player.getItemInHand(hand);
-        if (!(stack.getItem() instanceof ShearsItem) || !chicken.isAlive() || chicken.hurtTime > 0) {
+        if (!isFeatherPlucker(stack) || !chicken.isAlive() || chicken.hurtTime > 0) {
             return InteractionResult.PASS;
         }
 
@@ -104,6 +105,11 @@ public final class ModEvents {
         }
 
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    /** Any shears, plus whatever is in {@code #primitivestart:feather_plucker}. */
+    private static boolean isFeatherPlucker(ItemStack stack) {
+        return stack.getItem() instanceof ShearsItem || stack.is(ModTags.FEATHER_PLUCKERS);
     }
 
     public static Item getItemFromId(String itemId) {

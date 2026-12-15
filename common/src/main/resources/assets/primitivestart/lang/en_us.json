@@ -40,5 +40,7 @@
   "tag.item.primitivestart.raw_golds": "Raw Golds",
   "tag.item.primitivestart.copper_ingots": "Copper Ingots",
   "tag.item.primitivestart.gold_ingots": "Gold Ingots",
+  "tag.item.primitivestart.feather_plucker": "Feather Pluckers",
+  "tag.item.primitivestart.feathers": "Feathers",
   "itemGroup.primitivestart.primitivestart": "Primitive Start"
 }

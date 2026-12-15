@@ -14,7 +14,7 @@
       "tag": "primitivestart:sticks"
     },
     "z": {
-      "item": "minecraft:feather"
+      "tag": "primitivestart:feathers"
     }
   },
   "result": {
