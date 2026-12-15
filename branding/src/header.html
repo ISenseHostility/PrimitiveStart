@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: section header</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 160px; }
+  .title { position: absolute; left: 200px; top: 26px; }
+  .wordmark { font-size: 100px; --o: 6px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back"></span>
+      <span class="front"><i class="bone"></i></span>
+    </div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, dither, draw, compose, outline, S, frame, scaled, rng, texture, ready, param } = PX;
+  const W = 200, H = 20, SCALE = 8;
+  const title = param('title', 'Section');
+  const iconName = param('icon', 'star');
+  document.querySelector('.back').textContent = title;
+  document.querySelector('.front i').textContent = title;
+
+  Promise.all([document.fonts.ready, texture('item/bone_pickaxe')]).then(([, pickaxe]) => paint(pickaxe))
+    .catch((e) => console.error(e.message));
+
+  function paint(pickaxe) {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t2]);
+    const inside = frame(c, W, H, 3, C.ink, null);
+
+    // Bevel: light from above on the top edge, shadow at the bottom.
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.t6); px(c, x, H - 2, C.t1); }
+
+    // A slice of the ground slides in from the right: grass, dirt, then stone
+    // with copper, iron and gold the deeper you dig.
+    const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
+    const rand = rng(title.length * 13 + 7);
+    const ores = [];
+    for (let x = titleEnd + 20; x < W - 22; x += 7 + Math.floor(rand() * 7)) {
+      const y = 9 + Math.floor(rand() * 6);
+      const kind = y < 11 ? 'copper' : y < 13 ? 'iron' : 'gold';
+      ores.push([x, y, kind]);
+    }
+    const ORE = {
+      copper: [C.copperLight, C.copper, C.patina],
+      iron: ['#f4dcc8', C.iron, C.ironDark],
+      gold: [C.goldLight, C.gold, C.goldDark],
+    };
+    const layer = (x, y) => {
+      if (y === 3) return (x % 5 === 2) ? C.leaf : C.leafLight;
+      if (y === 4) return (x % 3 === 0) ? C.leafDark : C.leaf;
+      if (y === 5) return (x % 4 === 1) ? C.leafDark : C.e5;
+      if (y < 8) return dither(x, y, 0.35, C.e5, C.e6);
+      if (y === 8) return dither(x, y, 0.5, C.e4, C.s4);
+      for (const [ox, oy, kind] of ores) {
+        const [l, f, d] = ORE[kind];
+        if (x === ox && y === oy) return l;
+        if ((x === ox + 1 && y === oy) || (x === ox && y === oy + 1)) return f;
+        if (x === ox + 1 && y === oy + 1) return d;
+      }
+      return ((x * 7 + y * 13) % 9 === 0) ? C.s3 : ((x * 3 + y * 5) % 11 === 0 ? C.s6 : (y > 13 ? C.s4 : C.s5));
+    };
+    for (let y = 3; y < H - 3; y++) {
+      for (let x = titleEnd; x < W - 2; x++) {
+        const t = Math.min(1, (x - titleEnd) / 36);
+        if (!inside(x, y) || !dither(x, y, t, false, true)) continue;
+        px(c, x, y, layer(x, y));
+      }
+    }
+    for (let x = titleEnd; x < W - 2; x++) {
+      const t = Math.min(1, (x - titleEnd) / 36);
+      if (dither(x, 2, t, false, true)) px(c, x, 2, C.ink);
+      if (dither(x, H - 3, t, false, true)) px(c, x, H - 3, C.ink);
+    }
+    // A bone buried in the dirt at the end.
+    draw(c, S.boneFlat(11), W - 19, 6);
+
+    // Icon slot on the left.
+    const icons = {
+      bone: () => S.bone(13),
+      star: () => S.star(),
+      campfire: () => S.campfire(),
+      pickaxe: () => outline(pickaxe),
+      table: () => S.craftingTable(),
+      gear: () => S.gear(15),
+      puzzle: () => S.puzzle(),
+      question: () => S.question(),
+      hammer: () => S.hammer(),
+      bubble: () => S.bubble(),
+      scroll: () => S.scroll(),
+      arrow: () => {
+        const a = S.arrow(), t = S.tray();
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+      },
+    };
+    const spr = icons[iconName]();
+    const slot = { x: 3, y: 1, w: 18, h: 18 };
+    glow(c, slot.x + slot.w / 2, slot.y + slot.h / 2, 11, [C.t4, C.t5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.floor((slot.h - spr.h) / 2));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }
+</script>
+</body>
+</html>

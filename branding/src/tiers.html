@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: tool tiers</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; }
+  .label, .how { position: absolute; display: flex; flex-direction: column; gap: 6px; }
+  .label { left: 44px; }
+  .label b, .how b {
+    font: 48px/0.8 'Jersey 10', sans-serif; font-weight: normal; color: var(--bone);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink),
+      4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 0 8px 0 var(--ink);
+  }
+  .how b { font-size: 40px; }
+  .label span, .how span { font: 700 15px/1 'Silkscreen', monospace; letter-spacing: 2px; margin-top: 6px; }
+  .label span { color: var(--patina-light); }
+  .how span { color: var(--bone-dim); }
+  .label.bone b { color: var(--bone); }
+  .label.reinforced b { color: var(--copper-light); }
+  .label.plated b { color: var(--gold-light); }
+</style>
+</head>
+<body>
+<div id="art"><div class="layer" id="labels"></div></div>
+<script>
+  const { C, canvas, px, rect, vGradient, draw, S, frame, scaled, textures, ready } = PX;
+  const SCALE = 4, W = 400, ROW = 26, SLOT = 21, X0 = 100, HOW = 256;
+
+  const TOOLS = ['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'shears', 'arrow'];
+  const TIERS = [
+    { key: 'bone', name: 'Bone', caption: 'Like wood · 95 uses', prefix: 'bone_', accent: C.bone,
+      how: ['bone', 'stick'], where: 'Crafting Table', what: 'Bones and sticks' },
+    { key: 'reinforced', name: 'Reinforced', caption: 'Mines iron · 190 uses', prefix: 'reinforced_bone_', accent: C.copper,
+      how: ['item/reinforcement_upgrade_smithing_template', 'rawCopper'], where: 'Smithing Table', what: 'Template + raw copper' },
+    { key: 'plated', name: 'Plated', caption: 'Like iron · 200 uses', prefix: 'plated_bone_', accent: C.gold,
+      how: ['item/plating_upgrade_smithing_template', 'ingot'], where: 'Smithing Table', what: 'Template + gold ingot' },
+  ];
+  const H = TIERS.length * ROW + 8;
+  document.getElementById('art').style.height = H * SCALE + 'px';
+
+  const names = TIERS.flatMap((t) => TOOLS.map((tool) => 'item/' + t.prefix + tool))
+    .concat(['item/reinforcement_upgrade_smithing_template', 'item/plating_upgrade_smithing_template']);
+
+  textures(names).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+
+    vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t3, C.t2]);
+    const inside = frame(c, W, H, 4, C.ink, null);
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.t6); px(c, x, H - 2, C.t1); }
+
+    // An inventory-style slot with something in it.
+    const slot = (sx, sy, spr) => {
+      rect(c, sx, sy, 20, 20, C.t1);
+      rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
+      rect(c, sx + 1, sy + 19, 19, 1, C.t5); rect(c, sx + 19, sy + 1, 1, 19, C.t5);
+      if (spr) draw(c, spr, sx + 2 + Math.floor((16 - spr.w) / 2), sy + 2 + Math.floor((16 - spr.h) / 2));
+    };
+    const custom = { bone: () => S.bone(13), stick: () => S.stick(), rawCopper: () => S.rawCopper(), ingot: () => S.ingot() };
+
+    TIERS.forEach((tier, r) => {
+      const y0 = 4 + r * ROW;
+      if (r > 0) for (let x = 2; x < W - 2; x++) { px(c, x, y0 - 1, C.t1); px(c, x, y0, C.t5); }
+
+      // A coloured notch marks the tier.
+      for (let y = y0 + 4; y < y0 + ROW - 4; y++) { px(c, 4, y, C.ink); px(c, 5, y, tier.accent); px(c, 6, y, tier.accent); px(c, 7, y, C.ink); }
+      px(c, 5, y0 + 3, C.ink); px(c, 6, y0 + 3, C.ink); px(c, 5, y0 + ROW - 4, C.ink); px(c, 6, y0 + ROW - 4, C.ink);
+
+      TOOLS.forEach((tool, i) => slot(X0 + i * SLOT, y0 + 3, tex['item/' + tier.prefix + tool]));
+
+      // How you get there: two slots and a plus.
+      const [a, b] = tier.how.map((h) => (custom[h] ? custom[h]() : tex[h]));
+      slot(HOW, y0 + 3, a);
+      draw(c, S.plus(), HOW + 22, y0 + 3 + 6);
+      slot(HOW + 32, y0 + 3, b);
+
+      const label = document.createElement('div');
+      label.className = 'label ' + tier.key;
+      label.style.top = (y0 + 7) * SCALE + 'px';
+      label.innerHTML = `<b>${tier.name}</b><span>${tier.caption}</span>`;
+      document.getElementById('labels').appendChild(label);
+
+      const how = document.createElement('div');
+      how.className = 'how';
+      how.style.left = (HOW + 58) * SCALE + 'px';
+      how.style.top = (y0 + 8) * SCALE + 'px';
+      how.innerHTML = `<b>${tier.where}</b><span>${tier.what}</span>`;
+      document.getElementById('labels').appendChild(how);
+    });
+    // Divider between the tools and the recipe.
+    for (let y = 3; y < H - 3; y++) { px(c, HOW - 6, y, C.t1); px(c, HOW - 5, y, C.t5); }
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: footer</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 208px; }
+  .center { position: absolute; left: 0; width: 1600px; top: 30px; text-align: center; }
+  .wordmark { font-size: 96px; --o: 6px; }
+  .sub {
+    position: absolute; left: 0; width: 1600px; top: 130px; text-align: center;
+    font: 500 28px/1 'Pixelify Sans', sans-serif; color: var(--bone-dim);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink);
+  }
+  .sub b { color: var(--copper-light); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="center"><div class="wordmark">
+      <span class="back">Happy hunting</span>
+      <span class="front"><i class="bone">Happy</i> <i class="copper">hunting</i></span>
+    </div></div>
+    <div class="sub">Psst: skeletons are <b>full</b> of bones.</div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, outline, S, frame, scaled, grain, heights, textures, ready } = PX;
+  const W = 200, H = 26, SCALE = 8;
+
+  textures(['item/bone_pickaxe', 'item/bone_sword']).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    const floor = heights(W, 5, 23, 1, 1, [[150, 198, 23], [1, 40, 23]]);
+    vGradient(c, 0, 0, W, H, [C.t1, C.t2, C.t3, C.t4]);
+    const inside = frame(c, W, H, 3, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+    const rock = (x, y) => inner(x, y) && y < floor[x];
+    grain(c, 1, 1, W - 2, H - 2, 12, 0.03, [C.t1, C.t4], rock);
+
+    // A small fire on the right, warming the rock around it.
+    glow(c, 176, 18, 22, [C.t3, '#2b3a2c', '#47402d', '#6a4a31'], rock, 0.8);
+    for (let x = 1; x < W - 1; x++) {
+      for (let y = floor[x]; y < H - 1; y++) {
+        if (!inner(x, y)) continue;
+        const lit = Math.abs(x - 176) < 16;
+        px(c, x, y, y === floor[x] ? (lit ? '#b0703f' : C.e5) : (y === floor[x] + 1 ? C.e3 : C.e1));
+      }
+    }
+    draw(c, S.campfire(), 168, 23 - 14);
+    draw(c, S.boneFlat(10), 186, 23 - 5);
+    [[175, 6, C.flameHot], [179, 3, C.flame], [171, 4, C.ember]].forEach(([x, y, col]) => px(c, x, y, col));
+
+    // Tools left by the wall on the left.
+    draw(c, outline(tex['item/bone_sword']), 6, 23 - 17);
+    draw(c, outline(tex['item/bone_pickaxe']), 20, 23 - 17);
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

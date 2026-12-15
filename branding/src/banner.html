@@ -1,0 +1,213 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: banner</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 512px; }
+  .title { position: absolute; left: 576px; top: 56px; }
+  .wordmark { font-size: 156px; --o: 8px; }
+  .tagline {
+    position: absolute; left: 584px; top: 246px;
+    font: 500 34px/1.3 'Pixelify Sans', sans-serif;
+    color: var(--bone);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink);
+  }
+  .tagline b { color: var(--copper-light); font-weight: 500; }
+  .chips { position: absolute; left: 584px; top: 362px; display: flex; gap: 16px; }
+  .chip { font-size: 22px; background: #133029; box-shadow: inset 0 4px 0 #24594d, 0 4px 0 var(--ink); }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back">Primitive Start</span>
+      <span class="front"><i class="bone">Primitive</i> <i class="copper">Start</i></span>
+    </div>
+    <div class="tagline">Punching trees? Not any more.<br><b>Bones first, then copper, then gold!</b></div>
+    <div class="chips"><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">NeoForge</span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, sprite, outline, S, frame, scaled, heights, tree, grain, rng, dither, textures, ready } = PX;
+  const W = 200, H = 64, SCALE = 8;
+
+  textures(['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe']).then((tex) => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+
+    // Floor: blocky, flat where the camp and the log are.
+    const floor = heights(W, 17, 55, 2, 1, [[1, 70, 55], [146, 199, 54]]);
+    const wall = (x, y) => y < floor[x];
+
+    // The cave mouth on the right: a ragged opening onto a sunny day.
+    const mouth = { x: 202, y: 32, rx: 26, ry: 28 };
+    const jag = heights(H, 8, 0, 2, 1).map((v) => v * 0.035);
+    const inMouth = (x, y) => y >= 0 && y < H && y < 55 &&
+      Math.hypot((x + 0.5 - mouth.x) / mouth.rx, (y + 0.5 - mouth.y) / mouth.ry) <= 1 + jag[y];
+
+    // The cave wall: teal shadows, darkest up by the ceiling.
+    vGradient(c, 0, 0, W, H, [C.t0, C.t1, C.t2, C.t3, C.t3, C.t4]);
+    const inside = frame(c, W, H, 4, C.ink, null);
+    const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+    const rock = (x, y) => inner(x, y) && wall(x, y) && !inMouth(x, y);
+    grain(c, 1, 1, W - 2, H - 2, 9, 0.03, [C.t1, C.t4], rock);
+    // Cracks, kept away from the text.
+    const crand = rng(77);
+    for (let k = 0; k < 30; k++) {
+      let x = 2 + Math.floor(crand() * (W - 4)), y = 3 + Math.floor(crand() * 48);
+      if (x > 66 && x < 178 && y > 4 && y < 52) continue;
+      for (let i = 0; i < 3 + Math.floor(crand() * 4); i++) {
+        if (rock(x, y) && rock(x, y + 1)) { px(c, x, y, C.t1); px(c, x, y + 1, C.t4); }
+        x += crand() < 0.5 ? 1 : -1; y += crand() < 0.6 ? 1 : 0;
+      }
+    }
+
+    // Firelight on the wall around the camp.
+    const fire = { x: 46, y: 45 };
+    glow(c, fire.x, fire.y, 36, [C.t3, '#2b3a2c', '#47402d', '#6a4a31', '#8b5634'], rock, 0.85);
+
+    // Stalactites, lit on the side facing the fire.
+    const stalactite = (x, len, w) => {
+      const rows = [];
+      for (let j = 0; j < len; j++) {
+        const half = Math.max(0, Math.round((w / 2) * (1 - j / len)));
+        rows.push('.'.repeat(Math.floor(w / 2) - half + 0) + '#'.repeat(half * 2 + 1) + '.'.repeat(Math.floor(w / 2) - half + 0));
+      }
+      const spr = PX.mask(rows, { fill: C.t3, light: C.t5, dark: C.t2, outline: C.t0 });
+      draw(c, spr, x - Math.floor(spr.w / 2), -1);
+    };
+    [[6, 7, 4], [14, 4, 2], [27, 5, 2], [64, 8, 4], [72, 4, 2], [146, 6, 4], [158, 9, 4], [167, 4, 2]]
+      .forEach(([x, len, w]) => stalactite(x, len, w));
+
+    // A cave painting: a hunter after something with plenty of bones in it.
+    const paint = (rows, x0, y0, seed) => {
+      const rand = rng(seed);
+      rows.forEach((r, j) => [...r].forEach((ch, i) => {
+        if (ch === '.' || rand() < 0.12) return;
+        px(c, x0 + i, y0 + j, rand() < 0.3 ? C.ochreDark : C.ochre);
+      }));
+    };
+    paint([
+      '..........o',
+      '..oo.....o.',
+      '..oo....o..',
+      '...o...o...',
+      '.ooooooo...',
+      'o..o..o....',
+      '...o.......',
+      '..o.o......',
+      '.o...o.....',
+      'o.....o....',
+    ], 18, 12, 3);
+    paint([
+      'o.o..........',
+      '.oooooooooo..',
+      'ooooooooooooo',
+      '.ooooooooooo.',
+      '..oooooooooo.',
+      '..o.o...o.o..',
+      '..o.o...o.o..',
+    ], 33, 15, 5);
+    paint(['o.o.o.o', 'o.o.o.o', 'o.o.o.o', 'o.o.o.o'], 52, 13, 9); // tally marks: days survived
+
+    // Outside: sky, far hills, grass and trees.
+    const skyStops = [C.sky0, C.sky1, C.sky2, C.sky3, C.sky4];
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 140; x < W - 1; x++) {
+        if (!inMouth(x, y) || !inner(x, y)) continue;
+        const f = Math.max(0, Math.min(0.999, (y - 4) / 42)) * (skyStops.length - 1);
+        const i = Math.floor(f);
+        px(c, x, y, dither(x, y, f - i, skyStops[i], skyStops[Math.min(i + 1, skyStops.length - 1)]));
+      }
+    }
+    const hills = heights(W, 5, 45, 2, 1);
+    for (let x = 160; x < W - 1; x++) {
+      for (let y = hills[x]; y < 55; y++) if (inMouth(x, y)) px(c, x, y, y === hills[x] ? '#a9cf98' : C.hill);
+      for (let y = 50; y < 55; y++) if (inMouth(x, y)) px(c, x, y, y === 50 ? C.leafLight : (y === 51 ? C.leaf : C.leafDark));
+    }
+    // A few white clouds.
+    [[186, 12, 7], [194, 18, 5]].forEach(([x, y, w]) => {
+      for (let i = 0; i < w; i++) { if (inMouth(x + i, y)) px(c, x + i, y, C.white); if (i > 1 && i < w - 1 && inMouth(x + i, y - 1)) px(c, x + i, y - 1, C.white); }
+    });
+    tree(c, 192, 50, 9, { trunk: C.woodDark, trunkDark: C.woodDeep, leaf: C.leaf, leafLight: C.leafLight, leafDark: C.leafDark }, 4);
+    tree(c, 182, 50, 4, { trunk: C.woodDark, leaf: C.leafDark, leafLight: C.leaf, leafDark: C.leafDeep }, 9);
+    // Rocky rim around the opening, lit by the day outside.
+    const n4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 140; x < W - 1; x++) {
+        if (inMouth(x, y) || !inner(x, y) || !wall(x, y)) continue;
+        if (n4.some(([i, j]) => inMouth(x + i, y + j))) px(c, x, y, C.ink);
+        else if (n4.some(([i, j]) => inMouth(x + 2 * i, y + 2 * j))) px(c, x, y, C.t8);
+        else if (n4.some(([i, j]) => inMouth(x + 3 * i, y + 3 * j))) px(c, x, y, C.t6);
+        else if (n4.some(([i, j]) => inMouth(x + 4 * i, y + 4 * j)) && (x + y) % 2) px(c, x, y, C.t5);
+      }
+    }
+
+    // Cave floor: dirt, lit by the fire on the left and by daylight on the right.
+    for (let x = 1; x < W - 1; x++) {
+      for (let y = floor[x]; y < H - 1; y++) {
+        if (!inner(x, y) || inMouth(x, y)) continue;
+        let col = y === floor[x] ? C.e5 : (y === floor[x] + 1 ? C.e3 : (y < floor[x] + 4 ? C.e2 : C.e1));
+        const dFire = Math.abs(x - fire.x);
+        if (y === floor[x] && dFire < 34) col = dFire < 18 ? '#b0703f' : dither(x, y, (34 - dFire) / 16, C.e5, '#b0703f');
+        if (y === floor[x] && x > 166) col = dither(x, y, (x - 166) / 8, C.e5, '#9fb59a');
+        px(c, x, y, col);
+      }
+    }
+    grain(c, 1, 56, W - 2, 7, 4, 0.08, [C.e1, C.e3], (x, y) => inner(x, y) && y > floor[x] + 1 && !inMouth(x, y));
+
+    // The camp: three pickaxes leaning on the wall, from bone to copper to gold,
+    // a fire, and the bones that started it all.
+    const picks = ['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe'];
+    picks.forEach((name, i) => draw(c, outline(tex[name]), 2 + i * 10, 55 - 17));
+    draw(c, S.campfire(), 38, 55 - 14);
+    draw(c, S.bone(11), 54, 55 - 6 - 9, { flip: true });
+    draw(c, S.boneFlat(12), 55, 55 - 5);
+
+    // By the entrance, a log with a bone axe stuck in it: fists don't work on trees any more.
+    const stump = sprite([
+      '.oooooooooooo.',
+      'oRrRrRrRrRrRro',
+      'orRqqqqqqqqRro',
+      'oRrRrRrRrRrRro',
+      'oBbBbbBbbBbbBo',
+      'obBbbBbbBbBbbo',
+      'oBbbBbbBbbBbBo',
+      'oooooooooooooo',
+    ], { o: C.ink, R: '#d9b07a', r: '#c4945c', q: '#a87742', B: C.woodDark, b: C.wood });
+    const stumpX = 151, stumpY = 54 - 7;
+    // A bone axe wedged blade-first into the log, its handle pointing at the way out.
+    const axe = PX.shaded([
+      '...........ww',
+      '..........ww.',
+      '.........ww..',
+      '........ww...',
+      '.......ww....',
+      '......ww.....',
+      '.....ww......',
+      '..bbbwb......',
+      '.bbbbbbb.....',
+      'bbbbbbbb.....',
+      'bbbbbbb......',
+    ], {
+      b: { fill: C.bone, light: C.boneLight, dark: C.boneDark },
+      w: { fill: C.wood, light: C.woodLight, dark: C.woodDark },
+    });
+    draw(c, axe, stumpX + 1, stumpY - axe.h + 2);
+    draw(c, stump, stumpX, stumpY);
+
+    // Sparks from the fire.
+    [[45, 33, C.flameHot], [42, 29, C.flame], [50, 26, C.flameHot], [47, 21, C.flame], [39, 35, C.ember]]
+      .forEach(([x, y, col]) => px(c, x, y, col));
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

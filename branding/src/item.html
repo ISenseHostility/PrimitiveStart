@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: item icon</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  // An in-game texture at 4x, nearest-neighbour, for the tables on the mod pages.
+  const { canvas, draw, scaled, texture, ready, param } = PX;
+  texture(param('texture')).then((spr) => {
+    const art = canvas(spr.w, spr.h);
+    draw(art.getContext('2d'), spr, 0, 0);
+    document.getElementById('art').appendChild(scaled(art, +param('scale', 4)));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>
