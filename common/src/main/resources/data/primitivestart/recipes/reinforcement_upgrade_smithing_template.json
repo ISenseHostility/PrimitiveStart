@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "y",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "tag": "primitivestart:raw_coppers"
+    },
+    "y": {
+      "tag": "primitivestart:copper_ingots"
+    }
+  },
+  "result": {
+    "item": "primitivestart:reinforcement_upgrade_smithing_template"
+  }
+}

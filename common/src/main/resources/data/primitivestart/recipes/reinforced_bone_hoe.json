@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "primitivestart:reinforcement_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "primitivestart:bone_hoe"
+  },
+  "addition": {
+    "tag": "primitivestart:raw_coppers"
+  },
+  "result": {
+    "item": "primitivestart:reinforced_bone_hoe"
+  }
+}

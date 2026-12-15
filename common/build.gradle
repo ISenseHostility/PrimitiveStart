@@ -1,0 +1,30 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+// Vanilla-only (no loader) Minecraft with official Mojang mappings for the shared code
+legacyForge {
+    mcpVersion = minecraft_version
+}
+
+dependencies {
+    compileOnly "net.blay09.mods:balm-common:${balm_version}"
+    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

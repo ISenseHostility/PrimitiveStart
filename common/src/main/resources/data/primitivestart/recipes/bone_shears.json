@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "x ",
+    " x"
+  ],
+  "key": {
+    "x": {
+      "tag": "primitivestart:bones"
+    }
+  },
+  "result": {
+    "item": "primitivestart:bone_shears"
+  }
+}

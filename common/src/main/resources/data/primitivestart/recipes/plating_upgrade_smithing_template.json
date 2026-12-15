@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "y",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "tag": "primitivestart:raw_golds"
+    },
+    "y": {
+      "tag": "primitivestart:gold_ingots"
+    }
+  },
+  "result": {
+    "item": "primitivestart:plating_upgrade_smithing_template"
+  }
+}
