@@ -13,6 +13,8 @@ public final class ModTags {
     public static final TagKey<Item> BONES = TagKey.create(Registries.ITEM, PrimitiveStart.id("bones"));
     public static final TagKey<Item> RAW_COPPERS = TagKey.create(Registries.ITEM, PrimitiveStart.id("raw_coppers"));
     public static final TagKey<Item> GOLD_INGOTS = TagKey.create(Registries.ITEM, PrimitiveStart.id("gold_ingots"));
+    /** Items besides shears that pluck a feather from a chicken. */
+    public static final TagKey<Item> FEATHER_PLUCKERS = TagKey.create(Registries.ITEM, PrimitiveStart.id("feather_plucker"));
 
     private ModTags() {
     }

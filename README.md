@@ -38,3 +38,10 @@ Dev runs: `./gradlew :forge:runClient`, `./gradlew :fabric:runClient` (and `runS
 `config/primitivestart-common.toml` on every loader, managed by Balm (the server value of the first two is synced to clients):
 `requireAxeForLogs`, `enablePlucking`, `featherDropItem`, `enableBoneDrops`, `boneDropItem`,
 `enableStickDrops`, `stickDropChance`.
+
+## Tags
+
+- `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
+- `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything.
+- Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers` and
+  `raw_golds`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods' versions work too.

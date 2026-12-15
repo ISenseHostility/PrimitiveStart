@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "minecraft:gold_ingot"
+    "minecraft:gold_ingot",
+    {
+      "id": "#forge:ingots/gold",
+      "required": false
+    },
+    {
+      "id": "#c:gold_ingots",
+      "required": false
+    }
   ]
 }
