@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "primitivestart:improvised_planks"
-    }
+    "#": "primitivestart:improvised_planks"
   },
   "result": {
     "id": "minecraft:crafting_table"

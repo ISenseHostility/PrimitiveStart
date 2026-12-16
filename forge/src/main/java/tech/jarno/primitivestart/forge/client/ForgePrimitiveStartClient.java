@@ -1,7 +1,7 @@
 package tech.jarno.primitivestart.forge.client;
 
-import net.blay09.mods.balm.api.client.BalmClient;
-import net.blay09.mods.balm.forge.ForgeLoadContext;
+import net.blay09.mods.balm.client.BalmClient;
+import net.blay09.mods.balm.forge.platform.runtime.ForgeLoadContext;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.client.PrimitiveStartClient;
 

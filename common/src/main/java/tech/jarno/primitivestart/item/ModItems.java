@@ -1,165 +1,168 @@
 package tech.jarno.primitivestart.item;
 
-import net.blay09.mods.balm.api.item.BalmItems;
+import net.blay09.mods.balm.platform.event.callback.CreativeModeTabCallback;
+import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
+import net.blay09.mods.balm.world.item.BalmItemRegistrar;
+import net.blay09.mods.balm.world.item.DeferredItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShearsItem;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SmithingTemplateItem;
-import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.ItemLike;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.block.ModBlocks;
+import tech.jarno.primitivestart.compat.DispenseCompat;
+import tech.jarno.primitivestart.compat.ItemCompat;
 import tech.jarno.primitivestart.entity.ModEntities;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 public final class ModItems {
 
-    public static final ResourceLocation CREATIVE_TAB = PrimitiveStart.id(PrimitiveStart.MOD_ID);
+    public static DeferredItem boneSword;
+    public static DeferredItem bonePickaxe;
+    public static DeferredItem boneAxe;
+    public static DeferredItem boneShovel;
+    public static DeferredItem boneHoe;
+    public static DeferredItem boneShears;
+    public static DeferredItem boneArrow;
 
-    public static Item improvisedPlanks;
+    public static DeferredItem reinforcedBoneSword;
+    public static DeferredItem reinforcedBonePickaxe;
+    public static DeferredItem reinforcedBoneAxe;
+    public static DeferredItem reinforcedBoneShovel;
+    public static DeferredItem reinforcedBoneHoe;
+    public static DeferredItem reinforcedBoneShears;
+    public static DeferredItem reinforcedBoneArrow;
 
-    public static Item boneSword;
-    public static Item bonePickaxe;
-    public static Item boneAxe;
-    public static Item boneShovel;
-    public static Item boneHoe;
-    public static Item boneShears;
-    public static Item boneArrow;
+    public static DeferredItem platedBoneSword;
+    public static DeferredItem platedBonePickaxe;
+    public static DeferredItem platedBoneAxe;
+    public static DeferredItem platedBoneShovel;
+    public static DeferredItem platedBoneHoe;
+    public static DeferredItem platedBoneShears;
+    public static DeferredItem platedBoneArrow;
 
-    public static Item reinforcedBoneSword;
-    public static Item reinforcedBonePickaxe;
-    public static Item reinforcedBoneAxe;
-    public static Item reinforcedBoneShovel;
-    public static Item reinforcedBoneHoe;
-    public static Item reinforcedBoneShears;
-    public static Item reinforcedBoneArrow;
-
-    public static Item platedBoneSword;
-    public static Item platedBonePickaxe;
-    public static Item platedBoneAxe;
-    public static Item platedBoneShovel;
-    public static Item platedBoneHoe;
-    public static Item platedBoneShears;
-    public static Item platedBoneArrow;
-
-    public static Item reinforcementUpgradeSmithingTemplate;
-    public static Item platingUpgradeSmithingTemplate;
+    public static DeferredItem reinforcementUpgradeSmithingTemplate;
+    public static DeferredItem platingUpgradeSmithingTemplate;
 
     private ModItems() {
     }
 
-    public static void initialize(BalmItems items) {
-        items.registerCreativeModeTab(() -> new ItemStack(bonePickaxe), CREATIVE_TAB);
-
-        register(items, "improvised_planks", id -> improvisedPlanks = new ImprovisedPlanksItem(ModBlocks.improvisedPlanks, new Item.Properties()));
-
+    public static void initialize(BalmItemRegistrar items) {
         // Bone (wood level)
-        register(items, "bone_sword", id -> boneSword = sword(ModTiers.BONE));
-        register(items, "bone_pickaxe", id -> bonePickaxe = pickaxe(ModTiers.BONE));
-        register(items, "bone_axe", id -> boneAxe = axe(ModTiers.BONE, 7.0F, -3.2F));
-        register(items, "bone_shovel", id -> boneShovel = shovel(ModTiers.BONE));
-        register(items, "bone_hoe", id -> boneHoe = hoe(ModTiers.BONE, -1.0F, -2.0F));
-        register(items, "bone_shears", id -> boneShears = createShears(ModTiers.BONE));
-        register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.0));
+        boneSword = register(items, "bone_sword", Item::new, p -> p.sword(ModToolMaterials.BONE, 3.0F, -2.4F));
+        bonePickaxe = register(items, "bone_pickaxe", Item::new, p -> p.pickaxe(ModToolMaterials.BONE, 1.0F, -2.8F));
+        boneAxe = register(items, "bone_axe", ItemCompat.axe(ModToolMaterials.BONE, 7.0F, -3.2F), Function.identity());
+        boneShovel = register(items, "bone_shovel", ItemCompat.shovel(ModToolMaterials.BONE, 1.5F, -3.0F), Function.identity());
+        boneHoe = register(items, "bone_hoe", ItemCompat.hoe(ModToolMaterials.BONE, -1.0F, -2.0F), Function.identity());
+        boneShears = registerShears(items, "bone_shears", ModToolMaterials.BONE);
+        boneArrow = register(items, "bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.boneArrow.value(), 1.0), DispenseCompat::arrow);
 
         // Reinforced (raw copper, stone level that can mine iron ore)
-        register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = sword(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = pickaxe(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_axe", id -> reinforcedBoneAxe = axe(ModTiers.REINFORCED, 6.0F, -3.1F));
-        register(items, "reinforced_bone_shovel", id -> reinforcedBoneShovel = shovel(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_hoe", id -> reinforcedBoneHoe = hoe(ModTiers.REINFORCED, -2.0F, -1.0F));
-        register(items, "reinforced_bone_shears", id -> reinforcedBoneShears = createShears(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 1.5));
+        reinforcedBoneSword = register(items, "reinforced_bone_sword", Item::new, p -> p.sword(ModToolMaterials.REINFORCED, 3.0F, -2.4F));
+        reinforcedBonePickaxe = register(items, "reinforced_bone_pickaxe", Item::new, p -> p.pickaxe(ModToolMaterials.REINFORCED, 1.0F, -2.8F));
+        reinforcedBoneAxe = register(items, "reinforced_bone_axe", ItemCompat.axe(ModToolMaterials.REINFORCED, 6.0F, -3.1F), Function.identity());
+        reinforcedBoneShovel = register(items, "reinforced_bone_shovel", ItemCompat.shovel(ModToolMaterials.REINFORCED, 1.5F, -3.0F), Function.identity());
+        reinforcedBoneHoe = register(items, "reinforced_bone_hoe", ItemCompat.hoe(ModToolMaterials.REINFORCED, -2.0F, -1.0F), Function.identity());
+        reinforcedBoneShears = registerShears(items, "reinforced_bone_shears", ModToolMaterials.REINFORCED);
+        reinforcedBoneArrow = register(items, "reinforced_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.reinforcedBoneArrow.value(), 1.5), DispenseCompat::arrow);
 
         // Plated (gold, iron level)
-        register(items, "plated_bone_sword", id -> platedBoneSword = sword(ModTiers.PLATED));
-        register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = pickaxe(ModTiers.PLATED));
-        register(items, "plated_bone_axe", id -> platedBoneAxe = axe(ModTiers.PLATED, 6.0F, -3.1F));
-        register(items, "plated_bone_shovel", id -> platedBoneShovel = shovel(ModTiers.PLATED));
-        register(items, "plated_bone_hoe", id -> platedBoneHoe = hoe(ModTiers.PLATED, -2.0F, -1.0F));
-        register(items, "plated_bone_shears", id -> platedBoneShears = createShears(ModTiers.PLATED));
-        register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.0));
+        platedBoneSword = register(items, "plated_bone_sword", Item::new, p -> p.sword(ModToolMaterials.PLATED, 3.0F, -2.4F));
+        platedBonePickaxe = register(items, "plated_bone_pickaxe", Item::new, p -> p.pickaxe(ModToolMaterials.PLATED, 1.0F, -2.8F));
+        platedBoneAxe = register(items, "plated_bone_axe", ItemCompat.axe(ModToolMaterials.PLATED, 6.0F, -3.1F), Function.identity());
+        platedBoneShovel = register(items, "plated_bone_shovel", ItemCompat.shovel(ModToolMaterials.PLATED, 1.5F, -3.0F), Function.identity());
+        platedBoneHoe = register(items, "plated_bone_hoe", ItemCompat.hoe(ModToolMaterials.PLATED, -2.0F, -1.0F), Function.identity());
+        platedBoneShears = registerShears(items, "plated_bone_shears", ModToolMaterials.PLATED);
+        platedBoneArrow = register(items, "plated_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.platedBoneArrow.value(), 2.0), DispenseCompat::arrow);
 
-        register(items, "reinforcement_upgrade_smithing_template", id -> reinforcementUpgradeSmithingTemplate = createUpgradeTemplate("reinforcement", PrimitiveStart.id("item/empty_slot_raw_copper")));
-        register(items, "plating_upgrade_smithing_template", id -> platingUpgradeSmithingTemplate = createUpgradeTemplate("plating", ResourceLocation.withDefaultNamespace("item/empty_slot_ingot")));
-
-        // Also list everything in the matching vanilla tabs
-        items.addToCreativeModeTab(ResourceLocation.withDefaultNamespace("tools_and_utilities"), () -> new ItemLike[]{
-                bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears,
-                reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears,
-                platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears
-        });
-        items.addToCreativeModeTab(ResourceLocation.withDefaultNamespace("combat"), () -> new ItemLike[]{
-                boneSword, reinforcedBoneSword, platedBoneSword,
-                boneAxe, reinforcedBoneAxe, platedBoneAxe,
-                boneArrow, reinforcedBoneArrow, platedBoneArrow
-        });
-        items.addToCreativeModeTab(ResourceLocation.withDefaultNamespace("building_blocks"), () -> new ItemLike[]{improvisedPlanks});
-        items.addToCreativeModeTab(ResourceLocation.withDefaultNamespace("ingredients"), () -> new ItemLike[]{
-                reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate
-        });
+        reinforcementUpgradeSmithingTemplate = register(items, "reinforcement_upgrade_smithing_template",
+                p -> createUpgradeTemplate("reinforcement", PrimitiveStart.id("container/slot/raw_copper"), p), Function.identity());
+        platingUpgradeSmithingTemplate = register(items, "plating_upgrade_smithing_template",
+                p -> createUpgradeTemplate("plating", Identifier.withDefaultNamespace("container/slot/ingot"), p), Function.identity());
     }
 
-    private static void register(BalmItems items, String name, Function<ResourceLocation, Item> factory) {
-        items.registerItem(factory, PrimitiveStart.id(name), CREATIVE_TAB);
+    public static void initializeCreativeModeTabs(BalmCreativeModeTabRegistrar creativeModeTabs) {
+        creativeModeTabs.register(PrimitiveStart.MOD_ID, (id, builder) -> builder
+                .title(Component.translatable("itemGroup." + id.getNamespace() + "." + id.getPath()))
+                .icon(() -> bonePickaxe.createStack())
+                .displayItems((parameters, output) -> {
+                    output.accept(ModBlocks.improvisedPlanks);
+                    accept(output,
+                            boneSword, bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears, boneArrow,
+                            reinforcedBoneSword, reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears, reinforcedBoneArrow,
+                            platedBoneSword, platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears, platedBoneArrow,
+                            reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate);
+                }));
     }
 
-    // Since 1.20.5 attack damage and speed are item attributes set on the properties.
-    // Without attributes(...) a tool deals no more damage than a bare hand.
+    private static final Identifier TOOLS_AND_UTILITIES = Identifier.withDefaultNamespace("tools_and_utilities");
+    private static final Identifier COMBAT = Identifier.withDefaultNamespace("combat");
+    private static final Identifier BUILDING_BLOCKS = Identifier.withDefaultNamespace("building_blocks");
+    private static final Identifier INGREDIENTS = Identifier.withDefaultNamespace("ingredients");
 
-    private static Item sword(ModTiers tier) {
-        return new SwordItem(tier, new Item.Properties().attributes(SwordItem.createAttributes(tier, 3, -2.4F)));
+    /** Mod items that are also listed in vanilla creative tabs, by tab id. */
+    public static Map<Identifier, List<ItemLike>> vanillaTabContents() {
+        return Map.of(
+                TOOLS_AND_UTILITIES, List.of(
+                        bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears,
+                        reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears,
+                        platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears),
+                COMBAT, List.of(
+                        boneSword, reinforcedBoneSword, platedBoneSword,
+                        boneAxe, reinforcedBoneAxe, platedBoneAxe,
+                        boneArrow, reinforcedBoneArrow, platedBoneArrow),
+                BUILDING_BLOCKS, List.of(ModBlocks.improvisedPlanks),
+                INGREDIENTS, List.of(reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate));
     }
 
-    private static Item pickaxe(ModTiers tier) {
-        return new PickaxeItem(tier, new Item.Properties().attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F)));
+    /**
+     * Adds the items to the vanilla tabs through Balm. Called by the Fabric and Forge entry points; NeoForge fires its
+     * creative tab event on the mod bus, which Balm does not listen to, so it listens to that event itself.
+     */
+    public static void registerVanillaTabContents() {
+        for (Identifier tabId : List.of(TOOLS_AND_UTILITIES, COMBAT, BUILDING_BLOCKS, INGREDIENTS)) {
+            CreativeModeTabCallback.BuildContents.forTab(tabId).register((tab, output) -> vanillaTabContents().get(tabId).forEach(output::accept));
+        }
     }
 
-    private static Item axe(ModTiers tier, float damage, float speed) {
-        return new AxeItem(tier, new Item.Properties().attributes(AxeItem.createAttributes(tier, damage, speed)));
+    private static void accept(CreativeModeTab.Output output, ItemLike... items) {
+        for (ItemLike item : items) {
+            output.accept(item);
+        }
     }
 
-    private static Item shovel(ModTiers tier) {
-        return new ShovelItem(tier, new Item.Properties().attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F)));
-    }
-
-    private static Item hoe(ModTiers tier, float damage, float speed) {
-        return new HoeItem(tier, new Item.Properties().attributes(HoeItem.createAttributes(tier, damage, speed)));
+    private static DeferredItem register(BalmItemRegistrar items, String name, Function<Item.Properties, Item> constructor, Function<Item.Properties, Item.Properties> properties) {
+        return items.register(name, constructor, properties).asDeferredItem();
     }
 
     /** Shears need the vanilla shears tool component, otherwise they mine leaves, wool and cobwebs at hand speed. */
-    private static Item createShears(ModTiers tier) {
-        return new BoneShearsItem(new Item.Properties()
-                .durability(tier.getUses())
-                .component(DataComponents.TOOL, ShearsItem.createToolProperties()));
+    private static DeferredItem registerShears(BalmItemRegistrar items, String name, ToolMaterial material) {
+        return register(items, name, BoneShearsItem::new, p -> DispenseCompat.shears(p.durability(material.durability())));
     }
 
-    private static SmithingTemplateItem createUpgradeTemplate(String name, ResourceLocation additionSlotIcon) {
+    private static SmithingTemplateItem createUpgradeTemplate(String name, Identifier additionSlotIcon, Item.Properties properties) {
         String key = "item." + PrimitiveStart.MOD_ID + "." + name + "_upgrade_smithing_template";
         return new SmithingTemplateItem(
                 Component.translatable(key + ".applies_to").withStyle(ChatFormatting.BLUE),
                 Component.translatable(key + ".ingredients").withStyle(ChatFormatting.BLUE),
-                Component.translatable("upgrade." + PrimitiveStart.MOD_ID + "." + name + "_upgrade").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + ".base_slot_description"),
                 Component.translatable(key + ".additions_slot_description"),
                 List.of(
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_sword"),
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_pickaxe"),
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_axe"),
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_shovel"),
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_hoe")
+                        Identifier.withDefaultNamespace("container/slot/sword"),
+                        Identifier.withDefaultNamespace("container/slot/pickaxe"),
+                        Identifier.withDefaultNamespace("container/slot/axe"),
+                        Identifier.withDefaultNamespace("container/slot/shovel"),
+                        Identifier.withDefaultNamespace("container/slot/hoe")
                 ),
-                List.of(additionSlotIcon)
+                List.of(additionSlotIcon),
+                properties
         );
     }
 }

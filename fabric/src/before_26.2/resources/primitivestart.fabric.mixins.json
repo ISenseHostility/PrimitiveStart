@@ -4,6 +4,7 @@
   "package": "tech.jarno.primitivestart.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityInteractMixin",
     "ItemPredicateMixin",
     "PlayerInteractOnMixin",
     "ShearsBlockCheckMixin",

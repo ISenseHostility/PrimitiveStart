@@ -1,17 +1,17 @@
 package tech.jarno.primitivestart;
 
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.block.BalmBlocks;
-import net.blay09.mods.balm.api.config.BalmConfig;
-import net.blay09.mods.balm.api.entity.BalmEntities;
-import net.blay09.mods.balm.api.item.BalmItems;
-import net.blay09.mods.balm.api.module.BalmModule;
-import net.minecraft.resources.ResourceLocation;
+import net.blay09.mods.balm.Balm;
+import net.blay09.mods.balm.platform.config.BalmConfig;
+import net.blay09.mods.balm.platform.module.BalmModule;
+import net.blay09.mods.balm.world.entity.BalmEntityTypeRegistrar;
+import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
+import net.blay09.mods.balm.world.item.BalmItemRegistrar;
+import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tech.jarno.primitivestart.block.ModBlocks;
 import tech.jarno.primitivestart.entity.ModEntities;
-import tech.jarno.primitivestart.item.ModDispenseBehaviors;
 import tech.jarno.primitivestart.item.ModItems;
 
 /**
@@ -23,16 +23,16 @@ public class PrimitiveStart implements BalmModule {
     public static final String MOD_ID = "primitivestart";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static PrimitiveStartConfig config() {
-        return Balm.getConfig().getActiveConfig(PrimitiveStartConfig.class);
+        return Balm.config().getActiveConfig(PrimitiveStartConfig.class);
     }
 
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return id("common");
     }
 
@@ -42,31 +42,27 @@ public class PrimitiveStart implements BalmModule {
     }
 
     @Override
-    public void registerBlocks(BalmBlocks blocks) {
+    public void registerBlocks(BalmBlockRegistrar blocks) {
         ModBlocks.initialize(blocks);
     }
 
     @Override
-    public void registerItems(BalmItems items) {
+    public void registerItems(BalmItemRegistrar items) {
         ModItems.initialize(items);
     }
 
     @Override
-    public void registerEntities(BalmEntities entities) {
-        ModEntities.initialize(entities);
+    public void registerCreativeModeTabs(BalmCreativeModeTabRegistrar creativeModeTabs) {
+        ModItems.initializeCreativeModeTabs(creativeModeTabs);
+    }
+
+    @Override
+    public void registerEntityTypes(BalmEntityTypeRegistrar entityTypes) {
+        ModEntities.initialize(entityTypes);
     }
 
     @Override
     public void initialize() {
         ModEvents.initialize();
-    }
-
-    /**
-     * Runs once all registries are filled (Forge: FMLCommonSetupEvent, Fabric: right after Balm init).
-     * Balm calls {@link #initialize()} while the mod is still being constructed, when Forge has not
-     * registered any items yet, so anything that needs the actual item instances goes here.
-     */
-    public static void commonSetup() {
-        ModDispenseBehaviors.initialize();
     }
 }

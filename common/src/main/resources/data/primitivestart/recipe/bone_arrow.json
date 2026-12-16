@@ -7,15 +7,9 @@
     "z"
   ],
   "key": {
-    "x": {
-      "tag": "primitivestart:bones"
-    },
-    "y": {
-      "tag": "primitivestart:sticks"
-    },
-    "z": {
-      "tag": "primitivestart:feathers"
-    }
+    "x": "#primitivestart:bones",
+    "y": "#primitivestart:sticks",
+    "z": "#primitivestart:feathers"
   },
   "result": {
     "id": "primitivestart:bone_arrow",

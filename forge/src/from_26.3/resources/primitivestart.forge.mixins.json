@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "tech.jarno.primitivestart.forge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ForgeBalmHolderRegistrationMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -7,12 +7,8 @@
     "x"
   ],
   "key": {
-    "x": {
-      "tag": "primitivestart:raw_coppers"
-    },
-    "y": {
-      "tag": "primitivestart:copper_ingots"
-    }
+    "x": "#primitivestart:raw_coppers",
+    "y": "#primitivestart:copper_ingots"
   },
   "result": {
     "id": "primitivestart:reinforcement_upgrade_smithing_template"

@@ -1,20 +1,22 @@
 package tech.jarno.primitivestart.block;
 
-import net.blay09.mods.balm.api.block.BalmBlocks;
-import net.minecraft.world.level.block.Block;
+import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
+import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import tech.jarno.primitivestart.PrimitiveStart;
+import tech.jarno.primitivestart.compat.ItemCompat;
+import tech.jarno.primitivestart.item.ImprovisedPlanksItem;
 
 public final class ModBlocks {
 
-    public static Block improvisedPlanks;
+    public static DeferredBlock improvisedPlanks;
 
     private ModBlocks() {
     }
 
-    public static void initialize(BalmBlocks blocks) {
-        blocks.registerBlock(id -> improvisedPlanks = new ImprovisedPlanksBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)),
-                PrimitiveStart.id("improvised_planks"));
+    public static void initialize(BalmBlockRegistrar blocks) {
+        improvisedPlanks = blocks.register("improvised_planks", ImprovisedPlanksBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS))
+                .withItem(ImprovisedPlanksItem::new, ItemCompat::woodBlockFuel)
+                .asDeferredBlock();
     }
 }

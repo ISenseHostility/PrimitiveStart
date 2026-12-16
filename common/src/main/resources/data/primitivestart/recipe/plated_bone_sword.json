@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "primitivestart:plating_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "primitivestart:reinforced_bone_sword"
-  },
-  "addition": {
-    "tag": "primitivestart:gold_ingots"
-  },
+  "template": "primitivestart:plating_upgrade_smithing_template",
+  "base": "primitivestart:reinforced_bone_sword",
+  "addition": "#primitivestart:gold_ingots",
   "result": {
     "id": "primitivestart:plated_bone_sword"
   }

@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "primitivestart:reinforcement_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "primitivestart:bone_sword"
-  },
-  "addition": {
-    "tag": "primitivestart:raw_coppers"
-  },
+  "template": "primitivestart:reinforcement_upgrade_smithing_template",
+  "base": "primitivestart:bone_sword",
+  "addition": "#primitivestart:raw_coppers",
   "result": {
     "id": "primitivestart:reinforced_bone_sword"
   }

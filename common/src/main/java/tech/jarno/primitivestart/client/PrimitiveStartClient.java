@@ -1,8 +1,8 @@
 package tech.jarno.primitivestart.client;
 
-import net.blay09.mods.balm.api.client.module.BalmClientModule;
-import net.blay09.mods.balm.api.client.rendering.BalmRenderers;
-import net.minecraft.resources.ResourceLocation;
+import net.blay09.mods.balm.client.platform.module.BalmClientModule;
+import net.blay09.mods.balm.client.renderer.entity.BalmEntityRendererRegistrar;
+import net.minecraft.resources.Identifier;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.client.renderer.BoneArrowRenderer;
 import tech.jarno.primitivestart.entity.ModEntities;
@@ -10,17 +10,17 @@ import tech.jarno.primitivestart.entity.ModEntities;
 public class PrimitiveStartClient implements BalmClientModule {
 
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return PrimitiveStart.id("client");
     }
 
     @Override
-    public void registerRenderers(BalmRenderers renderers) {
-        renderers.registerEntityRenderer(() -> ModEntities.boneArrow.get(),
+    public void registerEntityRenderers(BalmEntityRendererRegistrar entityRenderers) {
+        entityRenderers.register(ModEntities.boneArrow,
                 context -> new BoneArrowRenderer(context, PrimitiveStart.id("textures/entity/bone_arrow.png")));
-        renderers.registerEntityRenderer(() -> ModEntities.reinforcedBoneArrow.get(),
+        entityRenderers.register(ModEntities.reinforcedBoneArrow,
                 context -> new BoneArrowRenderer(context, PrimitiveStart.id("textures/entity/reinforced_bone_arrow.png")));
-        renderers.registerEntityRenderer(() -> ModEntities.platedBoneArrow.get(),
+        entityRenderers.register(ModEntities.platedBoneArrow,
                 context -> new BoneArrowRenderer(context, PrimitiveStart.id("textures/entity/plated_bone_arrow.png")));
     }
 }

@@ -1,9 +1,10 @@
 package tech.jarno.primitivestart.neoforge.client;
 
-import net.blay09.mods.balm.api.client.BalmClient;
-import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
+import net.blay09.mods.balm.client.BalmClient;
+import net.blay09.mods.balm.neoforge.platform.runtime.NeoForgeLoadContext;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.client.PrimitiveStartClient;
@@ -12,7 +13,7 @@ import tech.jarno.primitivestart.client.PrimitiveStartClient;
 @Mod(value = PrimitiveStart.MOD_ID, dist = Dist.CLIENT)
 public class NeoForgePrimitiveStartClient {
 
-    public NeoForgePrimitiveStartClient(IEventBus modEventBus) {
-        BalmClient.initializeMod(PrimitiveStart.MOD_ID, new NeoForgeLoadContext(modEventBus), new PrimitiveStartClient());
+    public NeoForgePrimitiveStartClient(ModContainer modContainer, IEventBus modEventBus) {
+        BalmClient.initializeMod(PrimitiveStart.MOD_ID, new NeoForgeLoadContext(modContainer, modEventBus), new PrimitiveStartClient());
     }
 }

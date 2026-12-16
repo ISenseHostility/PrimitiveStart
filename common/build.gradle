@@ -3,14 +3,15 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-// Vanilla-only (no loader) Minecraft with official Mojang mappings for the shared code
+// Vanilla-only (no loader) Minecraft for the shared code
 neoForge {
     neoFormVersion = neo_form_version
+    accessTransformers.from('accesstransformer.cfg')
 }
 
 dependencies {
     compileOnly "net.blay09.mods:balm-common:${balm_version}"
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+    compileOnly 'org.spongepowered:mixin:0.8.7'
 }
 
 configurations {
@@ -24,7 +25,8 @@ configurations {
     }
 }
 
+// Every source folder (src/main plus the version overlays picked in multiloader-common) is handed to the loader projects
 artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    sourceSets.main.java.srcDirs.findAll { it.exists() }.each { commonJava it }
+    sourceSets.main.resources.srcDirs.findAll { it.exists() }.each { commonResources it }
 }

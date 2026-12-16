@@ -15,18 +15,6 @@ pluginManagement {
             }
         }
         exclusiveContent {
-            // MixinGradle (used by the Forge project)
-            forRepository {
-                maven {
-                    name = 'Sponge'
-                    url = uri('https://repo.spongepowered.org/repository/maven-public')
-                }
-            }
-            filter {
-                includeGroupAndSubgroups('org.spongepowered')
-            }
-        }
-        exclusiveContent {
             // ForgeGradle
             forRepository {
                 maven {
@@ -42,11 +30,28 @@ pluginManagement {
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.10.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// The Minecraft version to build for comes from -Pmc=<target> (default in gradle.properties). Each target has its
+// own versions/<target>.properties with the Minecraft, loader and Balm versions; those become project properties.
+def mcTarget = providers.gradleProperty('mc').get()
+def targetFile = file("versions/${mcTarget}.properties")
+if (!targetFile.exists()) {
+    def known = file('versions').list().findAll { it.endsWith('.properties') }.collect { it - '.properties' }.sort()
+    throw new GradleException("Unknown Minecraft target '${mcTarget}'. Pick one of: ${known.join(', ')}")
+}
+def targetProps = new Properties()
+targetFile.withReader('UTF-8') { targetProps.load(it) }
+gradle.beforeProject { Project p ->
+    targetProps.each { key, value -> p.ext.set(key as String, value) }
 }
 
 rootProject.name = 'PrimitiveStart'
 include('common')
 include('fabric')
-include('forge')
 include('neoforge')
+// Not every target has Balm for Forge
+if (targetProps.getProperty('forge_version')) {
+    include('forge')
+}

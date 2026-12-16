@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "tag": "primitivestart:sticks"
-    }
+    "#": "#primitivestart:sticks"
   },
   "result": {
     "id": "primitivestart:improvised_planks"

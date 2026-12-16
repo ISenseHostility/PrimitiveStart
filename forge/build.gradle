@@ -1,54 +1,50 @@
 plugins {
     id 'multiloader-loader'
-    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
-    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+    id 'net.minecraftforge.gradle' version '[7.0.42,8)'
 }
 
-mixin {
-    config("${mod_id}.mixins.json")
-}
-
+// Forge reads mixin configs from the jar manifest (mods.toml [[mixins]] is NeoForge only)
 jar {
     manifest.attributes([
-            'MixinConfigs': "${mod_id}.mixins.json"
+            'MixinConfigs': "${mod_id}.mixins.json,${mod_id}.forge.mixins.json"
     ])
 }
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
-    copyIdeResources = true
-    // Forge 1.20.6+ runs on Mojang's names, so the jar must not be reobfuscated to SRG
-    reobf = false
 
     runs {
-        client {
-            workingDirectory file('runs/client')
-            mods {
-                modClientRun {
-                    source sourceSets.main
-                }
-            }
+        configureEach {
+            // Dev runs don't read the mixin configs from the jar manifest
+            args "--mixin.config=${mod_id}.mixins.json", "--mixin.config=${mod_id}.forge.mixins.json"
         }
-        server {
-            workingDirectory file('runs/server')
+        register('client') {
+            workingDir.convention layout.projectDirectory.dir('runs/client')
+        }
+        register('server') {
+            workingDir.convention layout.projectDirectory.dir('runs/server')
             args '--nogui'
-            mods {
-                modServerRun {
-                    source sourceSets.main
-                }
-            }
         }
     }
 }
 
+repositories {
+    maven minecraft.mavenizer
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    // Balm's POM also lists Forge and JEI; Forge comes from the minecraft dependency above
-    implementation("net.blay09.mods:balm-forge:${balm_version}") {
-        transitive = false
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    // Balm's POM also lists Forge, which comes from the minecraft dependency above
+    compileOnly("net.blay09.mods:balm-forge:${balm_version}") {
+        exclude group: 'net.minecraftforge', module: 'forge'
     }
-    // Forge's hack fix (see MultiLoader-Template)
-    implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
+    // Dev runs use Balm's full jar: the "slim" one Gradle picks for the dependency above still asks Forge for the
+    // Kuma API it normally embeds, and Forge stops loading ("no jar was provided which matched the range")
+    runtimeOnly "net.blay09.mods:balm-forge:${balm_version}@jar"
+    // Checks the event listeners at compile time (Forge EventBus 7)
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.0'
 }
 
 // ForgeGradle needs classes and resources in the same folder for dev runs

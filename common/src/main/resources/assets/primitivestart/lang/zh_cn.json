@@ -23,8 +23,8 @@
   "block.primitivestart.improvised_planks": "简易木板",
   "item.primitivestart.improvised_planks": "简易木板",
   "itemGroup.primitivestart.primitivestart": "原始开局",
-  "item.primitivestart.reinforcement_upgrade_smithing_template": "锻造模板",
-  "item.primitivestart.plating_upgrade_smithing_template": "锻造模板",
+  "item.primitivestart.reinforcement_upgrade_smithing_template": "强化升级",
+  "item.primitivestart.plating_upgrade_smithing_template": "镀金升级",
   "item.primitivestart.reinforcement_upgrade_smithing_template.applies_to": "骨制工具、剪刀和箭",
   "item.primitivestart.reinforcement_upgrade_smithing_template.ingredients": "粗铜",
   "item.primitivestart.reinforcement_upgrade_smithing_template.base_slot_description": "放入骨制工具、武器、剪刀或箭",
@@ -32,7 +32,5 @@
   "item.primitivestart.plating_upgrade_smithing_template.applies_to": "强化骨制工具、剪刀和箭",
   "item.primitivestart.plating_upgrade_smithing_template.ingredients": "金锭",
   "item.primitivestart.plating_upgrade_smithing_template.base_slot_description": "放入强化骨制工具、武器、剪刀或箭",
-  "item.primitivestart.plating_upgrade_smithing_template.additions_slot_description": "放入金锭",
-  "upgrade.primitivestart.reinforcement_upgrade": "强化升级",
-  "upgrade.primitivestart.plating_upgrade": "镀金升级"
+  "item.primitivestart.plating_upgrade_smithing_template.additions_slot_description": "放入金锭"
 }

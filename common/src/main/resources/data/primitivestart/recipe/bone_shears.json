@@ -6,9 +6,7 @@
     " x"
   ],
   "key": {
-    "x": {
-      "tag": "primitivestart:bones"
-    }
+    "x": "#primitivestart:bones"
   },
   "result": {
     "id": "primitivestart:bone_shears"

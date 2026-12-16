@@ -2,7 +2,7 @@ package tech.jarno.primitivestart.entity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -26,11 +26,11 @@ public class BoneArrow extends AbstractArrow {
     @Override
     protected ItemStack getDefaultPickupItem() {
         EntityType<?> type = getType();
-        if (type == ModEntities.platedBoneArrow.get()) {
-            return new ItemStack(ModItems.platedBoneArrow);
-        } else if (type == ModEntities.reinforcedBoneArrow.get()) {
-            return new ItemStack(ModItems.reinforcedBoneArrow);
+        if (type == ModEntities.platedBoneArrow.value()) {
+            return ModItems.platedBoneArrow.createStack();
+        } else if (type == ModEntities.reinforcedBoneArrow.value()) {
+            return ModItems.reinforcedBoneArrow.createStack();
         }
-        return new ItemStack(ModItems.boneArrow);
+        return ModItems.boneArrow.createStack();
     }
 }

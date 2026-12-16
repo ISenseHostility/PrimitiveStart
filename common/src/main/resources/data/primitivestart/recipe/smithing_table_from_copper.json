@@ -7,12 +7,8 @@
     "##"
   ],
   "key": {
-    "C": {
-      "tag": "primitivestart:copper_ingots"
-    },
-    "#": {
-      "tag": "minecraft:planks"
-    }
+    "C": "#primitivestart:copper_ingots",
+    "#": "#minecraft:planks"
   },
   "result": {
     "id": "minecraft:smithing_table"

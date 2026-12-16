@@ -1,32 +1,32 @@
 package tech.jarno.primitivestart.entity;
 
-import net.blay09.mods.balm.api.DeferredObject;
-import net.blay09.mods.balm.api.entity.BalmEntities;
+import net.blay09.mods.balm.world.entity.BalmEntityTypeRegistrar;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import tech.jarno.primitivestart.PrimitiveStart;
 
 public final class ModEntities {
 
-    public static DeferredObject<EntityType<BoneArrow>> boneArrow;
-    public static DeferredObject<EntityType<BoneArrow>> reinforcedBoneArrow;
-    public static DeferredObject<EntityType<BoneArrow>> platedBoneArrow;
+    public static Holder<EntityType<BoneArrow>> boneArrow;
+    public static Holder<EntityType<BoneArrow>> reinforcedBoneArrow;
+    public static Holder<EntityType<BoneArrow>> platedBoneArrow;
 
     private ModEntities() {
     }
 
-    public static void initialize(BalmEntities entities) {
-        boneArrow = registerArrow(entities, "bone_arrow");
-        reinforcedBoneArrow = registerArrow(entities, "reinforced_bone_arrow");
-        platedBoneArrow = registerArrow(entities, "plated_bone_arrow");
+    public static void initialize(BalmEntityTypeRegistrar entityTypes) {
+        boneArrow = registerArrow(entityTypes, "bone_arrow");
+        reinforcedBoneArrow = registerArrow(entityTypes, "reinforced_bone_arrow");
+        platedBoneArrow = registerArrow(entityTypes, "plated_bone_arrow");
     }
 
-    private static DeferredObject<EntityType<BoneArrow>> registerArrow(BalmEntities entities, String name) {
+    private static Holder<EntityType<BoneArrow>> registerArrow(BalmEntityTypeRegistrar entityTypes, String name) {
         // Same settings as the vanilla arrow
-        return entities.registerEntity(PrimitiveStart.id(name), EntityType.Builder.<BoneArrow>of(BoneArrow::new, MobCategory.MISC)
+        return entityTypes.<BoneArrow>register(name, () -> EntityType.Builder.<BoneArrow>of(BoneArrow::new, MobCategory.MISC)
+                .noLootTable()
                 .sized(0.5F, 0.5F)
                 .eyeHeight(0.13F)
                 .clientTrackingRange(4)
-                .updateInterval(20));
+                .updateInterval(20)).asHolder();
     }
 }
