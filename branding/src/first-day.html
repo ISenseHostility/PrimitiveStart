@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: your first day</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 384px; }
+  .step { position: absolute; width: 288px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .step b {
+    font: 44px/0.8 'Jersey 10', sans-serif; font-weight: normal; color: var(--bone); white-space: nowrap;
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink),
+      4px 4px 0 var(--ink), -4px 4px 0 var(--ink), 0 8px 0 var(--ink);
+  }
+  .step span { font: 700 14px/1.3 'Silkscreen', monospace; letter-spacing: 1px; color: var(--patina-light); margin-top: 8px; }
+  .num {
+    position: absolute; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    font: 40px/1 'Jersey 10', sans-serif; color: var(--bone-light); text-shadow: 0 4px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+<div id="art"><div class="layer" id="labels"></div></div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, outline, bevel, S, frame, scaled, shade, textures, ready } = PX;
+  const SCALE = 8, W = 200, H = 48, CARD = 28, GAP = 10, X0 = 10, Y0 = 4, CH = 26;
+
+  textures(['block/improvised_planks', 'item/bone_axe']).then((tex) => {
+    const STEPS = [
+      { title: 'Break leaves', detail: '15% chance of a stick', icons: [[S.leaves(), -4, -3], [S.stick(), 5, 4]] },
+      { title: 'Improvised Planks', detail: '4 sticks in a square', icons: [[outline(tex['block/improvised_planks']), 0, 0]] },
+      { title: 'Crafting Table', detail: '4 improvised planks', icons: [[S.craftingTable(), 0, 0]] },
+      { title: 'Bones', detail: 'Animals drop extra', icons: [[S.bone(15), 0, 0]] },
+      { title: 'Bone tools', detail: 'Now you can chop logs', icons: [[S.log(12), 5, 4], [outline(tex['item/bone_axe']), -4, -3]] },
+    ];
+
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t3, C.t2]);
+    const inside = frame(c, W, H, 4, C.ink, null);
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.t6); px(c, x, H - 2, C.t1); }
+
+    STEPS.forEach((step, i) => {
+      const x0 = X0 + i * (CARD + GAP);
+
+      // A card with a lit top edge, glowing a little behind its items.
+      const card = bevel(CARD - 2, CH - 2, () => true, { fill: C.t2, light: C.t5, dark: C.t1, outline: C.ink });
+      draw(c, card, x0, Y0);
+      const cx = x0 + CARD / 2, cy = Y0 + CH / 2 + 1;
+      glow(c, cx, cy, 11, [C.t2, C.t3, C.t4], (x, y) => x > x0 + 1 && x < x0 + CARD - 2 && y > Y0 + 1 && y < Y0 + CH - 2);
+      step.icons.forEach(([spr, dx, dy]) => draw(c, spr, Math.round(cx - spr.w / 2 + dx), Math.round(cy - spr.h / 2 + dy)));
+
+      // Step number on a copper tile in the corner.
+      const tile = bevel(5, 5, (x, y) => !((x === 0 || x === 4) && (y === 0 || y === 4)), { fill: C.copper, light: C.copperLight, dark: C.copperDark, outline: C.ink });
+      draw(c, tile, x0 - 1, Y0 - 1);
+
+      if (i < STEPS.length - 1) {
+        const arrow = S.next();
+        draw(c, arrow, x0 + CARD + Math.floor((GAP - arrow.w) / 2), Y0 + Math.floor((CH - arrow.h) / 2));
+      }
+
+      const label = document.createElement('div');
+      label.className = 'step';
+      label.style.left = ((x0 + CARD / 2) * SCALE - 144) + 'px';
+      label.style.top = (Y0 + CH + 3) * SCALE + 'px';
+      label.innerHTML = `<b>${step.title}</b><span>${step.detail}</span>`;
+      document.getElementById('labels').appendChild(label);
+
+      const num = document.createElement('div');
+      num.className = 'num';
+      num.style.left = (x0 - 1) * SCALE + 4 + 'px';
+      num.style.top = (Y0 - 1) * SCALE + 4 + 'px';
+      num.textContent = i + 1;
+      document.getElementById('labels').appendChild(num);
+    });
+
+    frame(c, W, H, 4, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }).catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

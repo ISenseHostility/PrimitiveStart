@@ -1,0 +1,168 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/banner.png" alt="Primitive Start" width="100%"></p>
+
+<p align="center">
+<a href="https://fabricmc.net/use/"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
+<a href="https://files.minecraftforge.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
+<a href="https://neoforged.net/"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
+<a href="https://modrinth.com/mod/balm"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
+<a href="https://modrinth.com/mod/primitive-start/versions"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.x" height="40"></a>
+<a href="https://github.com/ISenseHostility/PrimitiveStart"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/badges/github.png" alt="Source on GitHub" height="40"></a>
+</p>
+
+<p align="center"><b>Punching trees? Not any more. Bones first, then copper, then gold!</b></p>
+
+**Primitive Start** changes how a new world begins. **Punching a tree doesn't get you anywhere any more:** logs only drop for an axe. Instead you gather sticks from leaves, hunt animals for their bones, and put together your first crafting table and a set of **bone tools**. Stone can't mine iron now either, so **copper** becomes your way into the mid-game: reinforce your bone tools with it, then plate them with **gold**.
+
+It's a short detour at the start of every world, not a whole new tech tree. Once you have a reinforced pickaxe, the game carries on as usual.
+
+![Features](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/features.png)
+
+- **🌳 No more punching trees:** logs only drop when you use an axe. Without one they break slowly and drop nothing.
+- **🍃 Sticks from leaves:** breaking leaves has a 15% chance to drop a stick, so you can get started before you have any wood.
+- **🪵 Improvised planks:** four sticks make a rough block of planks, and four of those make a crafting table. They burn like regular planks, too.
+- **🦴 Bones from animals:** cows, pigs, sheep, chickens and other animals drop up to two extra bones.
+- **⛏️ Bone tools:** a sword, pickaxe, axe, shovel, hoe, shears and arrows, all made from bones and sticks and about as good as wood.
+- **🟠 Copper reinforcement:** stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.
+- **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that enchant better than iron.
+- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. The chicken doesn't like it.
+- **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity, and get stronger when you upgrade them.
+- **⚙️ Configurable:** the axe rule, plucking, bone drops and stick drops can each be switched off, and the stick chance and dropped items can be changed.
+- **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
+
+![Your first day](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/first-day.png)
+
+![Break leaves for sticks, turn sticks into improvised planks and those into a crafting table, hunt animals for bones, then craft bone tools and chop logs](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/first-day.png)
+
+1. **Find some leaves.** Every leaf block you break has a 15% chance to drop a stick. Four sticks make one block of Improvised Planks, so a crafting table takes 16 sticks. (Planks you find in villages and other structures work too.)
+2. **Build a crafting table** from four Improvised Planks.
+3. **Go hunting.** Animals drop up to two extra bones, and skeletons drop bones as usual.
+4. **Craft bone tools.** With a bone axe, logs finally drop, and you have regular planks again.
+5. **Head underground.** Stone tools still work, but they can't mine iron ore any more. Mine some copper instead and upgrade your tools.
+
+![Tool tiers](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/tool-tiers.png)
+
+![Bone tools are crafted from bones and sticks, reinforced tools on a smithing table with a template and raw copper, and plated tools with a template and a gold ingot](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/tiers.png)
+
+Every tool comes in three tiers. You craft the bone tier, then upgrade each tool on a smithing table, the same way you'd upgrade diamond to netherite. Each upgrade uses up one smithing template.
+
+|  | 🦴 Bone | 🟠 Reinforced | 🟡 Plated |
+| --- | :-: | :-: | :-: |
+| **Made from** | Bones and sticks | A bone tool + raw copper | A reinforced tool + gold ingot |
+| **Mines** | Like wood | Like stone, **plus iron ore** | Like iron |
+| **Durability** | 95 | 190 | 200 |
+| **Mining speed** | 2 | 5 | 6 |
+| **Sword damage** | 4 | 6 | 6 |
+| **Enchantability** | 15 | 14 | 25 |
+| **Arrow damage** | 1 | 1.5 | 2 |
+| **Repaired with** | Bone | Raw copper | Gold ingot |
+
+For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, iron 250 and 6. A normal arrow does 2 damage.
+
+**Iron ore needs a reinforced bone tool**, or an iron or better one. Stone, gold and bone tools break it without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron.
+
+![Recipes](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/recipes.png)
+
+Bone tools and arrows need a crafting table; improvised planks, the crafting table and bone shears fit in your inventory grid. Click a group to open it.
+
+<details open>
+<summary><b>🪵 Getting started</b></summary>
+
+| Item | Recipe |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/improvised_planks.png" alt="" width="32" height="32"> **Improvised Planks** | 4 Sticks in a square |
+| **Crafting Table** | 4 Improvised Planks in a square (regular planks still work) |
+| **Smithing Table** | 2 Copper Ingots on top of 4 Planks (iron still works) |
+
+</details>
+
+<details>
+<summary><b>🦴 Bone tools</b> (7 items)</summary>
+
+The same shapes as the wooden tools, with bones where the planks would go.
+
+| Item | Recipe |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_sword.png" alt="" width="32" height="32"> **Bone Sword** | 2 Bones + Stick |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_pickaxe.png" alt="" width="32" height="32"> **Bone Pickaxe** | 3 Bones + 2 Sticks |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_axe.png" alt="" width="32" height="32"> **Bone Axe** | 3 Bones + 2 Sticks |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_shovel.png" alt="" width="32" height="32"> **Bone Shovel** | Bone + 2 Sticks |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_hoe.png" alt="" width="32" height="32"> **Bone Hoe** | 2 Bones + 2 Sticks |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_shears.png" alt="" width="32" height="32"> **Bone Shears** | 2 Bones, diagonally |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/bone_arrow.png" alt="" width="32" height="32"> **Bone Arrow** ×4 | Bone + Stick + Feather, stacked |
+
+</details>
+
+<details>
+<summary><b>🟠 Reinforced tools</b> (8 items)</summary>
+
+| Item | Recipe |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforcement_upgrade_smithing_template.png" alt="" width="32" height="32"> **Reinforcement Upgrade** | Raw Copper, Copper Ingot, Raw Copper, stacked |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_sword.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_pickaxe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_axe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_shovel.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_hoe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_shears.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/reinforced_bone_arrow.png" alt="" width="32" height="32"><br>**Reinforced Bone** tools, shears and arrows | Smithing Table: Reinforcement Upgrade + the bone version + Raw Copper |
+
+</details>
+
+<details>
+<summary><b>🟡 Plated tools</b> (8 items)</summary>
+
+| Item | Recipe |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plating_upgrade_smithing_template.png" alt="" width="32" height="32"> **Plating Upgrade** | Raw Gold, Gold Ingot, Raw Gold, stacked |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_sword.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_pickaxe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_axe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_shovel.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_hoe.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_shears.png" alt="" width="32" height="32"><img src="https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/items/plated_bone_arrow.png" alt="" width="32" height="32"><br>**Plated Bone** tools, shears and arrows | Smithing Table: Plating Upgrade + the reinforced version + Gold Ingot |
+
+</details>
+
+![Installation](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/installation.png)
+
+1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for Minecraft 1.20.1, 1.21.1 or 26.1 to 26.4. On NeoForge for 1.20.1, use the Forge version. Forge for 26.1 and 26.2 isn't supported, because Balm for Forge doesn't start on 26.1 and doesn't exist for 26.2: use Forge for 26.1.1 or newer.
+2. Download [**Balm**](https://modrinth.com/mod/balm) (required on every loader) and, on Fabric, [**Fabric API**](https://modrinth.com/mod/fabric-api).
+3. Put Primitive Start and its dependencies in your `mods` folder.
+4. Playing multiplayer? Install it on the server and on every client.
+
+![Configuration](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/configuration.png)
+
+The config file is created the first time you start the game, at `config/primitivestart-common.toml` (on NeoForge for 26.3 and newer: `config/primitivestart-local.toml`). On a server, the server's values for the first two options are sent to every player.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `requireAxeForLogs` | `true` | Logs only drop when broken with an axe. Turn it off to punch trees again. |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken (and cost the chicken half a heart). |
+| `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
+| `enableBoneDrops` | `true` | Animals drop up to two extra bones when they die. |
+| `boneDropItem` | `minecraft:bone` | The item dropped as the extra bone. |
+| `enableStickDrops` | `true` | Breaking leaves can drop a stick. |
+| `stickDropChance` | `15` | The chance, from `0` to `100`, that a leaf block drops a stick. |
+
+![Compatibility](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/compatibility.png)
+
+- **Other mods' materials:** recipes accept anything in the shared tags for bones, sticks, feathers, copper and gold, so copper and gold from other mods work too.
+- **Modded logs:** the axe rule covers everything in `#minecraft:logs`, so logs from other mods need an axe as well.
+- **Modded ores:** modpacks can add blocks to `#primitivestart:needs_copper_tool` to make them need a reinforced bone tool (or iron and up).
+- **Feather pluckers:** any shears can pluck a chicken, and modpacks can add other items to `#primitivestart:feather_plucker`.
+- **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
+
+Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).
+
+![FAQ](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/faq.png)
+
+**Can I still punch trees?**<br>
+Not by default: logs only drop for an axe, and the bone axe is the first one you can make. Set `requireAxeForLogs` to `false` to bring tree punching back.
+
+**Why won't my bone pickaxe mine copper ore?**<br>
+Bone tools mine like wooden ones. Use a stone pickaxe for copper, then reinforce your bone pickaxe for iron.
+
+**Can I add it to an existing world?**<br>
+Yes. Nothing you already have changes; from then on logs need an axe and iron ore needs a reinforced bone pickaxe or better.
+
+**Does it need to be on the server?**<br>
+Yes. In multiplayer, install it on the server and on every client.
+
+**What about older Minecraft versions?**<br>
+Older Forge-only builds for 1.18.2 and 1.19.2 are still on the versions page. This page describes the 1.20.1, 1.21.1 and 26.x versions.
+
+![Support](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/support.png)
+
+Bugs, crashes and suggestions go to the [issue tracker on GitHub](https://github.com/ISenseHostility/PrimitiveStart/issues). Please include your Minecraft version, mod loader and a log if something crashed.
+
+![Happy hunting](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/footer.png)

@@ -1,0 +1,11 @@
+{
+  "name": "primitive-start-branding",
+  "private": true,
+  "description": "Renders the Primitive Start logo, banners, section headers, diagrams and badges.",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
