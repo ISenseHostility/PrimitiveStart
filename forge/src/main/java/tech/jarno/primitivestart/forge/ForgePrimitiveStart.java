@@ -3,7 +3,9 @@ package tech.jarno.primitivestart.forge;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.forge.ForgeLoadContext;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Tiers;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -13,6 +15,9 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import tech.jarno.primitivestart.ModEvents;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.forge.client.ForgePrimitiveStartClient;
+import tech.jarno.primitivestart.item.ModTiers;
+
+import java.util.List;
 
 @Mod(PrimitiveStart.MOD_ID)
 public class ForgePrimitiveStart {
@@ -25,6 +30,7 @@ public class ForgePrimitiveStart {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ForgeLoadContext context = new ForgeLoadContext(modEventBus);
 
+        registerTiers();
         Balm.initializeMod(PrimitiveStart.MOD_ID, context, new PrimitiveStart());
         if (FMLEnvironment.dist.isClient()) {
             ForgePrimitiveStartClient.initialize(context);
@@ -32,6 +38,19 @@ public class ForgePrimitiveStart {
 
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.addListener(this::onEntityInteract);
+    }
+
+    /**
+     * Ranks the tool tiers in Forge's TierSortingRegistry, which vanilla's tools and other mods' tools (Tinkers'
+     * Construct, for one) ask whether a tool can harvest a block: bone next to wood, reinforced between stone and
+     * iron holding {@code #primitivestart:needs_copper_tool}, plated next to iron. "copper" and "plated" are the
+     * names 2.0.0 used. Needs to happen while the mod is constructed, before Forge sorts the tiers.
+     */
+    private static void registerTiers() {
+        TierSortingRegistry.registerTier(ModTiers.BONE, PrimitiveStart.id("bone"), List.of(Tiers.WOOD), List.of(Tiers.STONE));
+        TierSortingRegistry.registerTier(ModTiers.REINFORCED, PrimitiveStart.id("copper"), List.of(Tiers.STONE), List.of(Tiers.IRON));
+        TierSortingRegistry.registerTier(ModTiers.PLATED, PrimitiveStart.id("plated"), List.of(Tiers.IRON), List.of(Tiers.DIAMOND));
+        ModTiers.setRankedByLoader(TierSortingRegistry::isTierSorted);
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {

@@ -43,5 +43,9 @@ Dev runs: `./gradlew :forge:runClient`, `./gradlew :fabric:runClient` (and `runS
 
 - `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything.
+  On Forge the tool tiers are ranked in the `TierSortingRegistry` (bone next to wood, reinforced as `primitivestart:copper`
+  between stone and iron, plated next to iron), so other mods' tools that use it, like Tinkers' Construct's, follow the
+  same rule. A mixin keeps pickaxes and other diggers below iron away from these blocks on Fabric (and on Forge, for
+  tiers nobody ranked); tools that decide what they can harvest themselves keep their own answer on both loaders.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers` and
   `raw_golds`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods' versions work too.

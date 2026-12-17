@@ -10,16 +10,19 @@ import tech.jarno.primitivestart.ModTags;
 import tech.jarno.primitivestart.item.ModTiers;
 
 /**
- * Adds the "copper" harvest level that 1.20.1 has no room for between stone and iron:
- * blocks in {@code #primitivestart:needs_copper_tool} only drop when mined with a reinforced,
- * plated or iron-and-up tool. Works for Forge (whose ItemStack method is patched but keeps this name) and Fabric.
+ * Adds the "copper" harvest level that 1.20.1 has no room for between stone and iron: blocks in
+ * {@code #primitivestart:needs_copper_tool} do not drop for a pickaxe (or other digger) below iron: wood, stone, gold, bone.
+ * <p>
+ * It only ever takes a "yes" away from such diggers (see {@link ModTiers#isBelowCopperTier}). Other tools, like those
+ * of Tinkers' Construct, keep their own answer; on Forge the TierSortingRegistry holds them to the same rule.
+ * Works for Forge (whose ItemStack method is patched but keeps this name) and Fabric.
  */
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
 
     @Inject(method = "isCorrectToolForDrops", at = @At("RETURN"), cancellable = true)
     private void primitivestart$requireCopperTier(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ() && state.is(ModTags.NEEDS_COPPER_TOOL) && !ModTiers.isCopperTierOrBetter((ItemStack) (Object) this)) {
+        if (cir.getReturnValueZ() && state.is(ModTags.NEEDS_COPPER_TOOL) && ModTiers.isBelowCopperTier((ItemStack) (Object) this)) {
             cir.setReturnValue(false);
         }
     }
