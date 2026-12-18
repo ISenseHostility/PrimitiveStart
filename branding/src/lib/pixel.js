@@ -385,9 +385,10 @@
 
   // ------------------------------------------------------- lit 3D shapes
   /*
-   * For the big pickaxe: each part is a rounded solid (spheres and rods) seen
-   * from above. Where parts overlap, the one standing taller wins; each pixel
-   * is lit from the top left and picks its colour from its material's ramp.
+   * For the mod icon: each part is a rounded solid seen from above (spheres,
+   * rods, bevelled plates). Where parts overlap, the one standing taller wins;
+   * each pixel is lit from the top left and takes its colour from its
+   * material's ramp.
    */
 
   /** Height and surface normal of a sphere at point (X, Y), or null outside it. */
@@ -414,26 +415,17 @@
     };
   }
 
-  /** A tube along `points` ([x, y, t] from a curve), `radius(t)` thick. */
-  function tube(points, radius) {
+  /** A flat plate with bevelled edges, shaped by a signed distance (negative inside). */
+  function plate(sdf, bevel, height) {
     return (X, Y) => {
-      let best = null, bd = Infinity;
-      for (let i = 0; i < points.length - 1; i++) {
-        const [ax, ay, ta] = points[i], [bx, by, tb] = points[i + 1];
-        const [cx, cy, u] = nearest(X, Y, ax, ay, bx, by);
-        const d = Math.hypot(X - cx, Y - cy);
-        if (d < bd) { bd = d; best = [cx, cy, ta + (tb - ta) * u]; }
-      }
-      return dome(X, Y, best[0], best[1], radius(best[2]));
+      const d = -sdf(X, Y);
+      if (d < 0) return null;
+      const e = 0.05;
+      const gx = (sdf(X + e, Y) - sdf(X - e, Y)) / (2 * e), gy = (sdf(X, Y + e) - sdf(X, Y - e)) / (2 * e);
+      const k = Math.max(0, 1 - d / bevel); // 1 at the very edge, 0 once past the bevel
+      const nx = gx * k, ny = gy * k, nz = 1 - k * 0.35, m = Math.hypot(nx, ny, nz);
+      return { z: height * Math.min(1, d / bevel + 0.3), nx: nx / m, ny: ny / m, nz: nz / m };
     };
-  }
-
-  /** Points along a quadratic Bezier curve, as [x, y, t]. */
-  function bezier(p0, p1, p2, n = 120) {
-    return Array.from({ length: n + 1 }, (_, i) => {
-      const t = i / n, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
-      return [a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1], t];
-    });
   }
 
   // Light from the top left, a little in front.
@@ -444,67 +436,97 @@
     bone: [[0.93, C.white], [0.7, C.boneLight], [0.4, C.bone], [0.1, C.boneDim], [-0.3, C.boneDark], [-9, C.boneDeep]],
     wood: [[0.8, '#d39a62'], [0.48, C.woodLight], [0.1, C.wood], [-0.3, C.woodDark], [-9, C.woodDeep]],
     copper: [[0.88, '#ffd2a8'], [0.55, C.copperLight], [0.15, C.copper], [-0.3, C.copperDark], [-9, C.copperDeep]],
+    bark: [[0.7, C.wood], [0.35, '#7d4f2b'], [0, C.woodDark], [-0.4, '#4f2d18'], [-9, C.woodDeep]],
   };
 
   /**
-   * The bone pickaxe drawn big for the mod icon, laid out on the icon's 32×32
-   * grid (outlined, so 34×34: draw it at -1, -1). The head is a curved bone,
-   * thinner in the middle, with a pair of knobs at each end; the wooden handle
-   * runs under it and pokes out on top, bound with a few turns of copper wire.
+   * Renders parts ({ mat, z, group, at, paint? }) into a w×h sprite. `at(X, Y)`
+   * gives a part's height and normal there; `z` raises the whole part; `paint`
+   * can shift the ramp step (or return a colour) per pixel. A part tucked under
+   * another is shaded where they meet. Returns the sprite, plus `cell` (what is
+   * on top at each pixel) for touching up.
    */
-  S.bigPickaxe = () => {
-    const W = 32, H = 32;
-    // Symmetric about the line x + y = 31, which the handle runs along.
-    const P0 = [6.4, 7.2], P1 = [25.2, 5.6], P2 = [31 - P0[1], 31 - P0[0]];
-    const curve = bezier(P0, P1, P2);
-    const parts = [];
-
-    const thickness = (t) => { const e = Math.abs(t - 0.5) * 2; return 1.35 + 0.45 * e * e * e; };
-    parts.push({ mat: 'bone', z: 0, at: tube(curve, thickness) });
-    [[P0, P1], [P2, P1]].forEach(([end, ctrl]) => {
-      let tx = end[0] - ctrl[0], ty = end[1] - ctrl[1];
-      const m = Math.hypot(tx, ty); tx /= m; ty /= m;
-      [1, -1].forEach((side) => {
-        const kx = end[0] + tx * 0.2 - side * ty * 1.55, ky = end[1] + ty * 0.2 + side * tx * 1.55;
-        parts.push({ mat: 'bone', z: 0, at: (X, Y) => dome(X, Y, kx, ky, 1.62) });
-      });
-    });
-
-    // Positions along the handle, measured down from where it meets the head.
-    const [jx, jy] = curve[curve.length >> 1];
-    const down = (s) => [jx - s / Math.SQRT2, jy + s / Math.SQRT2];
-    parts.push({ mat: 'wood', z: -2, at: rod(...down(23.4), ...down(-3), 1.5) });
-    parts.push({ mat: 'copper', z: -0.6, at: rod(...down(0.7), ...down(7.4), 2, true), wire: true });
-
+  function solids(W, H, parts) {
     const cell = Array.from({ length: H }, () => Array(W).fill(null));
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       let top = null;
       parts.forEach((p) => {
         const h = p.at(x + 0.5, y + 0.5);
-        if (h && (!top || h.z + p.z > top.z)) top = { ...h, z: h.z + p.z, p };
+        if (h && (!top || h.z + (p.z || 0) > top.z)) top = { ...h, z: h.z + (p.z || 0), p };
       });
       if (!top) continue;
       const ramp = RAMPS[top.p.mat];
       const b = top.nx * SUN[0] + top.ny * SUN[1] + top.nz * SUN[2];
       let k = ramp.findIndex(([min]) => b >= min);
-      let patina = false;
-      if (top.p.wire && ((x - y) % 3 + 3) % 3 === 0) {
-        // Every third diagonal is the dark gap between two turns of wire, flecked with patina.
-        k = Math.min(ramp.length - 1, k + 2);
-        patina = (x + y) % 4 === 1 && k < ramp.length - 1;
-      }
-      cell[y][x] = { k, z: top.z, mat: top.p.mat, patina };
+      if (top.p.paint) k = top.p.paint(x, y, k, ramp) ?? k;
+      cell[y][x] = { k, z: top.z, mat: top.p.mat, group: top.p.group };
     }
-
-    // A part tucked under another is shaded where they meet, more so below and right of it.
     const data = cell.map((row, y) => row.map((c, x) => {
       if (!c) return null;
-      const over = (dx, dy) => { const n = cell[y + dy] && cell[y + dy][x + dx]; return n && n.mat !== c.mat && n.z > c.z; };
+      if (typeof c.k === 'string') return c.k;
+      const over = (dx, dy) => { const n = cell[y + dy] && cell[y + dy][x + dx]; return n && n.group !== c.group && n.z > c.z + 0.3; };
       const ramp = RAMPS[c.mat];
       const k = c.k + (over(-1, 0) || over(0, -1) ? 2 : over(1, 0) || over(0, 1) ? 1 : 0);
-      return c.patina && k === c.k ? C.patinaDark : ramp[Math.min(ramp.length - 1, k)][1];
+      return ramp[Math.min(ramp.length - 1, k)][1];
     }));
-    return outline({ w: W, h: H, data });
+    return { w: W, h: H, data, cell };
+  }
+
+  /**
+   * The mod icon's picture, laid out on its 32×32 grid (outlined, so 34×34:
+   * draw it at -1, -1): a bone axe sunk into a tree stump, because punching
+   * trees doesn't work any more. The blade is a wedge of bone with knobs at
+   * the back, bound to the handle with copper wire.
+   */
+  S.axeInStump = () => {
+    const parts = [];
+
+    // The stump: a ring of bark with the cut top facing up.
+    const cx = 15.5, ty = 21.4, rx = 12.6, ry = 4.6, by = 29;
+    parts.push({ mat: 'bark', group: 'stump', at: (X, Y) => {
+      const u = (X - cx) / rx;
+      if (Math.abs(u) > 1 || Y < ty || Y > by + ry * Math.sqrt(1 - u * u)) return null;
+      const nz = Math.sqrt(1 - u * u);
+      return { z: 5 + nz, nx: u, ny: 0.15, nz };
+    }, paint: (x, y, k, ramp) => (Math.round(x + 0.3 * y) % 3 === 0 ? Math.min(ramp.length - 1, k + 1) : k) });
+    // Growth rings round a dark heart, with a crack running out from it.
+    parts.push({ mat: 'bark', group: 'top', at: (X, Y) => (Math.hypot((X - cx) / rx, (Y - ty) / ry) > 1 ? null : { z: 7, nx: 0, ny: 0, nz: 1 }),
+      paint: (x, y) => {
+        const X = x + 0.5, Y = y + 0.5, e = Math.hypot((X - cx) / rx, (Y - ty) / ry);
+        if (e > 0.88) return X < cx && Y < ty ? '#a06a3a' : C.woodDark;
+        if (e < 0.17) return '#8a5a30';
+        if (Math.abs((Y - ty) - (X - cx - 1) * 0.45) < 0.5 && X > cx + 1.2 && X < cx + 5.6) return '#8a5a30';
+        return Math.round(e * 5.2) % 2 === 0 ? '#e0b67c' : '#c08f57';
+      } });
+
+    // The axe: the handle rises up and to the right from the head, whose blade
+    // has bitten into the top of the stump. (S, T) are across and along the handle.
+    const th = 33 * Math.PI / 180;
+    const vx = Math.cos(th), vy = -Math.sin(th); // up the handle
+    const ux = Math.sin(th), uy = Math.cos(th);  // towards the blade's edge
+    const ex = 10.8, ey = 13.6;                  // where the handle meets the head
+    const local = (X, Y) => [(X - ex) * ux + (Y - ey) * uy, (X - ex) * vx + (Y - ey) * vy];
+    const toScreen = (h) => h && { ...h, nx: h.nx * ux + h.ny * vx, ny: h.nx * uy + h.ny * vy };
+    const blade = plate((S, T) => Math.max(
+      S - (7 - 0.07 * T * T),                           // the curved edge
+      -S - 1.2,                                         // the back
+      Math.abs(T) - 1.75 - Math.max(0, S - 0.8) * 0.42, // the sides, flaring towards the edge
+    ), 1.3, 1.6);
+    const sunk = (X, Y) => Y > ty + 0.4 + (X - cx) * 0.05;
+    parts.push({ mat: 'bone', z: 10, group: 'blade', at: (X, Y) => (sunk(X, Y) ? null : toScreen(blade(...local(X, Y)))) });
+    [-1.35, 1.35].forEach((knob) => parts.push({ mat: 'bone', z: 10.1, group: 'blade',
+      at: (X, Y) => { const [S, T] = local(X, Y); return toScreen(dome(S, T, -1.6, knob, 1.5)); } }));
+    parts.push({ mat: 'wood', z: 9, group: 'handle', at: rod(ex - vx * 0.3, ey - vy * 0.3, ex + vx * 17, ey + vy * 15.6, 1.35) });
+    parts.push({ mat: 'copper', z: 9.6, group: 'wire', at: rod(ex + vx * 1.9, ey + vy * 1.9, ex + vx * 4.6, ey + vy * 4.6, 1.6, true),
+      paint: (x, y, k, ramp) => (Math.round((x + 0.5 - ex) * vx + (y + 0.5 - ey) * vy) % 2 === 0 ? Math.min(ramp.length - 1, k + 2) : k) });
+
+    const spr = solids(32, 32, parts);
+    // A dark slit where the blade goes into the wood.
+    for (let y = 1; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const here = spr.cell[y][x], above = spr.cell[y - 1][x];
+      if (here && here.group === 'top' && above && above.group === 'blade') spr.data[y][x] = C.woodDeep;
+    }
+    return outline(spr);
   };
 
   /** A bone lying on its side, knobs up and down at both ends. */
@@ -906,10 +928,7 @@
     return inside;
   }
 
-  /**
-   * The 32×32 mod icon: the bone pickaxe on a bevelled tile of copper-green
-   * rock, with copper and gold ore glinting around it.
-   */
+  /** The 32×32 mod icon: a bone axe sunk into a stump, on a bevelled tile of copper-green rock. */
   function icon() {
     const W = 32, H = 32;
     const sub = canvas(W, H);
@@ -918,43 +937,29 @@
     const snap = () => { d = c.getImageData(0, 0, W, H).data; };
     const at = (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
 
-    // Rock: dark in the corners, lit up behind the pickaxe.
+    // Rock: dark in the corners, lit up behind the axe.
     rect(c, 0, 0, W, H, C.t1);
     const inside = frame(c, W, H, 3, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
-    glow(c, 16, 15, 23, [C.t2, C.t3, C.t4, C.t5], inner);
+    glow(c, 16, 13, 22, [C.t2, C.t3, C.t4, C.t5], inner);
 
     // Chips in the rock: a lit pixel over a shadowed one.
     snap();
-    const rand = rng(11);
-    for (let k = 0; k < 30; k++) {
+    const rand = rng(9);
+    for (let k = 0; k < 22; k++) {
       const x = 2 + Math.floor(rand() * (W - 5)), y = 2 + Math.floor(rand() * (H - 5));
       if (!inner(x, y) || !inner(x + 1, y + 1)) continue;
       px(c, x, y, shade(at(x, y), 1.25));
       px(c, x + 1, y + 1, shade(at(x + 1, y + 1), 0.75));
     }
 
-    // Copper ore up in the corner and gold down below: where the pickaxe is headed.
-    // l, f and d are the ore's light, fill and dark, p is patina, s the shadow it casts.
-    const vein = (x0, y0, col, rows) => {
-      snap();
-      rows.forEach((r, j) => [...r].forEach((ch, i) => {
-        const x = x0 + i, y = y0 + j;
-        if (ch === 's') px(c, x, y, shade(at(x, y), 0.62));
-        else if (ch !== '.') px(c, x, y, { l: col.light, f: col.fill, d: col.dark, p: C.patina }[ch]);
-      }));
-    };
-    vein(24, 3, { light: C.copperLight, fill: C.copper, dark: C.copperDark }, ['.lf...', 'lffs..', 'fpds.l', '.ss.fd', '....s.']);
-    vein(15, 21, { light: C.goldLight, fill: C.gold, dark: C.goldDark }, ['.lf...', 'lffs..', 'fdds.l', '.ss.fd', '....s.']);
-
-    // The pickaxe, with its shadow on the rock.
-    const pick = S.bigPickaxe();
+    // The stump and axe, with their shadow on the rock.
+    const art = S.axeInStump();
     snap();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (inner(x, y) && pick.data[y] && pick.data[y][x]) px(c, x, y, shade(at(x, y), 0.55));
+      if (inner(x, y) && art.data[y] && art.data[y][x]) px(c, x, y, shade(at(x, y), 0.5));
     }
-    draw(c, pick, -1, -1);
-    draw(c, S.sparkle(C.goldLight, C.white, null), 17, 16);
+    draw(c, art, -1, -1);
 
     // Bevelled edge: lit along the top and left, in shadow along the bottom and right.
     frame(c, W, H, 3, C.ink, null);
