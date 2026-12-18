@@ -383,43 +383,129 @@
     return { w: w + 2, h: h + 2, data };
   }
 
-  const BONE = { fill: C.bone, light: C.boneLight, dark: C.boneDark };
-  const WOOD = { fill: C.wood, light: C.woodLight, dark: C.woodDark };
-  const COPPER = { fill: C.copper, light: C.copperLight, dark: C.copperDark };
+  // ------------------------------------------------------- lit 3D shapes
+  /*
+   * For the big pickaxe: each part is a rounded solid (spheres and rods) seen
+   * from above. Where parts overlap, the one standing taller wins; each pixel
+   * is lit from the top left and picks its colour from its material's ramp.
+   */
+
+  /** Height and surface normal of a sphere at point (X, Y), or null outside it. */
+  function dome(X, Y, cx, cy, r) {
+    const dx = X - cx, dy = Y - cy, d2 = dx * dx + dy * dy;
+    if (d2 > r * r) return null;
+    const z = Math.sqrt(r * r - d2);
+    return { z, nx: dx / r, ny: dy / r, nz: z / r };
+  }
+
+  /** The point of segment a-b nearest to (X, Y), and how far along it lies (0..1). */
+  function nearest(X, Y, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    return [ax + t * dx, ay + t * dy, t];
+  }
+
+  /** A rod from a to b; with `square`, its ends are cut off flat instead of rounded. */
+  function rod(ax, ay, bx, by, r, square = false) {
+    return (X, Y) => {
+      const [cx, cy, t] = nearest(X, Y, ax, ay, bx, by);
+      if (square && (t <= 0 || t >= 1)) return null;
+      return dome(X, Y, cx, cy, r);
+    };
+  }
+
+  /** A tube along `points` ([x, y, t] from a curve), `radius(t)` thick. */
+  function tube(points, radius) {
+    return (X, Y) => {
+      let best = null, bd = Infinity;
+      for (let i = 0; i < points.length - 1; i++) {
+        const [ax, ay, ta] = points[i], [bx, by, tb] = points[i + 1];
+        const [cx, cy, u] = nearest(X, Y, ax, ay, bx, by);
+        const d = Math.hypot(X - cx, Y - cy);
+        if (d < bd) { bd = d; best = [cx, cy, ta + (tb - ta) * u]; }
+      }
+      return dome(X, Y, best[0], best[1], radius(best[2]));
+    };
+  }
+
+  /** Points along a quadratic Bezier curve, as [x, y, t]. */
+  function bezier(p0, p1, p2, n = 120) {
+    return Array.from({ length: n + 1 }, (_, i) => {
+      const t = i / n, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
+      return [a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1], t];
+    });
+  }
+
+  // Light from the top left, a little in front.
+  const SUN = (() => { const v = [-0.62, -0.72, 0.78], m = Math.hypot(...v); return v.map((k) => k / m); })();
+
+  // Colour ramps, brightest first: [lowest brightness for this colour, colour].
+  const RAMPS = {
+    bone: [[0.93, C.white], [0.7, C.boneLight], [0.4, C.bone], [0.1, C.boneDim], [-0.3, C.boneDark], [-9, C.boneDeep]],
+    wood: [[0.8, '#d39a62'], [0.48, C.woodLight], [0.1, C.wood], [-0.3, C.woodDark], [-9, C.woodDeep]],
+    copper: [[0.88, '#ffd2a8'], [0.55, C.copperLight], [0.15, C.copper], [-0.3, C.copperDark], [-9, C.copperDeep]],
+  };
 
   /**
-   * The bone pickaxe drawn big for the mod icon: a curved bone for a head,
-   * knobbly at both ends, lashed to a wooden handle with copper wire.
+   * The bone pickaxe drawn big for the mod icon, laid out on the icon's 32×32
+   * grid (outlined, so 34×34: draw it at -1, -1). The head is a curved bone,
+   * thinner in the middle, with a pair of knobs at each end; the wooden handle
+   * runs under it and pokes out on top, bound with a few turns of copper wire.
    */
-  S.bigPickaxe = () => shaded([
-    '..bb....................',
-    '.bbbb...................',
-    '.bbbbbbbb...............',
-    '..bbbbbbbbbb............',
-    '.bbbbbbbbbbbbb..........',
-    '.bbbbbddddbbbbbb........',
-    '.bbbb.....dddbbbbb......',
-    '..bb.........ddbbbb.....',
-    '...............dbbbb....',
-    '..............ccdbbbb...',
-    '.............cpCcdbbb...',
-    '............wcCcc.dbbbb.',
-    '...........wwwcc...dbbb.',
-    '..........wwwg.....dbbb.',
-    '.........wwwg......dbbbb',
-    '........wwwg.......dbbbb',
-    '.......wwwg.......bbbbbb',
-    '......wwwg........bbbbbb',
-    '.....wwwg..........bb.bb',
-    '....wwwg................',
-    '...wwwg.................',
-    '..wwwg..................',
-    '.wwwg...................',
-    '.www....................',
-  ], {
-    b: BONE, d: { fill: C.boneDim }, w: WOOD, g: { fill: C.woodDark },
-    c: COPPER, C: { fill: C.copperDark }, p: { fill: C.patina },
-  }, { flat: 'dgCp' });
+  S.bigPickaxe = () => {
+    const W = 32, H = 32;
+    // Symmetric about the line x + y = 31, which the handle runs along.
+    const P0 = [6.4, 7.2], P1 = [25.2, 5.6], P2 = [31 - P0[1], 31 - P0[0]];
+    const curve = bezier(P0, P1, P2);
+    const parts = [];
+
+    const thickness = (t) => { const e = Math.abs(t - 0.5) * 2; return 1.35 + 0.45 * e * e * e; };
+    parts.push({ mat: 'bone', z: 0, at: tube(curve, thickness) });
+    [[P0, P1], [P2, P1]].forEach(([end, ctrl]) => {
+      let tx = end[0] - ctrl[0], ty = end[1] - ctrl[1];
+      const m = Math.hypot(tx, ty); tx /= m; ty /= m;
+      [1, -1].forEach((side) => {
+        const kx = end[0] + tx * 0.2 - side * ty * 1.55, ky = end[1] + ty * 0.2 + side * tx * 1.55;
+        parts.push({ mat: 'bone', z: 0, at: (X, Y) => dome(X, Y, kx, ky, 1.62) });
+      });
+    });
+
+    // Positions along the handle, measured down from where it meets the head.
+    const [jx, jy] = curve[curve.length >> 1];
+    const down = (s) => [jx - s / Math.SQRT2, jy + s / Math.SQRT2];
+    parts.push({ mat: 'wood', z: -2, at: rod(...down(23.4), ...down(-3), 1.5) });
+    parts.push({ mat: 'copper', z: -0.6, at: rod(...down(0.7), ...down(7.4), 2, true), wire: true });
+
+    const cell = Array.from({ length: H }, () => Array(W).fill(null));
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let top = null;
+      parts.forEach((p) => {
+        const h = p.at(x + 0.5, y + 0.5);
+        if (h && (!top || h.z + p.z > top.z)) top = { ...h, z: h.z + p.z, p };
+      });
+      if (!top) continue;
+      const ramp = RAMPS[top.p.mat];
+      const b = top.nx * SUN[0] + top.ny * SUN[1] + top.nz * SUN[2];
+      let k = ramp.findIndex(([min]) => b >= min);
+      let patina = false;
+      if (top.p.wire && ((x - y) % 3 + 3) % 3 === 0) {
+        // Every third diagonal is the dark gap between two turns of wire, flecked with patina.
+        k = Math.min(ramp.length - 1, k + 2);
+        patina = (x + y) % 4 === 1 && k < ramp.length - 1;
+      }
+      cell[y][x] = { k, z: top.z, mat: top.p.mat, patina };
+    }
+
+    // A part tucked under another is shaded where they meet, more so below and right of it.
+    const data = cell.map((row, y) => row.map((c, x) => {
+      if (!c) return null;
+      const over = (dx, dy) => { const n = cell[y + dy] && cell[y + dy][x + dx]; return n && n.mat !== c.mat && n.z > c.z; };
+      const ramp = RAMPS[c.mat];
+      const k = c.k + (over(-1, 0) || over(0, -1) ? 2 : over(1, 0) || over(0, 1) ? 1 : 0);
+      return c.patina && k === c.k ? C.patinaDark : ramp[Math.min(ramp.length - 1, k)][1];
+    }));
+    return outline({ w: W, h: H, data });
+  };
 
   /** A bone lying on its side, knobs up and down at both ends. */
   S.boneFlat = (len = 11) => mask([
@@ -820,31 +906,64 @@
     return inside;
   }
 
-  /** The 32×32 mod icon: a bone pickaxe against copper-green rock, ore glinting around it. */
+  /**
+   * The 32×32 mod icon: the bone pickaxe on a bevelled tile of copper-green
+   * rock, with copper and gold ore glinting around it.
+   */
   function icon() {
     const W = 32, H = 32;
     const sub = canvas(W, H);
-    const c = sub.getContext('2d');
+    const c = sub.getContext('2d', { willReadFrequently: true });
+    let d;
+    const snap = () => { d = c.getImageData(0, 0, W, H).data; };
+    const at = (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
 
-    // Rock with a copper-green sheen, brightest behind the pickaxe.
-    vGradient(c, 0, 0, W, H, [C.t1, C.t2, C.t3, C.t3]);
+    // Rock: dark in the corners, lit up behind the pickaxe.
+    rect(c, 0, 0, W, H, C.t1);
     const inside = frame(c, W, H, 3, C.ink, null);
     const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
-    glow(c, 15, 15, 20, [C.t3, C.t4, C.t5, C.t6], inner);
-    grain(c, 1, 1, W - 2, H - 2, 3, 0.03, [C.t1, C.t6], inner);
+    glow(c, 16, 15, 23, [C.t2, C.t3, C.t4, C.t5], inner);
 
-    // Copper and gold glinting in the rock: where the pickaxe is headed.
-    ore(c, 26, 5, 7, { fill: C.copper, light: C.copperLight, dark: C.copperDark }, 2);
-    px(c, 27, 6, C.patina);
-    ore(c, 27, 27, 12, { fill: C.gold, light: C.goldLight, dark: C.goldDark }, 2);
+    // Chips in the rock: a lit pixel over a shadowed one.
+    snap();
+    const rand = rng(11);
+    for (let k = 0; k < 30; k++) {
+      const x = 2 + Math.floor(rand() * (W - 5)), y = 2 + Math.floor(rand() * (H - 5));
+      if (!inner(x, y) || !inner(x + 1, y + 1)) continue;
+      px(c, x, y, shade(at(x, y), 1.25));
+      px(c, x + 1, y + 1, shade(at(x + 1, y + 1), 0.75));
+    }
 
-    // Embers drifting up.
-    [[9, 4, C.flameHot], [17, 28, C.flameHot], [4, 22, C.flame], [12, 9, C.flameCore], [6, 13, C.flame]]
-      .forEach(([x, y, col]) => px(c, x, y, col));
+    // Copper ore up in the corner and gold down below: where the pickaxe is headed.
+    // l, f and d are the ore's light, fill and dark, p is patina, s the shadow it casts.
+    const vein = (x0, y0, col, rows) => {
+      snap();
+      rows.forEach((r, j) => [...r].forEach((ch, i) => {
+        const x = x0 + i, y = y0 + j;
+        if (ch === 's') px(c, x, y, shade(at(x, y), 0.62));
+        else if (ch !== '.') px(c, x, y, { l: col.light, f: col.fill, d: col.dark, p: C.patina }[ch]);
+      }));
+    };
+    vein(24, 3, { light: C.copperLight, fill: C.copper, dark: C.copperDark }, ['.lf...', 'lffs..', 'fpds.l', '.ss.fd', '....s.']);
+    vein(15, 21, { light: C.goldLight, fill: C.gold, dark: C.goldDark }, ['.lf...', 'lffs..', 'fdds.l', '.ss.fd', '....s.']);
 
-    draw(c, S.bigPickaxe(), 3, 3);
+    // The pickaxe, with its shadow on the rock.
+    const pick = S.bigPickaxe();
+    snap();
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (inner(x, y) && pick.data[y] && pick.data[y][x]) px(c, x, y, shade(at(x, y), 0.55));
+    }
+    draw(c, pick, -1, -1);
+    draw(c, S.sparkle(C.goldLight, C.white, null), 17, 16);
 
+    // Bevelled edge: lit along the top and left, in shadow along the bottom and right.
     frame(c, W, H, 3, C.ink, null);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!inner(x, y)) continue;
+      const tl = !inner(x - 1, y) || !inner(x, y - 1), br = !inner(x + 1, y) || !inner(x, y + 1);
+      if (tl && !br) px(c, x, y, C.t6);
+      else if (br && !tl) px(c, x, y, C.t0);
+    }
     return sub;
   }
 
