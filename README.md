@@ -75,7 +75,7 @@ Every tool comes in three tiers. You craft the bone tier, then upgrade each tool
 For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, iron 250 and 6. A normal arrow does 2 damage.
 
 > [!TIP]
-> Iron ore needs a reinforced bone tool, or an iron or better one. Stone, gold and bone tools break it without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron.
+> Iron ore needs a reinforced bone tool, or an iron or better one, and so do the raw iron blocks in iron ore veins. Stone, gold and bone tools break them without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron.
 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.png" alt="Recipes" width="100%">
@@ -170,7 +170,7 @@ stickDropChance = 15
 | Option | Default | What it does |
 | --- | --- | --- |
 | `requireAxeForLogs` | `true` | Logs only drop when broken with an axe. Turn it off to punch trees again. |
-| `enablePlucking` | `true` | Shears pluck a feather from a chicken (and cost the chicken half a heart). |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken. Each pluck costs the chicken half a heart, but never its last one, and chicks can't be plucked. |
 | `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
 | `enableBoneDrops` | `true` | Animals drop up to two extra bones when they die. |
 | `boneDropItem` | `minecraft:bone` | The item dropped as the extra bone. |
@@ -182,7 +182,7 @@ stickDropChance = 15
 
 - **Other mods' materials:** recipes use the tags `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers` and `raw_golds`. Each holds the vanilla item plus the loaders' shared tags for it, so copper and gold from other mods work too.
 - **Modded logs:** the axe rule covers everything in `#minecraft:logs`, so logs from other mods need an axe as well.
-- **Modded ores:** add a block to `#primitivestart:needs_copper_tool` to make it need a reinforced bone tool (or iron and up). It holds iron ore and deepslate iron ore by default.
+- **Modded ores:** add a block to `#primitivestart:needs_copper_tool` to make it need a reinforced bone tool (or iron and up). By default it holds iron ore, deepslate iron ore, raw iron blocks (they generate in iron ore veins) and other mods' iron ores from `#c:ores/iron`.
 - **Feather pluckers:** any shears can pluck a chicken. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
 - **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.

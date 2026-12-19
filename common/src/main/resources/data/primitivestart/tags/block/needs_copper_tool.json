@@ -1,7 +1,15 @@
 {
   "replace": false,
   "values": [
-    "minecraft:iron_ore",
-    "minecraft:deepslate_iron_ore"
+    "#minecraft:iron_ores",
+    "minecraft:raw_iron_block",
+    {
+      "id": "#c:ores/iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_iron",
+      "required": false
+    }
   ]
 }

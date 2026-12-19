@@ -59,7 +59,7 @@ Every tool comes in three tiers. You craft the bone tier, then upgrade each tool
 
 For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, iron 250 and 6. A normal arrow does 2 damage.
 
-**Iron ore needs a reinforced bone tool**, or an iron or better one. Stone, gold and bone tools break it without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron.
+**Iron ore needs a reinforced bone tool**, or an iron or better one, and so do the raw iron blocks in iron ore veins. Stone, gold and bone tools break them without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron.
 
 ![Recipes](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/recipes.png)
 
@@ -127,7 +127,7 @@ The config file is created the first time you start the game, at `config/primiti
 | Option | Default | What it does |
 | --- | --- | --- |
 | `requireAxeForLogs` | `true` | Logs only drop when broken with an axe. Turn it off to punch trees again. |
-| `enablePlucking` | `true` | Shears pluck a feather from a chicken (and cost the chicken half a heart). |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken. Each pluck costs the chicken half a heart, but never its last one, and chicks can't be plucked. |
 | `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
 | `enableBoneDrops` | `true` | Animals drop up to two extra bones when they die. |
 | `boneDropItem` | `minecraft:bone` | The item dropped as the extra bone. |
