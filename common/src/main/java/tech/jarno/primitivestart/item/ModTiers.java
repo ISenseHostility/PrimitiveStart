@@ -11,8 +11,8 @@ import java.util.function.Supplier;
 /**
  * Tool tiers. Since 1.21 harvest levels are block tags ({@code incorrect_for_*_tool}):
  * <ul>
- *     <li>BONE: like wood, and also can not harvest {@code #primitivestart:needs_copper_tool} (iron ore).</li>
- *     <li>REINFORCED (raw copper): like stone, but it can harvest iron ore.</li>
+ *     <li>BONE: like wood, and also can not harvest {@code #primitivestart:needs_copper_tool} (iron ore and raw iron blocks).</li>
+ *     <li>REINFORCED (raw copper): like stone, but it can harvest iron ore and raw iron blocks.</li>
  *     <li>PLATED (gold): like iron.</li>
  * </ul>
  * The data pack also adds {@code #primitivestart:needs_copper_tool} to vanilla's wood, stone and gold tags.

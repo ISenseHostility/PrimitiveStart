@@ -45,6 +45,7 @@ the latest Balm.
 ## Tags
 
 - `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
-- `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything.
+- `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
+  default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers` and
   `raw_golds`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods' versions work too.

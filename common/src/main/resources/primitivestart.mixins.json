@@ -4,6 +4,7 @@
   "package": "tech.jarno.primitivestart.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BlockMixin",
     "BlockStateBaseMixin",
     "EnchantmentHelperMixin"
   ],
