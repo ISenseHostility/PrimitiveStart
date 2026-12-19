@@ -42,7 +42,8 @@ Dev runs: `./gradlew :forge:runClient`, `./gradlew :fabric:runClient` (and `runS
 ## Tags
 
 - `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
-- `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything.
+- `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
+  default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
   On Forge the tool tiers are ranked in the `TierSortingRegistry` (bone next to wood, reinforced as `primitivestart:copper`
   between stone and iron, plated next to iron), so other mods' tools that use it, like Tinkers' Construct's, follow the
   same rule. A mixin keeps pickaxes and other diggers below iron away from these blocks on Fabric (and on Forge, for

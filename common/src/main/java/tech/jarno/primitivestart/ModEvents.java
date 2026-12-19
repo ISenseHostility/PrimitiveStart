@@ -1,8 +1,8 @@
 package tech.jarno.primitivestart;
 
 import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.event.BreakBlockEvent;
 import net.blay09.mods.balm.api.event.LivingDeathEvent;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -23,31 +23,44 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class ModEvents {
+
+    /** Damage a pluck does to the chicken. A chicken with this much health or less left is not plucked. */
+    private static final float PLUCK_DAMAGE = 1.0F;
+
+    /** Item ids from the config, resolved once per value so a bad id is reported once and not on every drop. */
+    private static final Map<String, Item> CONFIG_ITEMS = new ConcurrentHashMap<>();
 
     private ModEvents() {
     }
 
     public static void initialize() {
-        Balm.getEvents().onEvent(BreakBlockEvent.class, ModEvents::onBreakBlock);
         Balm.getEvents().onEvent(LivingDeathEvent.class, ModEvents::onLivingDeath);
     }
 
-    private static void onBreakBlock(BreakBlockEvent event) {
-        Level level = event.getLevel();
-        Player player = event.getPlayer();
-        if (level.isClientSide() || player == null || player.isCreative()) {
+    /**
+     * Leaves a player broke have a chance to drop a stick. Called from {@code BlockMixin} at the start of
+     * {@code Block#playerDestroy}, which every loader only calls once the break went through: after its break event
+     * (so claim and protection mods can still cancel the break) and after the block was removed. Creative mode never
+     * gets there.
+     */
+    public static void dropStickFromLeaves(Level level, Player player, BlockPos pos, BlockState state) {
+        if (level.isClientSide() || player.isCreative() || !state.is(BlockTags.LEAVES)) {
             return;
         }
 
         PrimitiveStartConfig config = PrimitiveStart.config();
-        BlockState state = event.getState();
-        if (config.enableStickDrops && state.is(BlockTags.LEAVES)) {
+        if (config.enableStickDrops) {
             int chance = config.stickDropChance;
             if (chance > 0 && level.getRandom().nextInt(100) < chance) {
                 // popResource honours the doTileDrops game rule
-                Block.popResource(level, event.getPos(), new ItemStack(Items.STICK));
+                Block.popResource(level, pos, new ItemStack(Items.STICK));
             }
         }
     }
@@ -64,7 +77,7 @@ public final class ModEvents {
             return;
         }
 
-        Item boneItem = getItemFromId(config.boneDropItem);
+        Item boneItem = configItem("boneDropItem", config.boneDropItem);
         if (boneItem == Items.AIR) {
             return;
         }
@@ -81,6 +94,9 @@ public final class ModEvents {
      * Shears (or anything in {@code #primitivestart:feather_plucker}) on a chicken pluck a feather. Called from Forge's
      * EntityInteract event and from a Fabric mixin on Player#interactOn (the same place Forge fires its event), because
      * Balm has no common event for it.
+     * <p>
+     * Each pluck costs the chicken half a heart, and no feather comes off when that hit doesn't land. Plucking never
+     * kills: baby chickens and chickens down to their last half heart are left alone.
      *
      * @return a consuming result when the interaction was handled, otherwise {@link InteractionResult#PASS}
      */
@@ -90,17 +106,25 @@ public final class ModEvents {
         }
 
         ItemStack stack = player.getItemInHand(hand);
-        if (!isFeatherPlucker(stack) || !chicken.isAlive() || chicken.hurtTime > 0) {
+        // Health and age are synced to the client, so it predicts the same outcome as the server
+        if (!isFeatherPlucker(stack) || !chicken.isAlive() || chicken.isBaby() || chicken.hurtTime > 0
+                || chicken.getHealth() <= PLUCK_DAMAGE) {
             return InteractionResult.PASS;
         }
 
         if (!level.isClientSide()) {
-            Item featherItem = getItemFromId(PrimitiveStart.config().featherDropItem);
+            // The half heart is the price of the feather: when the hit doesn't land (the chicken is invulnerable,
+            // still recovering from the last hit, or another mod protects it) nothing is plucked
+            if (!chicken.hurt(chicken.damageSources().generic(), PLUCK_DAMAGE)) {
+                return InteractionResult.PASS;
+            }
+            Item featherItem = configItem("featherDropItem", PrimitiveStart.config().featherDropItem);
             if (featherItem != Items.AIR) {
                 chicken.spawnAtLocation(new ItemStack(featherItem));
             }
             level.playSound(null, chicken, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
-            chicken.hurt(chicken.damageSources().generic(), 1.0F);
+            // Like shearing a sheep, so sculk sensors pick it up
+            chicken.gameEvent(GameEvent.SHEAR, player);
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
 
@@ -112,12 +136,19 @@ public final class ModEvents {
         return stack.getItem() instanceof ShearsItem || stack.is(ModTags.FEATHER_PLUCKERS);
     }
 
-    public static Item getItemFromId(String itemId) {
-        ResourceLocation location = ResourceLocation.tryParse(itemId);
-        if (location == null) {
-            PrimitiveStart.LOGGER.warn("Invalid item id '{}' in the Primitive Start config", itemId);
-            return Items.AIR;
-        }
-        return BuiltInRegistries.ITEM.get(location);
+    /**
+     * The item a config option names, or air (nothing drops) when it names no item. Looked up once per value and
+     * cached, so a mistyped id is logged once, also when the config is changed while the game runs.
+     */
+    private static Item configItem(String option, String itemId) {
+        return CONFIG_ITEMS.computeIfAbsent(option + "=" + itemId, key -> {
+            ResourceLocation location = ResourceLocation.tryParse(itemId);
+            Optional<Item> item = location == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(location);
+            if (item.isEmpty()) {
+                PrimitiveStart.LOGGER.warn("Primitive Start config: {} is '{}', which is not an item, so nothing drops", option, itemId);
+                return Items.AIR;
+            }
+            return item.get();
+        });
     }
 }

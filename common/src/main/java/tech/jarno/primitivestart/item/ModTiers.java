@@ -17,7 +17,7 @@ import java.util.function.Supplier;
  * <ul>
  *     <li>BONE: wood level.</li>
  *     <li>REINFORCED (raw copper): stone level, plus it can harvest {@code #primitivestart:needs_copper_tool}
- *     (iron ore), which stone, wood, gold and bone tools cannot.</li>
+ *     (iron ore and raw iron blocks), which stone, wood, gold and bone tools cannot.</li>
  *     <li>PLATED (gold): iron level.</li>
  * </ul>
  * The needs_copper_tool rule is applied in two places:
