@@ -13,14 +13,14 @@ import java.util.function.Supplier;
  * <ul>
  *     <li>BONE: like wood, and also can not harvest {@code #primitivestart:needs_copper_tool} (iron ore and raw iron blocks).</li>
  *     <li>REINFORCED (raw copper): like stone, but it can harvest iron ore and raw iron blocks.</li>
- *     <li>PLATED (gold): like iron.</li>
+ *     <li>PLATED (gold): like iron, with more durability and enchantability, since it needs gold and so comes after iron.</li>
  * </ul>
  * The data pack also adds {@code #primitivestart:needs_copper_tool} to vanilla's wood, stone and gold tags.
  */
 public enum ModTiers implements Tier {
     BONE(ModTags.INCORRECT_FOR_BONE_TOOL, 95, 2.0F, 0.0F, 15, () -> Ingredient.of(ModTags.BONES)),
     REINFORCED(ModTags.INCORRECT_FOR_REINFORCED_TOOL, 190, 5.0F, 2.0F, 14, () -> Ingredient.of(ModTags.RAW_COPPERS)),
-    PLATED(ModTags.INCORRECT_FOR_PLATED_TOOL, 200, 6.0F, 2.0F, 25, () -> Ingredient.of(ModTags.GOLD_INGOTS));
+    PLATED(ModTags.INCORRECT_FOR_PLATED_TOOL, 375, 6.0F, 2.0F, 25, () -> Ingredient.of(ModTags.GOLD_INGOTS));
 
     private final TagKey<Block> incorrectBlocksForDrops;
     private final int uses;

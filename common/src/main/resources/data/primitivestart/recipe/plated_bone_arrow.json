@@ -1,15 +1,21 @@
 {
-  "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "primitivestart:plating_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "primitivestart:reinforced_bone_arrow"
-  },
-  "addition": {
-    "tag": "primitivestart:gold_ingots"
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#n#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "primitivestart:reinforced_bone_arrow"
+    },
+    "n": {
+      "tag": "primitivestart:gold_nuggets"
+    }
   },
   "result": {
-    "id": "primitivestart:plated_bone_arrow"
+    "id": "primitivestart:plated_bone_arrow",
+    "count": 8
   }
 }

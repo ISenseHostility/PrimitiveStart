@@ -12,6 +12,9 @@ public class PrimitiveStartConfig {
     @Comment("Logs (#minecraft:logs) can only be harvested with an axe. Without one they break slowly and drop nothing.")
     public boolean requireAxeForLogs = true;
 
+    @Comment("The first time a player hits a log without an axe, tell them on the action bar that logs need one.")
+    public boolean showLogHint = true;
+
     // Synced so the client swings the hand only when the server will actually pluck.
     @Synced
     @Comment("Use shears on a chicken to pluck a feather from it.")

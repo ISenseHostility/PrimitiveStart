@@ -14,6 +14,7 @@ import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ItemLike;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.block.ModBlocks;
@@ -74,7 +75,7 @@ public final class ModItems {
 
         // Reinforced (raw copper, stone level that can mine iron ore)
         register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = sword(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = pickaxe(ModTiers.REINFORCED));
+        register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = pickaxeThatMinesIron(ModTiers.REINFORCED));
         register(items, "reinforced_bone_axe", id -> reinforcedBoneAxe = axe(ModTiers.REINFORCED, 6.0F, -3.1F));
         register(items, "reinforced_bone_shovel", id -> reinforcedBoneShovel = shovel(ModTiers.REINFORCED));
         register(items, "reinforced_bone_hoe", id -> reinforcedBoneHoe = hoe(ModTiers.REINFORCED, -2.0F, -1.0F));
@@ -83,7 +84,7 @@ public final class ModItems {
 
         // Plated (gold, iron level)
         register(items, "plated_bone_sword", id -> platedBoneSword = sword(ModTiers.PLATED));
-        register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = pickaxe(ModTiers.PLATED));
+        register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = pickaxeThatMinesIron(ModTiers.PLATED));
         register(items, "plated_bone_axe", id -> platedBoneAxe = axe(ModTiers.PLATED, 6.0F, -3.1F));
         register(items, "plated_bone_shovel", id -> platedBoneShovel = shovel(ModTiers.PLATED));
         register(items, "plated_bone_hoe", id -> platedBoneHoe = hoe(ModTiers.PLATED, -2.0F, -1.0F));
@@ -125,6 +126,17 @@ public final class ModItems {
         return new PickaxeItem(tier, new Item.Properties().attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F)));
     }
 
+    /** Stone pickaxes can't mine iron ore with this mod; these can, and their tooltip says so. */
+    private static Item pickaxeThatMinesIron(ModTiers tier) {
+        Component tooltip = Component.translatable("item.primitivestart.tooltip.can_mine_iron_ore").withStyle(ChatFormatting.GRAY);
+        return new PickaxeItem(tier, new Item.Properties().attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F))) {
+            @Override
+            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+                lines.add(tooltip);
+            }
+        };
+    }
+
     private static Item axe(ModTiers tier, float damage, float speed) {
         return new AxeItem(tier, new Item.Properties().attributes(AxeItem.createAttributes(tier, damage, speed)));
     }
@@ -139,7 +151,7 @@ public final class ModItems {
 
     /** Shears need the vanilla shears tool component, otherwise they mine leaves, wool and cobwebs at hand speed. */
     private static Item createShears(ModTiers tier) {
-        return new BoneShearsItem(new Item.Properties()
+        return new BoneShearsItem(tier, new Item.Properties()
                 .durability(tier.getUses())
                 .component(DataComponents.TOOL, ShearsItem.createToolProperties()));
     }
@@ -157,7 +169,8 @@ public final class ModItems {
                         ResourceLocation.withDefaultNamespace("item/empty_slot_pickaxe"),
                         ResourceLocation.withDefaultNamespace("item/empty_slot_axe"),
                         ResourceLocation.withDefaultNamespace("item/empty_slot_shovel"),
-                        ResourceLocation.withDefaultNamespace("item/empty_slot_hoe")
+                        ResourceLocation.withDefaultNamespace("item/empty_slot_hoe"),
+                        PrimitiveStart.id("item/empty_slot_shears")
                 ),
                 List.of(additionSlotIcon)
         );
