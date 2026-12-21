@@ -28,7 +28,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity, and get stronger when you upgrade them.
 - **⚙️ Configurable:** the axe rule, plucking, bone drops and stick drops can each be switched off, and the stick chance and dropped items can be changed.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.
-- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
 
 ![Your first day](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/first-day.png)
 
@@ -115,7 +115,7 @@ The same shapes as the wooden tools, with bones where the planks would go.
 
 ![Installation](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/installation.png)
 
-1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for Minecraft 1.20.1, 1.21.1 or 26.1 to 26.4. On NeoForge for 1.20.1, use the Forge version. Forge for 26.1 and 26.2 isn't supported, because Balm for Forge doesn't start on 26.1 and doesn't exist for 26.2: use Forge for 26.1.1 or newer.
+1. Install [Fabric](https://fabricmc.net/use/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for Minecraft 1.20.1, 1.21.1 or 26.1 to 26.4.1. On NeoForge for 1.20.1, use the Forge version. Forge for 26.1 and 26.2 isn't supported, because Balm for Forge doesn't start on 26.1 and doesn't exist for 26.2: use Forge for 26.1.1 or newer.
 2. Download [**Balm**](https://modrinth.com/mod/balm) (required on every loader) and, on Fabric, [**Fabric API**](https://modrinth.com/mod/fabric-api).
 3. Put Primitive Start and its dependencies in your `mods` folder.
 4. Playing multiplayer? Install it on the server and on every client.

@@ -41,7 +41,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity, and get stronger when you upgrade them.
 - **⚙️ Configurable:** the axe rule, plucking, bone drops and stick drops can each be switched off, and the stick chance and dropped items can be changed.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold through the common tags, and the new tools are in the vanilla tool tags.
-- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4 (Forge from 26.1.1 on, and not on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
 <a name="your-first-day"></a>
 <img src="branding/headers/first-day.png" alt="Your first day" width="100%">
@@ -137,11 +137,11 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 | Loader | Minecraft | Also needs |
 | --- | --- | --- |
-| [Fabric](https://fabricmc.net/use/) | 1.20.1, 1.21.1, 26.1 to 26.4 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
-| [Forge](https://files.minecraftforge.net/) | 1.20.1, 1.21.1, 26.1.1, 26.1.2, 26.3, 26.4 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
-| [NeoForge](https://neoforged.net/) | 1.21.1, 26.1 to 26.4 (on 1.20.1, use the Forge jar) | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+| [Fabric](https://fabricmc.net/use/) | 1.20.1, 1.21.1, 26.1 to 26.4.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| [Forge](https://files.minecraftforge.net/) | 1.20.1, 1.21.1, 26.1.1, 26.1.2, 26.3, 26.4, 26.4.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+| [NeoForge](https://neoforged.net/) | 1.21.1, 26.1 to 26.4.1 (on 1.20.1, use the Forge jar) | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
 
-One jar covers 26.1, 26.1.1 and 26.1.2. On Forge it needs 26.1.1 or newer, because Balm for Forge doesn't start on 26.1, and there's no Forge version for 26.2 because Balm has none.
+One jar covers 26.1, 26.1.1 and 26.1.2, and one covers 26.4 and 26.4.1. On Forge the 26.1 jar needs 26.1.1 or newer, because Balm for Forge doesn't start on 26.1, and there's no Forge version for 26.2 because Balm has none.
 
 For multiplayer, install it on the server and on every client.
 
@@ -218,9 +218,9 @@ cd PrimitiveStart
 ./gradlew build -Pmc=26.4
 ```
 
-`-Pmc` picks the Minecraft target: `26.1` (one jar for 26.1, 26.1.1 and 26.1.2), `26.2`, `26.3` or `26.4`. Without it you get `mc` from `gradle.properties`. The jars end up in `neoforge/build/libs`, `forge/build/libs` and `fabric/build/libs`, and `./build-all.sh` builds every target and collects the jars in `build/release`. For a test run in a development client or server, use `./gradlew :neoforge:runClient -Pmc=26.4`, `:forge:runClient` or `:fabric:runClient` (and `runServer`). There's no Forge project for 26.2.
+`-Pmc` picks the Minecraft target: `26.1` (one jar for 26.1, 26.1.1 and 26.1.2), `26.2`, `26.3` or `26.4` (one jar for 26.4 and 26.4.1). Without it you get `mc` from `gradle.properties`. The jars end up in `neoforge/build/libs`, `forge/build/libs` and `fabric/build/libs`, and `./build-all.sh` builds every target and collects the jars in `build/release`. For a test run in a development client or server, use `./gradlew :neoforge:runClient -Pmc=26.4`, `:forge:runClient` or `:fabric:runClient` (and `runServer`). There's no Forge project for 26.2.
 
-**Branches:** every Minecraft version up to 1.21.1 has its own branch (`1.18.2` … `1.21.1`). The default branch, `latest`, builds 26.1 to 26.4.
+**Branches:** every Minecraft version up to 1.21.1 has its own branch (`1.18.2` … `1.21.1`). The default branch, `latest`, builds 26.1 to 26.4.1.
 
 **Version-specific code:** where Minecraft changed an API the mod uses, a project has `src/before_<version>` and `src/from_<version>` folders next to `src/main`, and the build adds the ones that match the target. The boundaries are listed in `buildSrc/src/main/groovy/multiloader-common.gradle`:
 
