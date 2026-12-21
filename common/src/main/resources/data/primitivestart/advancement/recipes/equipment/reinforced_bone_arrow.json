@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "primitivestart:reinforcement_upgrade_smithing_template"
+            "items": "primitivestart:bone_arrow"
           }
         ]
       }

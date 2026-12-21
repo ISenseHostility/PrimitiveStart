@@ -4,7 +4,9 @@ import net.blay09.mods.balm.platform.event.callback.ServerLifecycleCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -33,6 +35,12 @@ public final class ModEvents {
     /** Damage a pluck does to the chicken. A chicken with this much health or less left is not plucked. */
     private static final float PLUCK_DAMAGE = 1.0F;
 
+    /**
+     * Entity tag a player gets once they have seen the log hint. Entity tags are saved with the player and kept on
+     * respawn, so the hint shows once per player and world. Remove it with {@code /tag <player> remove} to see it again.
+     */
+    private static final String LOG_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".log_hint_seen";
+
     /** Item ids from the config, resolved once per value so a bad id is reported once and not on every drop. */
     private static final Map<String, Item> CONFIG_ITEMS = new ConcurrentHashMap<>();
 
@@ -42,6 +50,29 @@ public final class ModEvents {
     public static void initialize() {
         // Every item exists by the time a server starts, on every loader
         ServerLifecycleCallback.Starting.EVENT.register(server -> DispenseCompat.registerDispenseBehaviors());
+    }
+
+    /**
+     * The first time a player starts breaking a log without an axe, tell them why it takes so long and drops nothing:
+     * the biggest risk of the axe rule is players thinking the mod is broken. Called from
+     * {@code ServerPlayerGameModeMixin} when the server hears a player started breaking a block.
+     */
+    public static void onStartBreakingBlock(ServerPlayer player, BlockPos pos) {
+        PrimitiveStartConfig config = PrimitiveStart.config();
+        if (!config.requireAxeForLogs || !config.showLogHint || player.getAbilities().instabuild
+                || player.entityTags().contains(LOG_HINT_SEEN_TAG)) {
+            return;
+        }
+
+        BlockState state = player.level().getBlockState(pos);
+        if (!state.is(BlockTags.LOGS) || player.getMainHandItem().isCorrectToolForDrops(state)) {
+            return;
+        }
+
+        player.addTag(LOG_HINT_SEEN_TAG);
+        // Only point to leaves when they actually drop sticks
+        String key = config.enableStickDrops ? "message.primitivestart.log_hint.sticks" : "message.primitivestart.log_hint";
+        player.sendOverlayMessage(Component.translatable(key));
     }
 
     /**

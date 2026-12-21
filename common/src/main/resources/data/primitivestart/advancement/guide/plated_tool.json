@@ -1,0 +1,39 @@
+{
+  "parent": "primitivestart:guide/iron",
+  "display": {
+    "icon": {
+      "id": "primitivestart:plated_bone_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.plated_tool.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.plated_tool.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "plated_tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_sword",
+              "primitivestart:plated_bone_pickaxe",
+              "primitivestart:plated_bone_axe",
+              "primitivestart:plated_bone_shovel",
+              "primitivestart:plated_bone_hoe",
+              "primitivestart:plated_bone_shears"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plated_tool"
+    ]
+  ]
+}

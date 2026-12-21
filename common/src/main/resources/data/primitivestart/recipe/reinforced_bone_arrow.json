@@ -1,9 +1,17 @@
 {
-  "type": "minecraft:smithing_transform",
-  "template": "primitivestart:reinforcement_upgrade_smithing_template",
-  "base": "primitivestart:bone_arrow",
-  "addition": "#primitivestart:raw_coppers",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#n#",
+    "###"
+  ],
+  "key": {
+    "#": "primitivestart:bone_arrow",
+    "n": "#primitivestart:copper_nuggets"
+  },
   "result": {
-    "id": "primitivestart:reinforced_bone_arrow"
+    "id": "primitivestart:reinforced_bone_arrow",
+    "count": 8
   }
 }

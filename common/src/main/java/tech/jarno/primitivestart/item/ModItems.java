@@ -51,6 +51,9 @@ public final class ModItems {
     public static DeferredItem reinforcementUpgradeSmithingTemplate;
     public static DeferredItem platingUpgradeSmithingTemplate;
 
+    /** Tooltip on the reinforced and plated pickaxes: stone ones can't mine iron ore with this mod, these can. */
+    private static final String CAN_MINE_IRON_ORE = "item.primitivestart.tooltip.can_mine_iron_ore";
+
     private ModItems() {
     }
 
@@ -66,7 +69,7 @@ public final class ModItems {
 
         // Reinforced (raw copper, stone level that can mine iron ore)
         reinforcedBoneSword = register(items, "reinforced_bone_sword", Item::new, p -> p.sword(ModToolMaterials.REINFORCED, 3.0F, -2.4F));
-        reinforcedBonePickaxe = register(items, "reinforced_bone_pickaxe", Item::new, p -> p.pickaxe(ModToolMaterials.REINFORCED, 1.0F, -2.8F));
+        reinforcedBonePickaxe = register(items, "reinforced_bone_pickaxe", p -> new TooltipItem(p, CAN_MINE_IRON_ORE), p -> p.pickaxe(ModToolMaterials.REINFORCED, 1.0F, -2.8F));
         reinforcedBoneAxe = register(items, "reinforced_bone_axe", ItemCompat.axe(ModToolMaterials.REINFORCED, 6.0F, -3.1F), Function.identity());
         reinforcedBoneShovel = register(items, "reinforced_bone_shovel", ItemCompat.shovel(ModToolMaterials.REINFORCED, 1.5F, -3.0F), Function.identity());
         reinforcedBoneHoe = register(items, "reinforced_bone_hoe", ItemCompat.hoe(ModToolMaterials.REINFORCED, -2.0F, -1.0F), Function.identity());
@@ -75,7 +78,7 @@ public final class ModItems {
 
         // Plated (gold, iron level)
         platedBoneSword = register(items, "plated_bone_sword", Item::new, p -> p.sword(ModToolMaterials.PLATED, 3.0F, -2.4F));
-        platedBonePickaxe = register(items, "plated_bone_pickaxe", Item::new, p -> p.pickaxe(ModToolMaterials.PLATED, 1.0F, -2.8F));
+        platedBonePickaxe = register(items, "plated_bone_pickaxe", p -> new TooltipItem(p, CAN_MINE_IRON_ORE), p -> p.pickaxe(ModToolMaterials.PLATED, 1.0F, -2.8F));
         platedBoneAxe = register(items, "plated_bone_axe", ItemCompat.axe(ModToolMaterials.PLATED, 6.0F, -3.1F), Function.identity());
         platedBoneShovel = register(items, "plated_bone_shovel", ItemCompat.shovel(ModToolMaterials.PLATED, 1.5F, -3.0F), Function.identity());
         platedBoneHoe = register(items, "plated_bone_hoe", ItemCompat.hoe(ModToolMaterials.PLATED, -2.0F, -1.0F), Function.identity());
@@ -142,9 +145,12 @@ public final class ModItems {
         return items.register(name, constructor, properties).asDeferredItem();
     }
 
-    /** Shears need the vanilla shears tool component, otherwise they mine leaves, wool and cobwebs at hand speed. */
+    /**
+     * Shears need the vanilla shears tool component, otherwise they mine leaves, wool and cobwebs at hand speed. Unlike
+     * vanilla shears they can be repaired with their tier's material, since each tier costs a smithing template.
+     */
     private static DeferredItem registerShears(BalmItemRegistrar items, String name, ToolMaterial material) {
-        return register(items, name, BoneShearsItem::new, p -> DispenseCompat.shears(p.durability(material.durability())));
+        return register(items, name, BoneShearsItem::new, p -> DispenseCompat.shears(p.durability(material.durability()).repairable(material.repairItems())));
     }
 
     private static SmithingTemplateItem createUpgradeTemplate(String name, Identifier additionSlotIcon, Item.Properties properties) {
@@ -159,7 +165,8 @@ public final class ModItems {
                         Identifier.withDefaultNamespace("container/slot/pickaxe"),
                         Identifier.withDefaultNamespace("container/slot/axe"),
                         Identifier.withDefaultNamespace("container/slot/shovel"),
-                        Identifier.withDefaultNamespace("container/slot/hoe")
+                        Identifier.withDefaultNamespace("container/slot/hoe"),
+                        PrimitiveStart.id("container/slot/shears")
                 ),
                 List.of(additionSlotIcon),
                 properties
