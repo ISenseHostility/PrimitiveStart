@@ -1,0 +1,31 @@
+{
+  "parent": "primitivestart:guide/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:stick"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.sticks.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.sticks.description"
+    }
+  },
+  "criteria": {
+    "sticks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "primitivestart:sticks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sticks"
+    ]
+  ]
+}

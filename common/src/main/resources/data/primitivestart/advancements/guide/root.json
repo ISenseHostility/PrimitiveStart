@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "primitivestart:bone_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.root.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.root.description"
+    },
+    "background": "minecraft:textures/block/coarse_dirt.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

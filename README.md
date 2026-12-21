@@ -35,9 +35,13 @@ Dev runs: `./gradlew :forge:runClient`, `./gradlew :fabric:runClient` (and `runS
 
 ## Config
 
-`config/primitivestart-common.toml` on every loader, managed by Balm (the server value of the first two is synced to clients):
-`requireAxeForLogs`, `enablePlucking`, `featherDropItem`, `enableBoneDrops`, `boneDropItem`,
-`enableStickDrops`, `stickDropChance`.
+`config/primitivestart-common.toml` on every loader, managed by Balm (the server values of `requireAxeForLogs` and
+`enablePlucking` are synced to clients): `requireAxeForLogs`, `showLogHint`, `enablePlucking`, `featherDropItem`,
+`enableBoneDrops`, `boneDropItem`, `enableStickDrops`, `stickDropChance`.
+
+`showLogHint` tells a player on the action bar, the first time they hit a log without an axe, that logs need one. Each
+player sees it once per world (an entity tag, `primitivestart.log_hint_seen`, remembers it; remove the tag to see it
+again).
 
 ## Tags
 
@@ -48,5 +52,19 @@ Dev runs: `./gradlew :forge:runClient`, `./gradlew :fabric:runClient` (and `runS
   between stone and iron, plated next to iron), so other mods' tools that use it, like Tinkers' Construct's, follow the
   same rule. A mixin keeps pickaxes and other diggers below iron away from these blocks on Fabric (and on Forge, for
   tiers nobody ranked); tools that decide what they can harvest themselves keep their own answer on both loaders.
-- Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers` and
-  `raw_golds`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods' versions work too.
+- Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,
+  `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
+  versions work too.
+
+## Tiers and recipes
+
+| | Bone | Reinforced | Plated |
+| --- | :-: | :-: | :-: |
+| Made from | Bones and sticks | Bone tool + raw copper (smithing) | Reinforced tool + gold ingot (smithing) |
+| Durability | 95 | 190 | 375 |
+| Repaired with | Bones | Raw copper | Gold ingot |
+
+The smithing upgrades keep enchantments, and the shears of each tier can be repaired with the same material. Arrows are
+upgraded in a crafting table instead: 8 bone arrows around raw copper make 8 reinforced arrows, and 8 reinforced arrows
+around a gold nugget make 8 plated ones. The reinforced and plated pickaxes say in their tooltip that they mine iron
+ore, and the `primitivestart:guide` advancement tab walks through the start, from the first stick to a plated tool.

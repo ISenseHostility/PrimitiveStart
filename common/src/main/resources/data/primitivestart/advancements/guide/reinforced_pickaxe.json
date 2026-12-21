@@ -1,0 +1,33 @@
+{
+  "parent": "primitivestart:guide/bone_axe",
+  "display": {
+    "icon": {
+      "item": "primitivestart:reinforced_bone_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.reinforced_pickaxe.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.reinforced_pickaxe.description"
+    }
+  },
+  "criteria": {
+    "reinforced_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:reinforced_bone_pickaxe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "reinforced_pickaxe"
+    ]
+  ]
+}

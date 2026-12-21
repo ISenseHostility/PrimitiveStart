@@ -1,0 +1,35 @@
+{
+  "parent": "primitivestart:guide/reinforced_pickaxe",
+  "display": {
+    "icon": {
+      "item": "minecraft:raw_iron"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.iron.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.iron.description"
+    }
+  },
+  "criteria": {
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:raw_iron",
+              "minecraft:iron_ore",
+              "minecraft:deepslate_iron_ore"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "primitivestart:guide/improvised_planks",
+  "display": {
+    "icon": {
+      "item": "primitivestart:bone_axe"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.bone_axe.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.bone_axe.description"
+    }
+  },
+  "criteria": {
+    "bone_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:bone_axe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_axe"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "primitivestart:guide/sticks",
+  "display": {
+    "icon": {
+      "item": "primitivestart:improvised_planks"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.improvised_planks.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.improvised_planks.description"
+    }
+  },
+  "criteria": {
+    "improvised_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:improvised_planks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "improvised_planks"
+    ]
+  ]
+}

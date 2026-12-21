@@ -18,7 +18,7 @@ import java.util.function.Supplier;
  *     <li>BONE: wood level.</li>
  *     <li>REINFORCED (raw copper): stone level, plus it can harvest {@code #primitivestart:needs_copper_tool}
  *     (iron ore and raw iron blocks), which stone, wood, gold and bone tools cannot.</li>
- *     <li>PLATED (gold): iron level.</li>
+ *     <li>PLATED (gold): iron level, with more durability and enchantability, since it needs gold and so comes after iron.</li>
  * </ul>
  * The needs_copper_tool rule is applied in two places:
  * <ul>
@@ -31,7 +31,7 @@ import java.util.function.Supplier;
 public enum ModTiers implements Tier {
     BONE(0, 95, 2.0F, 0.0F, 15, () -> Ingredient.of(ModTags.BONES)),
     REINFORCED(1, 190, 5.0F, 2.0F, 14, () -> Ingredient.of(ModTags.RAW_COPPERS)),
-    PLATED(2, 200, 6.0F, 2.0F, 25, () -> Ingredient.of(ModTags.GOLD_INGOTS));
+    PLATED(2, 375, 6.0F, 2.0F, 25, () -> Ingredient.of(ModTags.GOLD_INGOTS));
 
     private final int level;
     private final int uses;

@@ -50,6 +50,9 @@ public final class ModItems {
     public static Item reinforcementUpgradeSmithingTemplate;
     public static Item platingUpgradeSmithingTemplate;
 
+    /** Tooltip on the reinforced and plated pickaxes: stone ones can't mine iron ore with this mod, these can. */
+    private static final String CAN_MINE_IRON_ORE = "item.primitivestart.tooltip.can_mine_iron_ore";
+
     private ModItems() {
     }
 
@@ -64,25 +67,25 @@ public final class ModItems {
         register(items, "bone_axe", id -> boneAxe = new ModAxeItem(ModTiers.BONE, 7.0F, -3.2F, new Item.Properties()));
         register(items, "bone_shovel", id -> boneShovel = new ShovelItem(ModTiers.BONE, 1.5F, -3.0F, new Item.Properties()));
         register(items, "bone_hoe", id -> boneHoe = new ModHoeItem(ModTiers.BONE, -1, -2.0F, new Item.Properties()));
-        register(items, "bone_shears", id -> boneShears = new BoneShearsItem(new Item.Properties().durability(ModTiers.BONE.getUses())));
+        register(items, "bone_shears", id -> boneShears = new BoneShearsItem(ModTiers.BONE, new Item.Properties()));
         register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.0));
 
         // Reinforced (raw copper)
         register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = new SwordItem(ModTiers.REINFORCED, 3, -2.4F, new Item.Properties()));
-        register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = new ModPickaxeItem(ModTiers.REINFORCED, 1, -2.8F, new Item.Properties()));
+        register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = new ModPickaxeItem(ModTiers.REINFORCED, 1, -2.8F, new Item.Properties(), CAN_MINE_IRON_ORE));
         register(items, "reinforced_bone_axe", id -> reinforcedBoneAxe = new ModAxeItem(ModTiers.REINFORCED, 6.0F, -3.1F, new Item.Properties()));
         register(items, "reinforced_bone_shovel", id -> reinforcedBoneShovel = new ShovelItem(ModTiers.REINFORCED, 1.5F, -3.0F, new Item.Properties()));
         register(items, "reinforced_bone_hoe", id -> reinforcedBoneHoe = new ModHoeItem(ModTiers.REINFORCED, -2, -1.0F, new Item.Properties()));
-        register(items, "reinforced_bone_shears", id -> reinforcedBoneShears = new BoneShearsItem(new Item.Properties().durability(ModTiers.REINFORCED.getUses())));
+        register(items, "reinforced_bone_shears", id -> reinforcedBoneShears = new BoneShearsItem(ModTiers.REINFORCED, new Item.Properties()));
         register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 1.5));
 
         // Plated (gold)
         register(items, "plated_bone_sword", id -> platedBoneSword = new SwordItem(ModTiers.PLATED, 3, -2.4F, new Item.Properties()));
-        register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = new ModPickaxeItem(ModTiers.PLATED, 1, -2.8F, new Item.Properties()));
+        register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = new ModPickaxeItem(ModTiers.PLATED, 1, -2.8F, new Item.Properties(), CAN_MINE_IRON_ORE));
         register(items, "plated_bone_axe", id -> platedBoneAxe = new ModAxeItem(ModTiers.PLATED, 6.0F, -3.1F, new Item.Properties()));
         register(items, "plated_bone_shovel", id -> platedBoneShovel = new ShovelItem(ModTiers.PLATED, 1.5F, -3.0F, new Item.Properties()));
         register(items, "plated_bone_hoe", id -> platedBoneHoe = new ModHoeItem(ModTiers.PLATED, -2, -1.0F, new Item.Properties()));
-        register(items, "plated_bone_shears", id -> platedBoneShears = new BoneShearsItem(new Item.Properties().durability(ModTiers.PLATED.getUses())));
+        register(items, "plated_bone_shears", id -> platedBoneShears = new BoneShearsItem(ModTiers.PLATED, new Item.Properties()));
         register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.0));
 
         register(items, "reinforcement_upgrade_smithing_template", id -> reinforcementUpgradeSmithingTemplate = createUpgradeTemplate("reinforcement", PrimitiveStart.id("item/empty_slot_raw_copper")));
@@ -122,7 +125,8 @@ public final class ModItems {
                         new ResourceLocation("item/empty_slot_pickaxe"),
                         new ResourceLocation("item/empty_slot_axe"),
                         new ResourceLocation("item/empty_slot_shovel"),
-                        new ResourceLocation("item/empty_slot_hoe")
+                        new ResourceLocation("item/empty_slot_hoe"),
+                        PrimitiveStart.id("item/empty_slot_shears")
                 ),
                 List.of(additionSlotIcon)
         );
