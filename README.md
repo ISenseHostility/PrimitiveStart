@@ -40,14 +40,25 @@ the latest Balm.
 
 `config/primitivestart-common.toml` on every loader, managed by Balm (the server values of `requireAxeForLogs` and
 `enablePlucking` are synced to clients): `requireAxeForLogs`, `showLogHint`, `enablePlucking`, `featherDropItem`,
-`enableBoneDrops`, `boneDropItem`, `enableStickDrops`, `stickDropChance`.
+`featherRegrowSeconds`, `enableBoneDrops`, `boneDropItem`, `boneDropCount`, `boneDropChance`, `boneDropLootingBonus`,
+`boneDropsRequirePlayerKill`, `enableStickDrops`, `stickDropChance`.
 
 `showLogHint` tells a player on the action bar, the first time they hit a log without an axe, that logs need one. Each
 player sees it once per world (an entity tag, `primitivestart.log_hint_seen`, remembers it; remove the tag to see it
 again).
 
+Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back. An animal can drop up
+to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the
+killer's weapon adds `boneDropLootingBonus` (1) more. With `boneDropsRequirePlayerKill` they only drop when a player killed
+the animal. Baby animals never drop them.
+
 ## Tags
 
+- `#primitivestart:needs_axe` (blocks): only drop for an axe. By default `#minecraft:logs`. A block also has to be in
+  `#minecraft:mineable/axe`, because without that no axe could harvest it; the mod ignores it otherwise.
+- `#primitivestart:drops_sticks` (blocks): have a chance to drop a stick. By default `#minecraft:leaves`.
+- `#primitivestart:drops_extra_bones` (entity types): have a chance to drop extra bones. By default every vanilla animal
+  except pets (wolves, cats and parrots) and hoglins. Animals from other mods have to be added; any mob works.
 - `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.

@@ -2,10 +2,19 @@ package tech.jarno.primitivestart;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public final class ModTags {
+
+    /** Blocks that only drop for an axe while {@code requireAxeForLogs} is on. Only counts for blocks an axe can mine. */
+    public static final TagKey<Block> NEEDS_AXE = TagKey.create(Registries.BLOCK, PrimitiveStart.id("needs_axe"));
+    /** Blocks that have a chance to drop a stick while {@code enableStickDrops} is on. */
+    public static final TagKey<Block> DROPS_STICKS = TagKey.create(Registries.BLOCK, PrimitiveStart.id("drops_sticks"));
+
+    /** Mobs that have a chance to drop extra bones while {@code enableBoneDrops} is on. */
+    public static final TagKey<EntityType<?>> DROPS_EXTRA_BONES = TagKey.create(Registries.ENTITY_TYPE, PrimitiveStart.id("drops_extra_bones"));
 
     /** Blocks that need at least a reinforced (copper) tool to drop anything. */
     public static final TagKey<Block> NEEDS_COPPER_TOOL = TagKey.create(Registries.BLOCK, PrimitiveStart.id("needs_copper_tool"));

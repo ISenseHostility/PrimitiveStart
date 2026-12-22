@@ -9,13 +9,13 @@ public class PrimitiveStartConfig {
 
     // Synced because the client predicts mining speed from it.
     @Synced
-    @Comment("Logs (#minecraft:logs) can only be harvested with an axe. Without one they break slowly and drop nothing.")
+    @Comment("Logs (the block tag #primitivestart:needs_axe) can only be harvested with an axe. Without one they break slowly and drop nothing.")
     public boolean requireAxeForLogs = true;
 
     @Comment("The first time a player hits a log without an axe, tell them on the action bar that logs need one.")
     public boolean showLogHint = true;
 
-    // Synced so the client swings the hand only when the server will actually pluck.
+    // Synced so the client only leaves the interaction to the server when plucking is on.
     @Synced
     @Comment("Use shears on a chicken to pluck a feather from it.")
     public boolean enablePlucking = true;
@@ -23,13 +23,28 @@ public class PrimitiveStartConfig {
     @Comment("Item ID dropped when plucking a chicken (e.g. 'minecraft:feather').")
     public String featherDropItem = "minecraft:feather";
 
-    @Comment("Animals have a chance to drop extra bones when they die.")
+    @Comment("How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again.")
+    public int featherRegrowSeconds = 300;
+
+    @Comment("Animals (the entity type tag #primitivestart:drops_extra_bones) have a chance to drop extra bones when they die.")
     public boolean enableBoneDrops = true;
 
     @Comment("Item ID dropped as the extra bone (e.g. 'minecraft:bone').")
     public String boneDropItem = "minecraft:bone";
 
-    @Comment("Breaking leaves has a chance to drop a stick.")
+    @Comment("How many extra bones an animal can drop (0-64).")
+    public int boneDropCount = 2;
+
+    @Comment("Chance (0-100) for each of those bones to drop.")
+    public int boneDropChance = 50;
+
+    @Comment("How many more extra bones each level of Looting can add, at the same chance (0-64). 0 turns the bonus off.")
+    public int boneDropLootingBonus = 1;
+
+    @Comment("Only drop extra bones when a player killed the animal, so mob farms don't flood bones.")
+    public boolean boneDropsRequirePlayerKill = false;
+
+    @Comment("Breaking leaves (the block tag #primitivestart:drops_sticks) has a chance to drop a stick.")
     public boolean enableStickDrops = true;
 
     @Comment("Chance (0-100) for leaves to drop a stick.")

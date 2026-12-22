@@ -56,14 +56,9 @@ public class PrimitiveStart implements BalmModule {
         ModEntities.initialize(entities);
     }
 
-    @Override
-    public void initialize() {
-        ModEvents.initialize();
-    }
-
     /**
      * Runs once all registries are filled (Forge: FMLCommonSetupEvent, Fabric: right after Balm init).
-     * Balm calls {@link #initialize()} while the mod is still being constructed, when Forge has not
+     * Balm calls the methods above while the mod is still being constructed, when Forge has not
      * registered any items yet, so anything that needs the actual item instances goes here.
      */
     public static void commonSetup() {

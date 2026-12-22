@@ -6,7 +6,9 @@
   "mixins": [
     "BlockMixin",
     "BlockStateBaseMixin",
+    "ChickenMixin",
     "EnchantmentHelperMixin",
+    "LivingEntityMixin",
     "ServerPlayerGameModeMixin"
   ],
   "client": [],
