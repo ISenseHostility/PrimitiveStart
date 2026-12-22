@@ -50,6 +50,7 @@
   "tag.item.primitivestart.gold_nuggets": "金粒",
   "message.primitivestart.log_hint": "原木需要用斧头采集。",
   "message.primitivestart.log_hint.sticks": "原木需要用斧头采集。试试破坏树叶来获取木棍。",
+  "message.primitivestart.feathers_regrowing": "这只鸡的羽毛还没有长回来。",
   "advancements.primitivestart.guide.root.title": "原始开局",
   "advancements.primitivestart.guide.root.description": "徒手撸树已经行不通了",
   "advancements.primitivestart.guide.sticks.title": "捡树枝",
