@@ -20,14 +20,14 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🌳 No more punching trees:** logs only drop when you use an axe. Without one they break slowly and drop nothing.
 - **🍃 Sticks from leaves:** breaking leaves has a 15% chance to drop a stick, so you can get started before you have any wood.
 - **🪵 Improvised planks:** four sticks make a rough block of planks, and four of those make a crafting table. They burn like regular planks, too.
-- **🦴 Bones from animals:** cows, pigs, sheep, chickens and other animals drop up to two extra bones.
+- **🦴 Bones from animals:** cows, pigs, sheep, chickens and other animals drop up to two extra bones, and Looting adds more.
 - **⛏️ Bone tools:** a sword, pickaxe, axe, shovel, hoe, shears and arrows, all made from bones and sticks and about as good as wood.
 - **🟠 Copper reinforcement:** stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.
 - **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron.
-- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. The chicken doesn't like it.
+- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, the first log you punch without an axe tells you why nothing drops, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
-- **⚙️ Configurable:** the axe rule, the log hint, plucking, bone drops and stick drops can each be switched off, and the stick chance and dropped items can be changed.
+- **⚙️ Configurable:** the axe rule, the log hint, plucking, bone drops and stick drops can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
 
@@ -135,17 +135,23 @@ The config file is created the first time you start the game, at `config/primiti
 | --- | --- | --- |
 | `requireAxeForLogs` | `true` | Logs only drop when broken with an axe. Turn it off to punch trees again. |
 | `showLogHint` | `true` | The first time a player hits a log without an axe, the action bar tells them logs need one. Each player sees it once per world. |
-| `enablePlucking` | `true` | Shears pluck a feather from a chicken. Each pluck costs the chicken half a heart, but never its last one, and chicks can't be plucked. |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken without hurting it. Chicks can't be plucked. |
 | `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
-| `enableBoneDrops` | `true` | Animals drop up to two extra bones when they die. |
+| `featherRegrowSeconds` | `300` | How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says so. |
+| `enableBoneDrops` | `true` | Animals can drop extra bones when they die. |
 | `boneDropItem` | `minecraft:bone` | The item dropped as the extra bone. |
+| `boneDropCount` | `2` | How many extra bones an animal can drop, from `0` to `64`. |
+| `boneDropChance` | `50` | The chance, from `0` to `100`, for each of those bones to drop. |
+| `boneDropLootingBonus` | `1` | How many more extra bones each level of Looting can add, at the same chance. `0` turns the bonus off. |
+| `boneDropsRequirePlayerKill` | `false` | Only drop extra bones when a player killed the animal, so mob farms don't flood bones. |
 | `enableStickDrops` | `true` | Breaking leaves can drop a stick. |
 | `stickDropChance` | `15` | The chance, from `0` to `100`, that a leaf block drops a stick. |
 
 ![Compatibility](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/compatibility.png)
 
 - **Other mods' materials:** recipes accept anything in the shared tags for bones, sticks, feathers, copper and gold, so copper and gold from other mods work too.
-- **Modded logs:** the axe rule covers everything in `#minecraft:logs`, so logs from other mods need an axe as well.
+- **Modded logs and leaves:** logs from other mods need an axe as well, and leaves from other mods drop sticks. Modpacks can change which blocks do with `#primitivestart:needs_axe` and `#primitivestart:drops_sticks`.
+- **Modded animals:** animals from other mods drop extra bones once a modpack adds them to the entity type tag `#primitivestart:drops_extra_bones`.
 - **Modded ores:** modpacks can add blocks to `#primitivestart:needs_copper_tool` to make them need a reinforced bone tool (or iron and up).
 - **Feather pluckers:** any shears can pluck a chicken, and modpacks can add other items to `#primitivestart:feather_plucker`.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.

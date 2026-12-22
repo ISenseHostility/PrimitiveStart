@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:armadillo",
+    "minecraft:axolotl",
+    "minecraft:bee",
+    "minecraft:camel",
+    "minecraft:camel_husk",
+    "minecraft:chicken",
+    "minecraft:cow",
+    "minecraft:donkey",
+    "minecraft:fox",
+    "minecraft:frog",
+    "minecraft:goat",
+    "minecraft:happy_ghast",
+    "minecraft:horse",
+    "minecraft:llama",
+    "minecraft:mooshroom",
+    "minecraft:mule",
+    "minecraft:ocelot",
+    "minecraft:panda",
+    "minecraft:pig",
+    "minecraft:polar_bear",
+    "minecraft:rabbit",
+    "minecraft:sheep",
+    "minecraft:skeleton_horse",
+    "minecraft:sniffer",
+    "minecraft:strider",
+    "minecraft:trader_llama",
+    "minecraft:turtle",
+    "minecraft:zombie_horse"
+  ]
+}
