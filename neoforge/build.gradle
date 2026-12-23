@@ -27,4 +27,8 @@ neoForge {
 
 dependencies {
     implementation "net.blay09.mods:balm-neoforge:${balm_version}"
+    // For the info pages. Players don't need REI.
+    compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}") {
+        transitive = false
+    }
 }

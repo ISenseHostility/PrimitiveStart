@@ -13,7 +13,7 @@ Multiloader project built on [Balm](https://github.com/TwelveIterationMods/Balm)
 
 ## Layout
 
-- `common/` – all game logic, data and assets, written against vanilla + Balm only.
+- `common/` – all game logic, data and assets, written against vanilla, Balm and the APIs of JEI and EMI.
 - `neoforge/`, `forge/` – loader entrypoints.
 - `fabric/` – Fabric entrypoint and the Fabric-only mixins that make the bone shears count as shears
   (NeoForge and Forge do that through tool actions).
@@ -65,6 +65,15 @@ the animal. Baby animals never drop them.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,
   `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
   versions work too.
+
+## Recipe viewers and creative tabs
+
+JEI, REI and EMI show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a
+recipe. A page is only there while its drop is turned on in the config. With EMI and JEI installed together, the pages
+are there once, because EMI skips the JEI plugins of mods that have an EMI plugin. There is no REI or EMI for Forge 1.21.1.
+
+Besides the mod's own creative tab, its items are in the vanilla tabs, each right after the vanilla item it compares to
+(`VanillaTabPlacement`).
 
 ## Tiers and recipes
 

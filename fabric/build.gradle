@@ -12,6 +12,10 @@ dependencies {
         // Balm's POM lists JEI, which it only needs for its own optional integration
         exclude group: 'mezz.jei'
     }
+    // For the info pages. Players don't need REI.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
+        transitive = false
+    }
 }
 
 loom {

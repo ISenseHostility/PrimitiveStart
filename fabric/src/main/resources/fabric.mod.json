@@ -21,6 +21,15 @@
     ],
     "client": [
       "tech.jarno.primitivestart.fabric.client.FabricPrimitiveStartClient"
+    ],
+    "jei_mod_plugin": [
+      "tech.jarno.primitivestart.compat.jei.PrimitiveStartJeiPlugin"
+    ],
+    "rei_client": [
+      "tech.jarno.primitivestart.fabric.compat.PrimitiveStartReiPlugin"
+    ],
+    "emi": [
+      "tech.jarno.primitivestart.compat.emi.PrimitiveStartEmiPlugin"
     ]
   },
   "mixins": [
