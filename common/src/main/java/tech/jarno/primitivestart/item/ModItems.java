@@ -1,6 +1,5 @@
 package tech.jarno.primitivestart.item;
 
-import net.blay09.mods.balm.platform.event.callback.CreativeModeTabCallback;
 import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.item.DeferredItem;
@@ -19,7 +18,6 @@ import tech.jarno.primitivestart.compat.ItemCompat;
 import tech.jarno.primitivestart.entity.ModEntities;
 
 import java.util.List;
-import java.util.Map;
 import java.util.function.Function;
 
 public final class ModItems {
@@ -103,36 +101,6 @@ public final class ModItems {
                             platedBoneSword, platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears, platedBoneArrow,
                             reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate);
                 }));
-    }
-
-    private static final Identifier TOOLS_AND_UTILITIES = Identifier.withDefaultNamespace("tools_and_utilities");
-    private static final Identifier COMBAT = Identifier.withDefaultNamespace("combat");
-    private static final Identifier BUILDING_BLOCKS = Identifier.withDefaultNamespace("building_blocks");
-    private static final Identifier INGREDIENTS = Identifier.withDefaultNamespace("ingredients");
-
-    /** Mod items that are also listed in vanilla creative tabs, by tab id. */
-    public static Map<Identifier, List<ItemLike>> vanillaTabContents() {
-        return Map.of(
-                TOOLS_AND_UTILITIES, List.of(
-                        bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears,
-                        reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears,
-                        platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears),
-                COMBAT, List.of(
-                        boneSword, reinforcedBoneSword, platedBoneSword,
-                        boneAxe, reinforcedBoneAxe, platedBoneAxe,
-                        boneArrow, reinforcedBoneArrow, platedBoneArrow),
-                BUILDING_BLOCKS, List.of(ModBlocks.improvisedPlanks),
-                INGREDIENTS, List.of(reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate));
-    }
-
-    /**
-     * Adds the items to the vanilla tabs through Balm. Called by the Fabric and Forge entry points; NeoForge fires its
-     * creative tab event on the mod bus, which Balm does not listen to, so it listens to that event itself.
-     */
-    public static void registerVanillaTabContents() {
-        for (Identifier tabId : List.of(TOOLS_AND_UTILITIES, COMBAT, BUILDING_BLOCKS, INGREDIENTS)) {
-            CreativeModeTabCallback.BuildContents.forTab(tabId).register((tab, output) -> vanillaTabContents().get(tabId).forEach(output::accept));
-        }
     }
 
     private static void accept(CreativeModeTab.Output output, ItemLike... items) {

@@ -68,6 +68,31 @@ repositories {
         }
         filter { includeGroup('net.blay09.mods') }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'JEI'
+                url = 'https://maven.blamejared.com'
+            }
+        }
+        filter { includeGroup('mezz.jei') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'REI'
+                url = 'https://maven.shedaniel.me'
+            }
+        }
+        filter { includeGroup('me.shedaniel') }
+    }
+}
+
+dependencies {
+    // Every project compiles the shared sources, so every project needs JEI's API. Players don't need JEI.
+    compileOnly("mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}") {
+        transitive = false
+    }
 }
 
 sourcesJar {

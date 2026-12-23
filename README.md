@@ -40,6 +40,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, the first log you punch without an axe tells you why nothing drops, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
+- **📖 Recipe viewer pages:** look up sticks, bones or feathers in [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) or [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) and an info page explains where they come from.
 - **⚙️ Configurable:** the axe rule, the log hint, plucking, bone drops and stick drops can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold through the common tags, and the new tools are in the vanilla tool tags.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
@@ -213,6 +214,8 @@ stickDropChance = 15
 - **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
 - **Feather pluckers:** any shears can pluck a chicken. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
 - **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them.
+- **Recipe viewers:** [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) and [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe. The page is only there while that drop is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
+- **Creative menu:** besides its own tab, the mod's items are in the vanilla tabs, each right after the vanilla item it compares to. If a modpack removes that item from the tab, they go to the end of it.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).
@@ -267,11 +270,11 @@ Advancements are written in the 26.1 format; the build renames `recipe` to `reci
 
 | Path | What's in it |
 | --- | --- |
-| [`common/`](common) | All game logic, data and assets, written against vanilla and Balm only |
-| [`fabric/`](fabric) | Fabric entrypoint, and the Fabric-only mixins that make the bone shears count as shears |
+| [`common/`](common) | All game logic, data and assets, written against vanilla, Balm and JEI's API |
+| [`fabric/`](fabric) | Fabric entrypoint, and the Fabric-only mixins that make the bone shears count as shears, and the REI plugin |
 | [`forge/`](forge) | Forge entrypoint, and the workaround for Balm on 26.3 and newer |
-| [`neoforge/`](neoforge) | NeoForge entrypoint |
-| [`versions/`](versions) | One properties file per Minecraft target: the Minecraft, loader and Balm versions and the pack formats |
+| [`neoforge/`](neoforge) | NeoForge entrypoint, and the REI plugin |
+| [`versions/`](versions) | One properties file per Minecraft target: the Minecraft, loader, Balm, JEI and REI versions and the pack formats |
 | [`buildSrc/`](buildSrc) | Shared Gradle conventions, based on the MultiLoader-Template |
 | [`branding/`](branding) | Logo, banners, diagrams, headers and badges, rendered from code |
 

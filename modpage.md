@@ -27,6 +27,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, the first log you punch without an axe tells you why nothing drops, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
+- **📖 Recipe viewer pages:** look up sticks, bones or feathers in [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) or [EMI](https://modrinth.com/mod/emi) and an info page explains where they come from.
 - **⚙️ Configurable:** the axe rule, the log hint, plucking, bone drops and stick drops can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
@@ -154,6 +155,7 @@ The config file is created the first time you start the game, at `config/primiti
 - **Modded animals:** animals from other mods drop extra bones once a modpack adds them to the entity type tag `#primitivestart:drops_extra_bones`.
 - **Modded ores:** modpacks can add blocks to `#primitivestart:needs_copper_tool` to make them need a reinforced bone tool (or iron and up).
 - **Feather pluckers:** any shears can pluck a chicken, and modpacks can add other items to `#primitivestart:feather_plucker`.
+- **Recipe viewers:** [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) and [EMI](https://modrinth.com/mod/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe. The page is only there while that drop is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).

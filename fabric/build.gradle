@@ -8,6 +8,10 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     implementation "net.blay09.mods:balm-fabric:${balm_version}"
+    // For the info pages. Players don't need REI.
+    compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
+        transitive = false
+    }
 }
 
 loom {
