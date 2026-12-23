@@ -37,6 +37,44 @@ repositories {
         }
         filter { includeGroup('net.blay09.mods') }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'JEI'
+                url = 'https://maven.blamejared.com'
+            }
+        }
+        filter { includeGroup('mezz.jei') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'REI'
+                url = 'https://maven.shedaniel.me'
+            }
+        }
+        filter { includeGroup('me.shedaniel') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'EMI'
+                url = 'https://maven.terraformersmc.com/releases'
+            }
+        }
+        filter { includeGroup('dev.emi') }
+    }
+}
+
+dependencies {
+    // Every project compiles the shared sources, so every project needs the APIs of JEI and EMI (the ones with
+    // Mojang's names). Players need neither.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") {
+        transitive = false
+    }
+    compileOnly("dev.emi:emi-xplat-mojmap:${emi_version}:api") {
+        transitive = false
+    }
 }
 
 sourcesJar {

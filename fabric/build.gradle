@@ -12,6 +12,10 @@ dependencies {
         // Balm's POM lists an internal build module that is not published anywhere
         exclude group: 'net.blay09.mods', module: 'shared-bridge'
     }
+    // For the info pages. Players don't need REI.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
+        transitive = false
+    }
 }
 
 loom {

@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.level.ItemLike;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.block.ModBlocks;
 import tech.jarno.primitivestart.entity.ModEntities;
@@ -90,22 +89,6 @@ public final class ModItems {
 
         register(items, "reinforcement_upgrade_smithing_template", id -> reinforcementUpgradeSmithingTemplate = createUpgradeTemplate("reinforcement", PrimitiveStart.id("item/empty_slot_raw_copper")));
         register(items, "plating_upgrade_smithing_template", id -> platingUpgradeSmithingTemplate = createUpgradeTemplate("plating", new ResourceLocation("item/empty_slot_ingot")));
-
-        // Also list everything in the matching vanilla tabs
-        items.addToCreativeModeTab(new ResourceLocation("tools_and_utilities"), () -> new ItemLike[]{
-                bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears,
-                reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears,
-                platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears
-        });
-        items.addToCreativeModeTab(new ResourceLocation("combat"), () -> new ItemLike[]{
-                boneSword, reinforcedBoneSword, platedBoneSword,
-                boneAxe, reinforcedBoneAxe, platedBoneAxe,
-                boneArrow, reinforcedBoneArrow, platedBoneArrow
-        });
-        items.addToCreativeModeTab(new ResourceLocation("building_blocks"), () -> new ItemLike[]{improvisedPlanks});
-        items.addToCreativeModeTab(new ResourceLocation("ingredients"), () -> new ItemLike[]{
-                reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate
-        });
     }
 
     private static void register(BalmItems items, String name, Function<ResourceLocation, Item> factory) {

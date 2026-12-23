@@ -15,7 +15,7 @@ NeoForge for 1.20.1 is a fork of Forge 47.1 that still loads Forge mods, so it u
 
 ## Layout
 
-- `common/` – all game logic, data and assets, written against vanilla + Balm only.
+- `common/` – all game logic, data and assets, written against vanilla, Balm and the APIs of JEI and EMI.
 - `forge/` – Forge entrypoint (also used on NeoForge 1.20.1).
 - `fabric/` – Fabric entrypoint and the Fabric-only mixins that make the bone shears count as shears
   (Forge does that through tool actions).
@@ -66,6 +66,15 @@ the animal. Baby animals never drop them.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,
   `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
   versions work too.
+
+## Recipe viewers and creative tabs
+
+JEI, REI and EMI show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a
+recipe. A page is only there while its drop is turned on in the config. With EMI and JEI installed together, only the EMI
+plugin adds the pages, because older EMI versions would import the ones from JEI next to them.
+
+Besides the mod's own creative tab, its items are in the vanilla tabs, each right after the vanilla item it compares to
+(`VanillaTabPlacement`).
 
 ## Tiers and recipes
 

@@ -197,7 +197,7 @@ public final class ModEvents {
      * The item a config option names, or air (nothing drops) when it names no item. Looked up once per value and
      * cached, so a mistyped id is logged once, also when the config is changed while the game runs.
      */
-    private static Item configItem(String option, String itemId) {
+    public static Item configItem(String option, String itemId) {
         return CONFIG_ITEMS.computeIfAbsent(option + "=" + itemId, key -> {
             ResourceLocation location = ResourceLocation.tryParse(itemId);
             Optional<Item> item = location == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(location);

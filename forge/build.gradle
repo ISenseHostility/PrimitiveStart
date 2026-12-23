@@ -33,6 +33,10 @@ legacyForge {
 dependencies {
     modImplementation "net.blay09.mods:balm-forge:${balm_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // For the info pages. Players don't need REI.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${rei_version}") {
+        transitive = false
+    }
 }
 
 jar {
