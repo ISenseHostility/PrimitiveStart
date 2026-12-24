@@ -34,10 +34,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ModEvents {
 
     /**
-     * Entity tag a player gets once they have seen the log hint. Entity tags are saved with the player and kept on
-     * respawn, so the hint shows once per player and world. Remove it with {@code /tag <player> remove} to see it again.
+     * Entity tags a player gets once they have seen a hint. Entity tags are saved with the player and kept on respawn,
+     * so each hint shows once per player and world. Remove one with {@code /tag <player> remove} to see it again.
      */
     private static final String LOG_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".log_hint_seen";
+    private static final String IRON_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".iron_hint_seen";
 
     /** Upper limit for the bone options, so a typo in the config can't flood a world with item entities. */
     private static final int MAX_BONES = 64;
@@ -57,27 +58,37 @@ public final class ModEvents {
     }
 
     /**
-     * The first time a player starts breaking a log without an axe, tell them why it takes so long and drops nothing:
-     * the biggest risk of the axe rule is players thinking the mod is broken. Called from
+     * The first time a player starts breaking a log without an axe, or iron ore with a pickaxe that can't mine it, tell
+     * them why nothing drops: the biggest risk of both rules is players thinking the mod is broken. Called from
      * {@code ServerPlayerGameModeMixin} when the server hears a player started breaking a block.
      */
     public static void onStartBreakingBlock(ServerPlayer player, BlockPos pos) {
+        if (player.getAbilities().instabuild) {
+            return;
+        }
+
         PrimitiveStartConfig config = PrimitiveStart.config();
-        if (!config.showLogHint || player.getAbilities().instabuild
-                || player.getTags().contains(LOG_HINT_SEEN_TAG)) {
-            return;
-        }
-
-        // The message is about logs, so other blocks a modpack makes need an axe don't use it up
         BlockState state = player.level().getBlockState(pos);
-        if (!state.is(BlockTags.LOGS) || !needsAxe(state) || player.getMainHandItem().isCorrectToolForDrops(state)) {
-            return;
+        ItemStack tool = player.getMainHandItem();
+        // The message is about logs, so other blocks a modpack makes need an axe don't use it up
+        if (config.showLogHint && state.is(BlockTags.LOGS) && needsAxe(state) && !tool.isCorrectToolForDrops(state)) {
+            // Only point to leaves when they actually drop sticks
+            showHintOnce(player, LOG_HINT_SEEN_TAG, Component.translatable(
+                    config.enableStickDrops ? "message.primitivestart.log_hint.sticks" : "message.primitivestart.log_hint"));
         }
+        // Only for pickaxes, whichever mod they are from: they are faster than a hand on ore they can't harvest. With
+        // anything else the player gets no ore in vanilla either.
+        if (config.showIronHint && state.is(ModTags.NEEDS_COPPER_TOOL) && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                && tool.getDestroySpeed(state) > 1.0F && !tool.isCorrectToolForDrops(state)) {
+            showHintOnce(player, IRON_HINT_SEEN_TAG, Component.translatable("message.primitivestart.iron_hint", state.getBlock().getName()));
+        }
+    }
 
-        player.addTag(LOG_HINT_SEEN_TAG);
-        // Only point to leaves when they actually drop sticks
-        String key = config.enableStickDrops ? "message.primitivestart.log_hint.sticks" : "message.primitivestart.log_hint";
-        player.displayClientMessage(Component.translatable(key), true);
+    private static void showHintOnce(ServerPlayer player, String seenTag, Component hint) {
+        // False when the player already has the tag
+        if (player.addTag(seenTag)) {
+            player.displayClientMessage(hint, true);
+        }
     }
 
     /**

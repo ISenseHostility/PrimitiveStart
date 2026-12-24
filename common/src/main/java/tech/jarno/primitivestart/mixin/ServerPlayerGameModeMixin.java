@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tech.jarno.primitivestart.ModEvents;
 
-/** The log hint: the server learns here that a player started breaking a block, the same on every loader. */
+/** The log and iron ore hints: the server learns here that a player started breaking a block, the same on every loader. */
 @Mixin(ServerPlayerGameMode.class)
 public abstract class ServerPlayerGameModeMixin {
 
@@ -22,7 +22,7 @@ public abstract class ServerPlayerGameModeMixin {
     protected ServerPlayer player;
 
     @Inject(method = "handleBlockBreakAction", at = @At("HEAD"))
-    private void primitivestart$logHint(BlockPos pos, ServerboundPlayerActionPacket.Action action, Direction direction, int maxBuildHeight, int sequence, CallbackInfo ci) {
+    private void primitivestart$hints(BlockPos pos, ServerboundPlayerActionPacket.Action action, Direction direction, int maxBuildHeight, int sequence, CallbackInfo ci) {
         if (action == ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK) {
             ModEvents.onStartBreakingBlock(player, pos);
         }
