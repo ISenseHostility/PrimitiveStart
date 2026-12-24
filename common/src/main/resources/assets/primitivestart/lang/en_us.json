@@ -50,6 +50,7 @@
   "tag.item.primitivestart.gold_nuggets": "Gold Nuggets",
   "message.primitivestart.log_hint": "Logs need an axe.",
   "message.primitivestart.log_hint.sticks": "Logs need an axe. Try breaking leaves for sticks.",
+  "message.primitivestart.iron_hint": "%s needs a reinforced bone pickaxe.",
   "message.primitivestart.feathers_regrowing": "This chicken's feathers are still growing back.",
   "info.primitivestart.sticks": "Leaves sometimes drop a stick when you break them, with or without a tool.",
   "info.primitivestart.bones": "Adult cows, pigs, sheep and most other animals can drop this when they die, on top of their normal drops.",

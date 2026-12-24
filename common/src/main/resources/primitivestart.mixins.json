@@ -9,7 +9,8 @@
     "ChickenMixin",
     "EnchantmentHelperMixin",
     "LivingEntityMixin",
-    "ServerPlayerGameModeMixin"
+    "ServerPlayerGameModeMixin",
+    "TagLoaderMixin"
   ],
   "client": [],
   "injectors": {

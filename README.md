@@ -39,13 +39,19 @@ the latest Balm.
 ## Config
 
 `config/primitivestart-common.toml` on every loader, managed by Balm (the server values of `requireAxeForLogs` and
-`enablePlucking` are synced to clients): `requireAxeForLogs`, `showLogHint`, `enablePlucking`, `featherDropItem`,
-`featherRegrowSeconds`, `enableBoneDrops`, `boneDropItem`, `boneDropCount`, `boneDropChance`, `boneDropLootingBonus`,
-`boneDropsRequirePlayerKill`, `enableStickDrops`, `stickDropChance`.
+`enablePlucking` are synced to clients): `requireAxeForLogs`, `showLogHint`, `requireCopperForIron`, `showIronHint`,
+`enablePlucking`, `featherDropItem`, `featherRegrowSeconds`, `enableBoneDrops`, `boneDropItem`, `boneDropCount`,
+`boneDropChance`, `boneDropLootingBonus`, `boneDropsRequirePlayerKill`, `enableStickDrops`, `stickDropChance`.
 
 `showLogHint` tells a player on the action bar, the first time they hit a log without an axe, that logs need one. Each
 player sees it once per world (an entity tag, `primitivestart.log_hint_seen`, remembers it; remove the tag to see it
 again).
+`showIronHint` does the same (`primitivestart.iron_hint_seen`) for the first time they hit iron ore with a pickaxe that
+can't mine it.
+
+Turning `requireCopperForIron` off lets stone tools mine iron ore again. It works by loading
+`#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
+get their tags from the server, so the server's value counts for everyone.
 
 Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back. An animal can drop up
 to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the

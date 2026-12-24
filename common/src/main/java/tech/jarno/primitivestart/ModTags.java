@@ -16,7 +16,7 @@ public final class ModTags {
     /** Mobs that have a chance to drop extra bones while {@code enableBoneDrops} is on. */
     public static final TagKey<EntityType<?>> DROPS_EXTRA_BONES = TagKey.create(Registries.ENTITY_TYPE, PrimitiveStart.id("drops_extra_bones"));
 
-    /** Blocks that need at least a reinforced (copper) tool to drop anything. */
+    /** Blocks that need at least a reinforced (copper) tool to drop anything. Empty while {@code requireCopperForIron} is off. */
     public static final TagKey<Block> NEEDS_COPPER_TOOL = TagKey.create(Registries.BLOCK, PrimitiveStart.id("needs_copper_tool"));
 
     /** Blocks each tier can not harvest (1.21 replaced numeric mining levels with these tags). */
