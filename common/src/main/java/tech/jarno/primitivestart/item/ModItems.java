@@ -64,31 +64,31 @@ public final class ModItems {
         register(items, "improvised_planks", id -> improvisedPlanks = new ImprovisedPlanksItem(ModBlocks.improvisedPlanks, new Item.Properties()));
 
         // Bone (wood level)
-        register(items, "bone_sword", id -> boneSword = sword(ModTiers.BONE));
+        register(items, "bone_sword", id -> boneSword = sword(ModTiers.BONE, 3));
         register(items, "bone_pickaxe", id -> bonePickaxe = pickaxe(ModTiers.BONE));
         register(items, "bone_axe", id -> boneAxe = axe(ModTiers.BONE, 7.0F, -3.2F));
         register(items, "bone_shovel", id -> boneShovel = shovel(ModTiers.BONE));
         register(items, "bone_hoe", id -> boneHoe = hoe(ModTiers.BONE, -1.0F, -2.0F));
         register(items, "bone_shears", id -> boneShears = createShears(ModTiers.BONE));
-        register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.0));
+        register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.5));
 
         // Reinforced (raw copper, stone level that can mine iron ore)
-        register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = sword(ModTiers.REINFORCED));
+        register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = sword(ModTiers.REINFORCED, 2));
         register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = pickaxeThatMinesIron(ModTiers.REINFORCED));
         register(items, "reinforced_bone_axe", id -> reinforcedBoneAxe = axe(ModTiers.REINFORCED, 6.0F, -3.1F));
         register(items, "reinforced_bone_shovel", id -> reinforcedBoneShovel = shovel(ModTiers.REINFORCED));
         register(items, "reinforced_bone_hoe", id -> reinforcedBoneHoe = hoe(ModTiers.REINFORCED, -2.0F, -1.0F));
         register(items, "reinforced_bone_shears", id -> reinforcedBoneShears = createShears(ModTiers.REINFORCED));
-        register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 1.5));
+        register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 2.0));
 
         // Plated (gold, iron level)
-        register(items, "plated_bone_sword", id -> platedBoneSword = sword(ModTiers.PLATED));
+        register(items, "plated_bone_sword", id -> platedBoneSword = sword(ModTiers.PLATED, 3));
         register(items, "plated_bone_pickaxe", id -> platedBonePickaxe = pickaxeThatMinesIron(ModTiers.PLATED));
         register(items, "plated_bone_axe", id -> platedBoneAxe = axe(ModTiers.PLATED, 6.0F, -3.1F));
         register(items, "plated_bone_shovel", id -> platedBoneShovel = shovel(ModTiers.PLATED));
         register(items, "plated_bone_hoe", id -> platedBoneHoe = hoe(ModTiers.PLATED, -2.0F, -1.0F));
         register(items, "plated_bone_shears", id -> platedBoneShears = createShears(ModTiers.PLATED));
-        register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.0));
+        register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.5));
 
         register(items, "reinforcement_upgrade_smithing_template", id -> reinforcementUpgradeSmithingTemplate = createUpgradeTemplate("reinforcement", PrimitiveStart.id("item/empty_slot_raw_copper")));
         register(items, "plating_upgrade_smithing_template", id -> platingUpgradeSmithingTemplate = createUpgradeTemplate("plating", ResourceLocation.withDefaultNamespace("item/empty_slot_ingot")));
@@ -101,8 +101,8 @@ public final class ModItems {
     // Since 1.20.5 attack damage and speed are item attributes set on the properties.
     // Without attributes(...) a tool deals no more damage than a bare hand.
 
-    private static Item sword(ModTiers tier) {
-        return new SwordItem(tier, new Item.Properties().attributes(SwordItem.createAttributes(tier, 3, -2.4F)));
+    private static Item sword(ModTiers tier, int damage) {
+        return new SwordItem(tier, new Item.Properties().attributes(SwordItem.createAttributes(tier, damage, -2.4F)));
     }
 
     private static Item pickaxe(ModTiers tier) {

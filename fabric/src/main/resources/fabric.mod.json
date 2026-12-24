@@ -30,6 +30,9 @@
     ],
     "emi": [
       "tech.jarno.primitivestart.compat.emi.PrimitiveStartEmiPlugin"
+    ],
+    "jade": [
+      "tech.jarno.primitivestart.compat.jade.PrimitiveStartJadePlugin"
     ]
   },
   "mixins": [

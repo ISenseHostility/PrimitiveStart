@@ -13,7 +13,7 @@ Multiloader project built on [Balm](https://github.com/TwelveIterationMods/Balm)
 
 ## Layout
 
-- `common/` – all game logic, data and assets, written against vanilla, Balm and the APIs of JEI and EMI.
+- `common/` – all game logic, data and assets, written against vanilla, Balm and the APIs of JEI, EMI and Jade.
 - `neoforge/`, `forge/` – loader entrypoints.
 - `fabric/` – Fabric entrypoint and the Fabric-only mixins that make the bone shears count as shears
   (NeoForge and Forge do that through tool actions).
@@ -40,14 +40,15 @@ the latest Balm.
 
 `config/primitivestart-common.toml` on every loader, managed by Balm (the server values of `requireAxeForLogs` and
 `enablePlucking` are synced to clients): `requireAxeForLogs`, `showLogHint`, `requireCopperForIron`, `showIronHint`,
-`enablePlucking`, `featherDropItem`, `featherRegrowSeconds`, `enableBoneDrops`, `boneDropItem`, `boneDropCount`,
-`boneDropChance`, `boneDropLootingBonus`, `boneDropsRequirePlayerKill`, `enableStickDrops`, `stickDropChance`.
+`showCopperHint`, `enablePlucking`, `featherDropItem`, `featherRegrowSeconds`, `enableBoneDrops`, `boneDropItem`,
+`boneDropCount`, `boneDropChance`, `boneDropLootingBonus`, `boneDropsRequirePlayerKill`, `enableStickDrops`,
+`stickDropChance`, `primitiveBonusChest`.
 
 `showLogHint` tells a player on the action bar, the first time they hit a log without an axe, that logs need one. Each
 player sees it once per world (an entity tag, `primitivestart.log_hint_seen`, remembers it; remove the tag to see it
 again).
 `showIronHint` does the same (`primitivestart.iron_hint_seen`) for the first time they hit iron ore with a pickaxe that
-can't mine it.
+can't mine it, and `showCopperHint` (`primitivestart.copper_hint_seen`) for copper ore.
 
 Turning `requireCopperForIron` off lets stone tools mine iron ore again. It works by loading
 `#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
@@ -57,6 +58,9 @@ Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds`
 to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the
 killer's weapon adds `boneDropLootingBonus` (1) more. With `boneDropsRequirePlayerKill` they only drop when a player killed
 the animal. Baby animals never drop them.
+
+With `primitiveBonusChest` on, the bonus chest of a new world uses the loot table `primitivestart:chests/bonus_chest`
+(bones, sticks and food), because vanilla's always holds an axe. Vanilla's own table stays as it is.
 
 ## Tags
 
@@ -72,11 +76,15 @@ the animal. Baby animals never drop them.
   `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
   versions work too.
 
-## Recipe viewers and creative tabs
+## Recipe viewers, Jade and creative tabs
 
 JEI, REI and EMI show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a
-recipe. A page is only there while its drop is turned on in the config. With EMI and JEI installed together, the pages
-are there once, because EMI skips the JEI plugins of mods that have an EMI plugin. There is no REI or EMI for Forge 1.21.1.
+recipe, and for logs and iron, which need a certain tool. A page is only there while its drop or rule is turned on. With
+EMI and JEI installed together, the pages are there once, because EMI skips the JEI plugins of mods that have an EMI
+plugin. There is no REI or EMI for Forge 1.21.1.
+
+Jade shows the first pickaxe from its own list that can mine a block, which would be the iron one for iron ore. The mod's
+Jade plugin adds the reinforced pickaxe to that list, after the stone one.
 
 Besides the mod's own creative tab, its items are in the vanilla tabs, each right after the vanilla item it compares to
 (`VanillaTabPlacement`).
@@ -87,6 +95,8 @@ Besides the mod's own creative tab, its items are in the vanilla tabs, each righ
 | --- | :-: | :-: | :-: |
 | Made from | Bones and sticks | Bone tool + raw copper (smithing) | Reinforced tool + gold ingot (smithing) |
 | Durability | 95 | 190 | 375 |
+| Sword damage | 4 | 5 | 6 |
+| Arrow damage | 1.5 | 2 | 2.5 |
 | Repaired with | Bones | Raw copper | Gold ingot |
 
 The smithing upgrades keep enchantments, and the shears of each tier can be repaired with the same material. Arrows are
