@@ -11,6 +11,7 @@
     "y": "#primitivestart:copper_ingots"
   },
   "result": {
-    "id": "primitivestart:reinforcement_upgrade_smithing_template"
+    "id": "primitivestart:reinforcement_upgrade_smithing_template",
+    "count": 2
   }
 }

@@ -27,6 +27,7 @@ public final class ModItems {
     public static DeferredItem boneAxe;
     public static DeferredItem boneShovel;
     public static DeferredItem boneHoe;
+    public static DeferredItem boneSpear;
     public static DeferredItem boneShears;
     public static DeferredItem boneArrow;
 
@@ -35,6 +36,7 @@ public final class ModItems {
     public static DeferredItem reinforcedBoneAxe;
     public static DeferredItem reinforcedBoneShovel;
     public static DeferredItem reinforcedBoneHoe;
+    public static DeferredItem reinforcedBoneSpear;
     public static DeferredItem reinforcedBoneShears;
     public static DeferredItem reinforcedBoneArrow;
 
@@ -43,6 +45,7 @@ public final class ModItems {
     public static DeferredItem platedBoneAxe;
     public static DeferredItem platedBoneShovel;
     public static DeferredItem platedBoneHoe;
+    public static DeferredItem platedBoneSpear;
     public static DeferredItem platedBoneShears;
     public static DeferredItem platedBoneArrow;
 
@@ -62,6 +65,8 @@ public final class ModItems {
         boneAxe = register(items, "bone_axe", ItemCompat.axe(ModToolMaterials.BONE, 7.0F, -3.2F), Function.identity());
         boneShovel = register(items, "bone_shovel", ItemCompat.shovel(ModToolMaterials.BONE, 1.5F, -3.0F), Function.identity());
         boneHoe = register(items, "bone_hoe", ItemCompat.hoe(ModToolMaterials.BONE, -1.0F, -2.0F), Function.identity());
+        // Every spear swings and charges like the vanilla one its tier compares to: wood, copper and iron
+        boneSpear = register(items, "bone_spear", Item::new, p -> p.spear(ModToolMaterials.BONE, 0.65F, 0.7F, 0.75F, 5.0F, 14.0F, 10.0F, 5.1F, 15.0F, 4.6F));
         boneShears = registerShears(items, "bone_shears", ModToolMaterials.BONE);
         boneArrow = register(items, "bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.boneArrow.value(), 1.0), DispenseCompat::arrow);
 
@@ -71,6 +76,7 @@ public final class ModItems {
         reinforcedBoneAxe = register(items, "reinforced_bone_axe", ItemCompat.axe(ModToolMaterials.REINFORCED, 6.0F, -3.1F), Function.identity());
         reinforcedBoneShovel = register(items, "reinforced_bone_shovel", ItemCompat.shovel(ModToolMaterials.REINFORCED, 1.5F, -3.0F), Function.identity());
         reinforcedBoneHoe = register(items, "reinforced_bone_hoe", ItemCompat.hoe(ModToolMaterials.REINFORCED, -2.0F, -1.0F), Function.identity());
+        reinforcedBoneSpear = register(items, "reinforced_bone_spear", Item::new, p -> p.spear(ModToolMaterials.REINFORCED, 0.85F, 0.82F, 0.65F, 4.0F, 12.0F, 8.25F, 5.1F, 12.5F, 4.6F));
         reinforcedBoneShears = registerShears(items, "reinforced_bone_shears", ModToolMaterials.REINFORCED);
         reinforcedBoneArrow = register(items, "reinforced_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.reinforcedBoneArrow.value(), 1.5), DispenseCompat::arrow);
 
@@ -80,6 +86,7 @@ public final class ModItems {
         platedBoneAxe = register(items, "plated_bone_axe", ItemCompat.axe(ModToolMaterials.PLATED, 6.0F, -3.1F), Function.identity());
         platedBoneShovel = register(items, "plated_bone_shovel", ItemCompat.shovel(ModToolMaterials.PLATED, 1.5F, -3.0F), Function.identity());
         platedBoneHoe = register(items, "plated_bone_hoe", ItemCompat.hoe(ModToolMaterials.PLATED, -2.0F, -1.0F), Function.identity());
+        platedBoneSpear = register(items, "plated_bone_spear", Item::new, p -> p.spear(ModToolMaterials.PLATED, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
         platedBoneShears = registerShears(items, "plated_bone_shears", ModToolMaterials.PLATED);
         platedBoneArrow = register(items, "plated_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.platedBoneArrow.value(), 2.0), DispenseCompat::arrow);
 
@@ -96,9 +103,9 @@ public final class ModItems {
                 .displayItems((parameters, output) -> {
                     output.accept(ModBlocks.improvisedPlanks);
                     accept(output,
-                            boneSword, bonePickaxe, boneAxe, boneShovel, boneHoe, boneShears, boneArrow,
-                            reinforcedBoneSword, reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneShears, reinforcedBoneArrow,
-                            platedBoneSword, platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneShears, platedBoneArrow,
+                            boneSword, bonePickaxe, boneAxe, boneShovel, boneHoe, boneSpear, boneShears, boneArrow,
+                            reinforcedBoneSword, reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneSpear, reinforcedBoneShears, reinforcedBoneArrow,
+                            platedBoneSword, platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneSpear, platedBoneShears, platedBoneArrow,
                             reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate);
                 }));
     }
@@ -134,6 +141,7 @@ public final class ModItems {
                         Identifier.withDefaultNamespace("container/slot/axe"),
                         Identifier.withDefaultNamespace("container/slot/shovel"),
                         Identifier.withDefaultNamespace("container/slot/hoe"),
+                        Identifier.withDefaultNamespace("container/slot/spear"),
                         PrimitiveStart.id("container/slot/shears")
                 ),
                 List.of(additionSlotIcon),

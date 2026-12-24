@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "primitivestart:reinforcement_upgrade_smithing_template",
+  "base": "primitivestart:bone_spear",
+  "addition": "#primitivestart:raw_coppers",
+  "result": {
+    "id": "primitivestart:reinforced_bone_spear"
+  }
+}

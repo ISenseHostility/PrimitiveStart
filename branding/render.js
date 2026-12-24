@@ -45,7 +45,7 @@ const badges = [
 const TEXTURES = path.join(REPO, 'common/src/main/resources/assets/primitivestart/textures');
 const items = [
   ...fs.readdirSync(path.join(TEXTURES, 'item'))
-    .filter((f) => f.endsWith('.png') && !f.startsWith('empty_slot'))
+    .filter((f) => f.endsWith('.png') && !f.startsWith('empty_slot') && !f.endsWith('_in_hand.png'))
     .map((f) => [f.slice(0, -4), 'item/' + f.slice(0, -4)]),
   ['improvised_planks', 'block/improvised_planks'],
 ];

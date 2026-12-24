@@ -15,6 +15,13 @@ public class PrimitiveStartConfig {
     @Comment("The first time a player hits a log without an axe, tell them on the action bar that logs need one.")
     public boolean showLogHint = true;
 
+    // Not synced: the server empties the block tag when this is off, and clients get their tags from the server.
+    @Comment("Iron ore (the block tag #primitivestart:needs_copper_tool) can only be harvested with a reinforced bone tool, a copper tool or better. Turn this off to let stone tools mine it again. A change counts after a restart of the game or server.")
+    public boolean requireCopperForIron = true;
+
+    @Comment("The first time a player hits iron ore with a pickaxe that can't mine it, tell them on the action bar which ones can.")
+    public boolean showIronHint = true;
+
     // Synced so the client only leaves the interaction to the server when plucking is on.
     @Synced
     @Comment("Use shears on a chicken to pluck a feather from it.")

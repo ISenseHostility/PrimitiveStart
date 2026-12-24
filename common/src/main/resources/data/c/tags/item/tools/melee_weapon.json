@@ -6,6 +6,9 @@
     "primitivestart:plated_bone_sword",
     "primitivestart:bone_axe",
     "primitivestart:reinforced_bone_axe",
-    "primitivestart:plated_bone_axe"
+    "primitivestart:plated_bone_axe",
+    "primitivestart:bone_spear",
+    "primitivestart:reinforced_bone_spear",
+    "primitivestart:plated_bone_spear"
   ]
 }

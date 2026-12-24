@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "primitivestart:plating_upgrade_smithing_template",
+  "base": "primitivestart:reinforced_bone_spear",
+  "addition": "#primitivestart:gold_ingots",
+  "result": {
+    "id": "primitivestart:plated_bone_spear"
+  }
+}

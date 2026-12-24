@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "primitivestart:bone_spear",
+    "primitivestart:reinforced_bone_spear",
+    "primitivestart:plated_bone_spear"
+  ]
+}
