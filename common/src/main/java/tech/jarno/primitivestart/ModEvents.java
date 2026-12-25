@@ -39,6 +39,7 @@ public final class ModEvents {
      */
     private static final String LOG_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".log_hint_seen";
     private static final String IRON_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".iron_hint_seen";
+    private static final String COPPER_HINT_SEEN_TAG = PrimitiveStart.MOD_ID + ".copper_hint_seen";
 
     /** Upper limit for the bone options, so a typo in the config can't flood a world with item entities. */
     private static final int MAX_BONES = 64;
@@ -58,9 +59,9 @@ public final class ModEvents {
     }
 
     /**
-     * The first time a player starts breaking a log without an axe, or iron ore with a pickaxe that can't mine it, tell
-     * them why nothing drops: the biggest risk of both rules is players thinking the mod is broken. Called from
-     * {@code ServerPlayerGameModeMixin} when the server hears a player started breaking a block.
+     * The first time a player starts breaking a log without an axe, or iron or copper ore with a pickaxe that can't mine
+     * it, tell them why nothing drops: the biggest risk of these rules is players thinking the mod is broken. Called
+     * from {@code ServerPlayerGameModeMixin} when the server hears a player started breaking a block.
      */
     public static void onStartBreakingBlock(ServerPlayer player, BlockPos pos) {
         if (player.getAbilities().instabuild) {
@@ -76,12 +77,22 @@ public final class ModEvents {
             showHintOnce(player, LOG_HINT_SEEN_TAG, Component.translatable(
                     config.enableStickDrops ? "message.primitivestart.log_hint.sticks" : "message.primitivestart.log_hint"));
         }
-        // Only for pickaxes, whichever mod they are from: they are faster than a hand on ore they can't harvest. With
-        // anything else the player gets no ore in vanilla either.
-        if (config.showIronHint && state.is(ModTags.NEEDS_COPPER_TOOL) && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
-                && tool.getDestroySpeed(state) > 1.0F && !tool.isCorrectToolForDrops(state)) {
+        if (config.showIronHint && state.is(ModTags.NEEDS_COPPER_TOOL) && isTooWeakPickaxe(tool, state)) {
             showHintOnce(player, IRON_HINT_SEEN_TAG, Component.translatable("message.primitivestart.iron_hint", state.getBlock().getName()));
         }
+        // The message names the stone pickaxe, so it stays away when a modpack made copper ore need a better one
+        if (config.showCopperHint && state.is(BlockTags.COPPER_ORES) && isTooWeakPickaxe(tool, state)
+                && new ItemStack(Items.STONE_PICKAXE).isCorrectToolForDrops(state)) {
+            showHintOnce(player, COPPER_HINT_SEEN_TAG, Component.translatable("message.primitivestart.copper_hint", state.getBlock().getName()));
+        }
+    }
+
+    /**
+     * Whether this is a pickaxe, whichever mod it is from, that breaks the block without a drop: it is faster than a hand
+     * on ore it can't harvest. With anything else the player gets no ore in vanilla either.
+     */
+    private static boolean isTooWeakPickaxe(ItemStack tool, BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) && tool.getDestroySpeed(state) > 1.0F && !tool.isCorrectToolForDrops(state);
     }
 
     private static void showHintOnce(ServerPlayer player, String seenTag, Component hint) {

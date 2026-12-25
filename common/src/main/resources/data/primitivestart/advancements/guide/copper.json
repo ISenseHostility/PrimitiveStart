@@ -1,0 +1,31 @@
+{
+  "parent": "primitivestart:guide/bone_axe",
+  "display": {
+    "icon": {
+      "item": "minecraft:raw_copper"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.copper.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.copper.description"
+    }
+  },
+  "criteria": {
+    "copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "primitivestart:raw_coppers"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "copper"
+    ]
+  ]
+}

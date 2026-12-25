@@ -1,5 +1,5 @@
 {
-  "parent": "primitivestart:guide/bone_axe",
+  "parent": "primitivestart:guide/reinforcement_upgrade",
   "display": {
     "icon": {
       "item": "primitivestart:reinforced_bone_pickaxe"

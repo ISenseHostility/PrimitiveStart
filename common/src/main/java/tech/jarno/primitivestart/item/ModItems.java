@@ -67,16 +67,16 @@ public final class ModItems {
         register(items, "bone_shovel", id -> boneShovel = new ShovelItem(ModTiers.BONE, 1.5F, -3.0F, new Item.Properties()));
         register(items, "bone_hoe", id -> boneHoe = new ModHoeItem(ModTiers.BONE, -1, -2.0F, new Item.Properties()));
         register(items, "bone_shears", id -> boneShears = new BoneShearsItem(ModTiers.BONE, new Item.Properties()));
-        register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.0));
+        register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.5));
 
         // Reinforced (raw copper)
-        register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = new SwordItem(ModTiers.REINFORCED, 3, -2.4F, new Item.Properties()));
+        register(items, "reinforced_bone_sword", id -> reinforcedBoneSword = new SwordItem(ModTiers.REINFORCED, 2, -2.4F, new Item.Properties()));
         register(items, "reinforced_bone_pickaxe", id -> reinforcedBonePickaxe = new ModPickaxeItem(ModTiers.REINFORCED, 1, -2.8F, new Item.Properties(), CAN_MINE_IRON_ORE));
         register(items, "reinforced_bone_axe", id -> reinforcedBoneAxe = new ModAxeItem(ModTiers.REINFORCED, 6.0F, -3.1F, new Item.Properties()));
         register(items, "reinforced_bone_shovel", id -> reinforcedBoneShovel = new ShovelItem(ModTiers.REINFORCED, 1.5F, -3.0F, new Item.Properties()));
         register(items, "reinforced_bone_hoe", id -> reinforcedBoneHoe = new ModHoeItem(ModTiers.REINFORCED, -2, -1.0F, new Item.Properties()));
         register(items, "reinforced_bone_shears", id -> reinforcedBoneShears = new BoneShearsItem(ModTiers.REINFORCED, new Item.Properties()));
-        register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 1.5));
+        register(items, "reinforced_bone_arrow", id -> reinforcedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.reinforcedBoneArrow.get(), 2.0));
 
         // Plated (gold)
         register(items, "plated_bone_sword", id -> platedBoneSword = new SwordItem(ModTiers.PLATED, 3, -2.4F, new Item.Properties()));
@@ -85,7 +85,7 @@ public final class ModItems {
         register(items, "plated_bone_shovel", id -> platedBoneShovel = new ShovelItem(ModTiers.PLATED, 1.5F, -3.0F, new Item.Properties()));
         register(items, "plated_bone_hoe", id -> platedBoneHoe = new ModHoeItem(ModTiers.PLATED, -2, -1.0F, new Item.Properties()));
         register(items, "plated_bone_shears", id -> platedBoneShears = new BoneShearsItem(ModTiers.PLATED, new Item.Properties()));
-        register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.0));
+        register(items, "plated_bone_arrow", id -> platedBoneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.platedBoneArrow.get(), 2.5));
 
         register(items, "reinforcement_upgrade_smithing_template", id -> reinforcementUpgradeSmithingTemplate = createUpgradeTemplate("reinforcement", PrimitiveStart.id("item/empty_slot_raw_copper")));
         register(items, "plating_upgrade_smithing_template", id -> platingUpgradeSmithingTemplate = createUpgradeTemplate("plating", new ResourceLocation("item/empty_slot_ingot")));

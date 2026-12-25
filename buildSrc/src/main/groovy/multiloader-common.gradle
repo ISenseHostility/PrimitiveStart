@@ -64,15 +64,28 @@ repositories {
         }
         filter { includeGroup('dev.emi') }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup('maven.modrinth') }
+    }
 }
 
 dependencies {
     // Every project compiles the shared sources, so every project needs the APIs of JEI and EMI (the ones with
-    // Mojang's names). Players need neither.
+    // Mojang's names), and Jade. Players need none of them.
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") {
         transitive = false
     }
     compileOnly("dev.emi:emi-xplat-mojmap:${emi_version}:api") {
+        transitive = false
+    }
+    // The Forge jar, for every project: the plugin only touches Jade's own classes, which are the same in the Fabric jar
+    compileOnly("maven.modrinth:jade:${jade_version}") {
         transitive = false
     }
 }
