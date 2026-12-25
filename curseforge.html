@@ -27,9 +27,10 @@
 <li><strong>🟡 Gold plating:</strong> plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron.</li>
 <li><strong>🪶 Feather plucking:</strong> use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.</li>
 <li><strong>🏹 Bone arrows:</strong> a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.</li>
-<li><strong>🧭 Shows you the way:</strong> an advancement tab walks you from your first stick to a plated tool, the first log you punch and the first iron ore you hit with a stone pickaxe tell you why nothing drops, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.</li>
-<li><strong>📖 Recipe viewer pages:</strong> look up sticks, bones or feathers in <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> and an info page explains where they come from.</li>
-<li><strong>⚙️ Configurable:</strong> the axe rule, the iron rule, the hints, plucking, bone drops and stick drops can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.</li>
+<li><strong>🧭 Shows you the way:</strong> an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.</li>
+<li><strong>📖 Recipe viewer pages:</strong> look up sticks, bones, feathers, raw iron or logs in <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> and an info page explains how to get them.</li>
+<li><strong>🎁 A bonus chest that fits:</strong> turn on the bonus chest for a new world and it holds bones, sticks and food, not an axe that skips the start.</li>
+<li><strong>⚙️ Configurable:</strong> the axe rule, the iron rule, the hints, plucking, bone drops, stick drops and the bonus chest can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.</li>
 <li><strong>🤝 Plays nicely:</strong> recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.</li>
 <li><strong>🌐 Multi-loader:</strong> Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.</li>
 </ul>
@@ -63,9 +64,9 @@
 <tr><td><strong>Mines</strong></td><td style="text-align: center;">Like wood</td><td style="text-align: center;">Like stone, <strong>plus iron ore</strong></td><td style="text-align: center;">Like iron</td></tr>
 <tr><td><strong>Durability</strong></td><td style="text-align: center;">95</td><td style="text-align: center;">190</td><td style="text-align: center;">375</td></tr>
 <tr><td><strong>Mining speed</strong></td><td style="text-align: center;">2</td><td style="text-align: center;">5</td><td style="text-align: center;">6</td></tr>
-<tr><td><strong>Sword damage</strong></td><td style="text-align: center;">4</td><td style="text-align: center;">6</td><td style="text-align: center;">6</td></tr>
+<tr><td><strong>Sword damage</strong></td><td style="text-align: center;">4</td><td style="text-align: center;">5</td><td style="text-align: center;">6</td></tr>
 <tr><td><strong>Enchantability</strong></td><td style="text-align: center;">15</td><td style="text-align: center;">14</td><td style="text-align: center;">25</td></tr>
-<tr><td><strong>Arrow damage</strong></td><td style="text-align: center;">1</td><td style="text-align: center;">1.5</td><td style="text-align: center;">2</td></tr>
+<tr><td><strong>Arrow damage</strong></td><td style="text-align: center;">1.5</td><td style="text-align: center;">2</td><td style="text-align: center;">2.5</td></tr>
 <tr><td><strong>Repaired with</strong></td><td style="text-align: center;">Bone</td><td style="text-align: center;">Raw copper</td><td style="text-align: center;">Gold ingot</td></tr>
 </tbody>
 </table>
@@ -161,6 +162,7 @@
 <tr><td><code>showLogHint</code></td><td><code>true</code></td><td>The first time a player hits a log without an axe, the action bar tells them logs need one. Each player sees it once per world.</td></tr>
 <tr><td><code>requireCopperForIron</code></td><td><code>true</code></td><td>Iron ore only drops for a reinforced bone tool, a copper one (26.x), iron or better. Turn it off to let stone tools mine it again. A change counts after a restart of the game or server.</td></tr>
 <tr><td><code>showIronHint</code></td><td><code>true</code></td><td>The first time a player hits iron ore with a pickaxe that can't mine it, the action bar tells them which ones can. Each player sees it once per world.</td></tr>
+<tr><td><code>showCopperHint</code></td><td><code>true</code></td><td>The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world.</td></tr>
 <tr><td><code>enablePlucking</code></td><td><code>true</code></td><td>Shears pluck a feather from a chicken without hurting it. Chicks can't be plucked.</td></tr>
 <tr><td><code>featherDropItem</code></td><td><code>minecraft:feather</code></td><td>The item a plucked chicken drops.</td></tr>
 <tr><td><code>featherRegrowSeconds</code></td><td><code>300</code></td><td>How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says so.</td></tr>
@@ -172,6 +174,7 @@
 <tr><td><code>boneDropsRequirePlayerKill</code></td><td><code>false</code></td><td>Only drop extra bones when a player killed the animal, so mob farms don't flood bones.</td></tr>
 <tr><td><code>enableStickDrops</code></td><td><code>true</code></td><td>Breaking leaves can drop a stick.</td></tr>
 <tr><td><code>stickDropChance</code></td><td><code>15</code></td><td>The chance, from <code>0</code> to <code>100</code>, that a leaf block drops a stick.</td></tr>
+<tr><td><code>primitiveBonusChest</code></td><td><code>true</code></td><td>The bonus chest of a new world holds bones, sticks and food instead of vanilla's axe, pickaxe and wood.</td></tr>
 </tbody>
 </table>
 
@@ -183,7 +186,8 @@
 <li><strong>Modded animals:</strong> animals from other mods drop extra bones once a modpack adds them to the entity type tag <code>#primitivestart:drops_extra_bones</code>.</li>
 <li><strong>Modded ores:</strong> modpacks can add blocks to <code>#primitivestart:needs_copper_tool</code> to make them need a reinforced bone tool (or iron and up).</li>
 <li><strong>Feather pluckers:</strong> any shears can pluck a chicken, and modpacks can add other items to <code>#primitivestart:feather_plucker</code>.</li>
-<li><strong>Recipe viewers:</strong> <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe. The page is only there while that drop is turned on. EMI has no 26.x version yet, so there it's JEI and REI.</li>
+<li><strong>Recipe viewers:</strong> <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.</li>
+<li><strong>Block info:</strong> <a href="https://www.curseforge.com/minecraft/mc-mods/jade">Jade</a> shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.</li>
 <li><strong>Shears:</strong> the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.</li>
 </ul>
 

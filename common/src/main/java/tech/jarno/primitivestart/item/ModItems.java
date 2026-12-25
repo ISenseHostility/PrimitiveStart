@@ -68,17 +68,17 @@ public final class ModItems {
         // Every spear swings and charges like the vanilla one its tier compares to: wood, copper and iron
         boneSpear = register(items, "bone_spear", Item::new, p -> p.spear(ModToolMaterials.BONE, 0.65F, 0.7F, 0.75F, 5.0F, 14.0F, 10.0F, 5.1F, 15.0F, 4.6F));
         boneShears = registerShears(items, "bone_shears", ModToolMaterials.BONE);
-        boneArrow = register(items, "bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.boneArrow.value(), 1.0), DispenseCompat::arrow);
+        boneArrow = register(items, "bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.boneArrow.value(), 1.5), DispenseCompat::arrow);
 
         // Reinforced (raw copper, stone level that can mine iron ore)
-        reinforcedBoneSword = register(items, "reinforced_bone_sword", Item::new, p -> p.sword(ModToolMaterials.REINFORCED, 3.0F, -2.4F));
+        reinforcedBoneSword = register(items, "reinforced_bone_sword", Item::new, p -> p.sword(ModToolMaterials.REINFORCED, 2.0F, -2.4F));
         reinforcedBonePickaxe = register(items, "reinforced_bone_pickaxe", p -> new TooltipItem(p, CAN_MINE_IRON_ORE), p -> p.pickaxe(ModToolMaterials.REINFORCED, 1.0F, -2.8F));
         reinforcedBoneAxe = register(items, "reinforced_bone_axe", ItemCompat.axe(ModToolMaterials.REINFORCED, 6.0F, -3.1F), Function.identity());
         reinforcedBoneShovel = register(items, "reinforced_bone_shovel", ItemCompat.shovel(ModToolMaterials.REINFORCED, 1.5F, -3.0F), Function.identity());
         reinforcedBoneHoe = register(items, "reinforced_bone_hoe", ItemCompat.hoe(ModToolMaterials.REINFORCED, -2.0F, -1.0F), Function.identity());
         reinforcedBoneSpear = register(items, "reinforced_bone_spear", Item::new, p -> p.spear(ModToolMaterials.REINFORCED, 0.85F, 0.82F, 0.65F, 4.0F, 12.0F, 8.25F, 5.1F, 12.5F, 4.6F));
         reinforcedBoneShears = registerShears(items, "reinforced_bone_shears", ModToolMaterials.REINFORCED);
-        reinforcedBoneArrow = register(items, "reinforced_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.reinforcedBoneArrow.value(), 1.5), DispenseCompat::arrow);
+        reinforcedBoneArrow = register(items, "reinforced_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.reinforcedBoneArrow.value(), 2.0), DispenseCompat::arrow);
 
         // Plated (gold, iron level)
         platedBoneSword = register(items, "plated_bone_sword", Item::new, p -> p.sword(ModToolMaterials.PLATED, 3.0F, -2.4F));
@@ -88,7 +88,7 @@ public final class ModItems {
         platedBoneHoe = register(items, "plated_bone_hoe", ItemCompat.hoe(ModToolMaterials.PLATED, -2.0F, -1.0F), Function.identity());
         platedBoneSpear = register(items, "plated_bone_spear", Item::new, p -> p.spear(ModToolMaterials.PLATED, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
         platedBoneShears = registerShears(items, "plated_bone_shears", ModToolMaterials.PLATED);
-        platedBoneArrow = register(items, "plated_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.platedBoneArrow.value(), 2.0), DispenseCompat::arrow);
+        platedBoneArrow = register(items, "plated_bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.platedBoneArrow.value(), 2.5), DispenseCompat::arrow);
 
         reinforcementUpgradeSmithingTemplate = register(items, "reinforcement_upgrade_smithing_template",
                 p -> createUpgradeTemplate("reinforcement", PrimitiveStart.id("container/slot/raw_copper"), p), Function.identity());

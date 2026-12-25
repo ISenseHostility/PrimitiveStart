@@ -26,9 +26,10 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron.
 - **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
-- **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, the first log you punch and the first iron ore you hit with a stone pickaxe tell you why nothing drops, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
-- **📖 Recipe viewer pages:** look up sticks, bones or feathers in [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) or [EMI](https://modrinth.com/mod/emi) and an info page explains where they come from.
-- **⚙️ Configurable:** the axe rule, the iron rule, the hints, plucking, bone drops and stick drops can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
+- **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
+- **📖 Recipe viewer pages:** look up sticks, bones, feathers, raw iron or logs in [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) or [EMI](https://modrinth.com/mod/emi) and an info page explains how to get them.
+- **🎁 A bonus chest that fits:** turn on the bonus chest for a new world and it holds bones, sticks and food, not an axe that skips the start.
+- **⚙️ Configurable:** the axe rule, the iron rule, the hints, plucking, bone drops, stick drops and the bonus chest can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold, and the new tools count as tools for enchantments and other mods.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), powered by Balm.
 
@@ -56,9 +57,9 @@ Every tool comes in three tiers. You craft the bone tier, then upgrade each tool
 | **Mines** | Like wood | Like stone, **plus iron ore** | Like iron |
 | **Durability** | 95 | 190 | 375 |
 | **Mining speed** | 2 | 5 | 6 |
-| **Sword damage** | 4 | 6 | 6 |
+| **Sword damage** | 4 | 5 | 6 |
 | **Enchantability** | 15 | 14 | 25 |
-| **Arrow damage** | 1 | 1.5 | 2 |
+| **Arrow damage** | 1.5 | 2 | 2.5 |
 | **Repaired with** | Bone | Raw copper | Gold ingot |
 
 For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, iron 250 and 6. A normal arrow does 2 damage. The shears of each tier can be repaired with the same material, which vanilla shears can't.
@@ -141,6 +142,7 @@ The config file is created the first time you start the game, at `config/primiti
 | `showLogHint` | `true` | The first time a player hits a log without an axe, the action bar tells them logs need one. Each player sees it once per world. |
 | `requireCopperForIron` | `true` | Iron ore only drops for a reinforced bone tool, a copper one (26.x), iron or better. Turn it off to let stone tools mine it again. A change counts after a restart of the game or server. |
 | `showIronHint` | `true` | The first time a player hits iron ore with a pickaxe that can't mine it, the action bar tells them which ones can. Each player sees it once per world. |
+| `showCopperHint` | `true` | The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world. |
 | `enablePlucking` | `true` | Shears pluck a feather from a chicken without hurting it. Chicks can't be plucked. |
 | `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
 | `featherRegrowSeconds` | `300` | How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says so. |
@@ -152,6 +154,7 @@ The config file is created the first time you start the game, at `config/primiti
 | `boneDropsRequirePlayerKill` | `false` | Only drop extra bones when a player killed the animal, so mob farms don't flood bones. |
 | `enableStickDrops` | `true` | Breaking leaves can drop a stick. |
 | `stickDropChance` | `15` | The chance, from `0` to `100`, that a leaf block drops a stick. |
+| `primitiveBonusChest` | `true` | The bonus chest of a new world holds bones, sticks and food instead of vanilla's axe, pickaxe and wood. |
 
 ![Compatibility](https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/headers/compatibility.png)
 
@@ -160,7 +163,8 @@ The config file is created the first time you start the game, at `config/primiti
 - **Modded animals:** animals from other mods drop extra bones once a modpack adds them to the entity type tag `#primitivestart:drops_extra_bones`.
 - **Modded ores:** modpacks can add blocks to `#primitivestart:needs_copper_tool` to make them need a reinforced bone tool (or iron and up).
 - **Feather pluckers:** any shears can pluck a chicken, and modpacks can add other items to `#primitivestart:feather_plucker`.
-- **Recipe viewers:** [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) and [EMI](https://modrinth.com/mod/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe. The page is only there while that drop is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
+- **Recipe viewers:** [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) and [EMI](https://modrinth.com/mod/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
+- **Block info:** [Jade](https://modrinth.com/mod/jade) shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).

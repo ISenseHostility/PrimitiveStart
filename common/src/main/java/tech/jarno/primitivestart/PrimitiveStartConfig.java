@@ -22,6 +22,9 @@ public class PrimitiveStartConfig {
     @Comment("The first time a player hits iron ore with a pickaxe that can't mine it, tell them on the action bar which ones can.")
     public boolean showIronHint = true;
 
+    @Comment("The first time a player hits copper ore with a pickaxe that can't mine it, tell them on the action bar that it needs a stone one.")
+    public boolean showCopperHint = true;
+
     // Synced so the client only leaves the interaction to the server when plucking is on.
     @Synced
     @Comment("Use shears on a chicken to pluck a feather from it.")
@@ -56,4 +59,7 @@ public class PrimitiveStartConfig {
 
     @Comment("Chance (0-100) for leaves to drop a stick.")
     public int stickDropChance = 15;
+
+    @Comment("The bonus chest of a new world holds bones, sticks and food (the loot table primitivestart:chests/bonus_chest) instead of an axe, a pickaxe and wood.")
+    public boolean primitiveBonusChest = true;
 }

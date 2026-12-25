@@ -1,0 +1,31 @@
+{
+  "parent": "primitivestart:guide/copper",
+  "display": {
+    "icon": {
+      "id": "minecraft:smithing_table"
+    },
+    "title": {
+      "translate": "advancements.primitivestart.guide.smithing_table.title"
+    },
+    "description": {
+      "translate": "advancements.primitivestart.guide.smithing_table.description"
+    }
+  },
+  "criteria": {
+    "smithing_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:smithing_table"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smithing_table"
+    ]
+  ]
+}
