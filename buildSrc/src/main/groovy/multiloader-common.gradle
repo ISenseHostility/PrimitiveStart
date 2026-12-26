@@ -67,11 +67,11 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
-                name = 'Modrinth'
-                url = 'https://api.modrinth.com/maven'
+                name = 'CurseMaven'
+                url = 'https://www.cursemaven.com'
             }
         }
-        filter { includeGroup('maven.modrinth') }
+        filter { includeGroup('curse.maven') }
     }
 }
 
@@ -85,7 +85,7 @@ dependencies {
         transitive = false
     }
     // The Forge jar, for every project: the plugin only touches Jade's own classes, which are the same in the Fabric jar
-    compileOnly("maven.modrinth:jade:${jade_version}") {
+    compileOnly("curse.maven:jade-324717:${jade_file_id}") {
         transitive = false
     }
 }
