@@ -28,7 +28,7 @@ public class ForgePrimitiveStart {
 
         Balm.initializeMod(PrimitiveStart.MOD_ID, context, new PrimitiveStart());
         if (FMLEnvironment.dist.isClient()) {
-            ForgePrimitiveStartClient.initialize(context);
+            ForgePrimitiveStartClient.initialize(modEventBus, context);
         }
 
         modEventBus.addListener(this::onCommonSetup);

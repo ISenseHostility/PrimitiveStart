@@ -6,6 +6,7 @@
   "mixins": [
     "ItemPredicateMixin",
     "PlayerInteractOnMixin",
+    "PlayerShieldMixin",
     "ShearsBlockCheckMixin",
     "ShearsCheckMixin",
     "TripWireBlockMixin"

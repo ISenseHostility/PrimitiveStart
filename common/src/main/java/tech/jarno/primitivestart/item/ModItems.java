@@ -34,6 +34,7 @@ public final class ModItems {
     public static Item boneShovel;
     public static Item boneHoe;
     public static Item boneShears;
+    public static Item boneShield;
     public static Item boneArrow;
 
     public static Item reinforcedBoneSword;
@@ -70,6 +71,7 @@ public final class ModItems {
         register(items, "bone_shovel", id -> boneShovel = shovel(ModTiers.BONE));
         register(items, "bone_hoe", id -> boneHoe = hoe(ModTiers.BONE, -1.0F, -2.0F));
         register(items, "bone_shears", id -> boneShears = createShears(ModTiers.BONE));
+        register(items, "bone_shield", id -> boneShield = new BoneShieldItem(new Item.Properties()));
         register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.5));
 
         // Reinforced (raw copper, stone level that can mine iron ore)

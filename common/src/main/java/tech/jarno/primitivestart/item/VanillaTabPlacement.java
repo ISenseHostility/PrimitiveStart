@@ -42,6 +42,7 @@ public record VanillaTabPlacement(ResourceKey<CreativeModeTab> tab, ItemLike aft
                 place(COMBAT, Items.WOODEN_AXE, ModItems.boneAxe),
                 place(COMBAT, Items.STONE_AXE, ModItems.reinforcedBoneAxe),
                 place(COMBAT, Items.IRON_AXE, ModItems.platedBoneAxe),
+                place(COMBAT, Items.SHIELD, ModItems.boneShield),
                 place(COMBAT, Items.ARROW, ModItems.boneArrow, ModItems.reinforcedBoneArrow, ModItems.platedBoneArrow),
 
                 place(INGREDIENTS, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
