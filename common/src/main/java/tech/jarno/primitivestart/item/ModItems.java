@@ -28,6 +28,7 @@ public final class ModItems {
     public static Item boneShovel;
     public static Item boneHoe;
     public static Item boneShears;
+    public static Item boneShield;
     public static Item boneArrow;
 
     public static Item reinforcedBoneSword;
@@ -67,6 +68,7 @@ public final class ModItems {
         register(items, "bone_shovel", id -> boneShovel = new ShovelItem(ModTiers.BONE, 1.5F, -3.0F, new Item.Properties()));
         register(items, "bone_hoe", id -> boneHoe = new ModHoeItem(ModTiers.BONE, -1, -2.0F, new Item.Properties()));
         register(items, "bone_shears", id -> boneShears = new BoneShearsItem(ModTiers.BONE, new Item.Properties()));
+        register(items, "bone_shield", id -> boneShield = new BoneShieldItem(new Item.Properties()));
         register(items, "bone_arrow", id -> boneArrow = new BoneArrowItem(new Item.Properties(), () -> ModEntities.boneArrow.get(), 1.5));
 
         // Reinforced (raw copper)

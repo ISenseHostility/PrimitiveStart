@@ -17,7 +17,8 @@ NeoForge for 1.20.1 is a fork of Forge 47.1 that still loads Forge mods, so it u
 
 - `common/` – all game logic, data and assets, written against vanilla, Balm and the APIs of JEI, EMI and Jade.
 - `forge/` – Forge entrypoint (also used on NeoForge 1.20.1).
-- `fabric/` – Fabric entrypoint and the Fabric-only mixins that make the bone shears count as shears
+- `fabric/` – Fabric entrypoint and the Fabric-only mixins that make the bone shears and the bone shield count as
+  shears and a shield
   (Forge does that through tool actions).
 - `buildSrc/` – shared Gradle conventions (based on the MultiLoader-Template).
 
@@ -102,5 +103,13 @@ Besides the mod's own creative tab, its items are in the vanilla tabs, each righ
 
 The smithing upgrades keep enchantments, and the shears of each tier can be repaired with the same material. Arrows are
 upgraded in a crafting table instead: 8 bone arrows around raw copper make 8 reinforced arrows, and 8 reinforced arrows
-around a gold nugget make 8 plated ones. The reinforced and plated pickaxes say in their tooltip that they mine iron
+around a gold nugget make 8 plated ones. One Plating Upgrade recipe makes two templates, and a plated tool smelts or
+blasts into a gold nugget. The reinforced and plated pickaxes say in their tooltip that they mine iron
 ore, and the `primitivestart:guide` advancement tab walks through the start, from the first stick to a plated tool.
+
+## Bone shield
+
+3 bones and 4 planks make a shield with 120 durability (vanilla's has 336), repaired with bones. It blocks like vanilla's
+and can't have a banner. Vanilla compares with `Items.SHIELD` in a few places, so mixins add the bone shield there: wearing
+out and being disabled by an axe (`PlayerShieldMixin`, Fabric only) and mobs with an axe disabling it (`MobMixin`, both
+loaders).

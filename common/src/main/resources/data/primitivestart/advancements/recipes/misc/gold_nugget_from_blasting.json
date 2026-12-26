@@ -1,0 +1,100 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plated_bone_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "has_plated_bone_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_pickaxe"
+            ]
+          }
+        ]
+      }
+    },
+    "has_plated_bone_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_axe"
+            ]
+          }
+        ]
+      }
+    },
+    "has_plated_bone_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_shovel"
+            ]
+          }
+        ]
+      }
+    },
+    "has_plated_bone_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_hoe"
+            ]
+          }
+        ]
+      }
+    },
+    "has_plated_bone_shears": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "primitivestart:plated_bone_shears"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "primitivestart:gold_nugget_from_blasting"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_plated_bone_sword",
+      "has_plated_bone_pickaxe",
+      "has_plated_bone_axe",
+      "has_plated_bone_shovel",
+      "has_plated_bone_hoe",
+      "has_plated_bone_shears",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "primitivestart:gold_nugget_from_blasting"
+    ]
+  },
+  "sends_telemetry_event": false
+}

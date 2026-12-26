@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "primitivestart:plated_bone_sword"
+    },
+    {
+      "item": "primitivestart:plated_bone_pickaxe"
+    },
+    {
+      "item": "primitivestart:plated_bone_axe"
+    },
+    {
+      "item": "primitivestart:plated_bone_shovel"
+    },
+    {
+      "item": "primitivestart:plated_bone_hoe"
+    },
+    {
+      "item": "primitivestart:plated_bone_shears"
+    }
+  ],
+  "result": "minecraft:gold_nugget"
+}
