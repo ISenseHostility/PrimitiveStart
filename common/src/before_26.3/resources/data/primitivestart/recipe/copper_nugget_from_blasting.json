@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    "primitivestart:reinforced_bone_sword",
+    "primitivestart:reinforced_bone_pickaxe",
+    "primitivestart:reinforced_bone_axe",
+    "primitivestart:reinforced_bone_shovel",
+    "primitivestart:reinforced_bone_hoe",
+    "primitivestart:reinforced_bone_spear",
+    "primitivestart:reinforced_bone_shears"
+  ],
+  "result": {
+    "id": "minecraft:copper_nugget"
+  }
+}

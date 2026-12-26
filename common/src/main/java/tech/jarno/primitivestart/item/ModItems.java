@@ -4,13 +4,20 @@ import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.item.DeferredItem;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.ItemLike;
+import tech.jarno.primitivestart.ModTags;
 import tech.jarno.primitivestart.PrimitiveStart;
 import tech.jarno.primitivestart.block.ModBlocks;
 import tech.jarno.primitivestart.compat.DispenseCompat;
@@ -18,6 +25,7 @@ import tech.jarno.primitivestart.compat.ItemCompat;
 import tech.jarno.primitivestart.entity.ModEntities;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 public final class ModItems {
@@ -29,6 +37,7 @@ public final class ModItems {
     public static DeferredItem boneHoe;
     public static DeferredItem boneSpear;
     public static DeferredItem boneShears;
+    public static DeferredItem boneShield;
     public static DeferredItem boneArrow;
 
     public static DeferredItem reinforcedBoneSword;
@@ -55,6 +64,9 @@ public final class ModItems {
     /** Tooltip on the reinforced and plated pickaxes: stone ones can't mine iron ore with this mod, these can. */
     private static final String CAN_MINE_IRON_ORE = "item.primitivestart.tooltip.can_mine_iron_ore";
 
+    /** Vanilla's shield lasts 336. */
+    private static final int BONE_SHIELD_DURABILITY = 120;
+
     private ModItems() {
     }
 
@@ -68,6 +80,7 @@ public final class ModItems {
         // Every spear swings and charges like the vanilla one its tier compares to: wood, copper and iron
         boneSpear = register(items, "bone_spear", Item::new, p -> p.spear(ModToolMaterials.BONE, 0.65F, 0.7F, 0.75F, 5.0F, 14.0F, 10.0F, 5.1F, 15.0F, 4.6F));
         boneShears = registerShears(items, "bone_shears", ModToolMaterials.BONE);
+        boneShield = register(items, "bone_shield", ShieldItem::new, ModItems::shield);
         boneArrow = register(items, "bone_arrow", p -> new BoneArrowItem(p, () -> ModEntities.boneArrow.value(), 1.5), DispenseCompat::arrow);
 
         // Reinforced (raw copper, stone level that can mine iron ore)
@@ -103,7 +116,7 @@ public final class ModItems {
                 .displayItems((parameters, output) -> {
                     output.accept(ModBlocks.improvisedPlanks);
                     accept(output,
-                            boneSword, bonePickaxe, boneAxe, boneShovel, boneHoe, boneSpear, boneShears, boneArrow,
+                            boneSword, bonePickaxe, boneAxe, boneShovel, boneHoe, boneSpear, boneShears, boneShield, boneArrow,
                             reinforcedBoneSword, reinforcedBonePickaxe, reinforcedBoneAxe, reinforcedBoneShovel, reinforcedBoneHoe, reinforcedBoneSpear, reinforcedBoneShears, reinforcedBoneArrow,
                             platedBoneSword, platedBonePickaxe, platedBoneAxe, platedBoneShovel, platedBoneHoe, platedBoneSpear, platedBoneShears, platedBoneArrow,
                             reinforcementUpgradeSmithingTemplate, platingUpgradeSmithingTemplate);
@@ -126,6 +139,26 @@ public final class ModItems {
      */
     private static DeferredItem registerShears(BalmItemRegistrar items, String name, ToolMaterial material) {
         return register(items, name, BoneShearsItem::new, p -> DispenseCompat.shears(p.durability(material.durability()).repairable(material.repairItems())));
+    }
+
+    /**
+     * Blocks exactly like vanilla's shield, which needs iron, but wears out after about a third of the hits. Without
+     * vanilla's banner component it can't get a pattern, and the shield decoration recipe only takes vanilla's shield.
+     */
+    private static Item.Properties shield(Item.Properties properties) {
+        return DispenseCompat.equipment(properties)
+                .durability(BONE_SHIELD_DURABILITY)
+                .repairable(ModTags.BONES)
+                .equippableUnswappable(EquipmentSlot.OFFHAND)
+                .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
+                        0.25F,
+                        1.0F,
+                        List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+                        new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+                        Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+                        Optional.of(SoundEvents.SHIELD_BLOCK),
+                        Optional.of(SoundEvents.SHIELD_BREAK)))
+                .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK);
     }
 
     private static SmithingTemplateItem createUpgradeTemplate(String name, Identifier additionSlotIcon, Item.Properties properties) {

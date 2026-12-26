@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "yxy",
+    "yxy",
+    " x "
+  ],
+  "key": {
+    "x": "#primitivestart:bones",
+    "y": "#minecraft:planks"
+  },
+  "result": {
+    "id": "primitivestart:bone_shield"
+  }
+}

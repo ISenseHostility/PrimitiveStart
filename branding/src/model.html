@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Primitive Start: icon of an item with a 3D model</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  // An item whose texture is a sheet for a 3D model, drawn the way an inventory slot shows it.
+  const { canvas, texture, ready, param } = PX;
+  const SIZE = 64, FINE = 4, N = SIZE * FINE;
+  const ASSETS = '../../common/src/main/resources/assets/primitivestart/';
+  const LIGHT = { south: 1, north: 1, up: 1, east: 0.86, west: 0.86, down: 0.72 };
+
+  /** The corner a face's texture starts at, and the ends of its top and left edges. */
+  const CORNERS = {
+    south: ([x, y, z], [X, Y, Z]) => [[x, Y, Z], [X, Y, Z], [x, y, Z]],
+    north: ([x, y, z], [X, Y, Z]) => [[X, Y, z], [x, Y, z], [X, y, z]],
+    east: ([x, y, z], [X, Y, Z]) => [[X, Y, Z], [X, Y, z], [X, y, Z]],
+    west: ([x, y, z], [X, Y, Z]) => [[x, Y, z], [x, Y, Z], [x, y, z]],
+    up: ([x, y, z], [X, Y, Z]) => [[x, Y, z], [X, Y, z], [x, Y, Z]],
+    down: ([x, y, z], [X, Y, Z]) => [[x, y, Z], [X, y, Z], [x, y, z]],
+  };
+
+  function json(file) {
+    return new Promise((resolve, reject) => {
+      const r = new XMLHttpRequest();
+      r.onload = () => resolve(JSON.parse(r.responseText));
+      r.onerror = () => reject(new Error('missing model ' + file));
+      r.open('GET', ASSETS + file);
+      r.send();
+    });
+  }
+
+  function turn([x, y, z], [a, b, c]) {
+    const rad = Math.PI / 180;
+    [x, y] = [x * Math.cos(c * rad) - y * Math.sin(c * rad), x * Math.sin(c * rad) + y * Math.cos(c * rad)];
+    [x, z] = [x * Math.cos(b * rad) + z * Math.sin(b * rad), z * Math.cos(b * rad) - x * Math.sin(b * rad)];
+    [y, z] = [y * Math.cos(a * rad) - z * Math.sin(a * rad), y * Math.sin(a * rad) + z * Math.cos(a * rad)];
+    return [x, y, z];
+  }
+
+  (async () => {
+    const model = await json(`models/${param('model')}.json`);
+    const sheet = await texture(model.textures.particle.split(':')[1]);
+    const gui = model.display.gui;
+    const place = (p) => {
+      const [x, y, z] = turn(p.map((v, i) => (v - 8) * gui.scale[i]), gui.rotation).map((v, i) => v + gui.translation[i]);
+      return [(8 + x) * N / 16, (8 - y) * N / 16, z];
+    };
+
+    const depth = new Float64Array(N * N).fill(-Infinity), color = new Array(N * N).fill(null);
+    for (const e of model.elements) {
+      for (const [side, face] of Object.entries(e.faces)) {
+        const [o, r, d] = CORNERS[side](e.from, e.to).map(place);
+        const u = r.map((v, i) => v - o[i]), v = d.map((w, i) => w - o[i]), det = u[0] * v[1] - u[1] * v[0];
+        if (det <= 0) continue; // seen from behind
+        const ends = [o, r, d, r.map((w, i) => w + v[i])];
+        const lo = (i) => Math.max(0, Math.floor(Math.min(...ends.map((p) => p[i])))), hi = (i) => Math.min(N, Math.ceil(Math.max(...ends.map((p) => p[i]))));
+        for (let y = lo(1); y < hi(1); y++) {
+          for (let x = lo(0); x < hi(0); x++) {
+            const dx = x + 0.5 - o[0], dy = y + 0.5 - o[1], s = (dx * v[1] - dy * v[0]) / det, t = (dy * u[0] - dx * u[1]) / det;
+            if (s < 0 || s >= 1 || t < 0 || t >= 1) continue;
+            const z = o[2] + s * u[2] + t * v[2];
+            const c = sheet.data[Math.floor((face.uv[1] + t * (face.uv[3] - face.uv[1])) * sheet.h / 16)][Math.floor((face.uv[0] + s * (face.uv[2] - face.uv[0])) * sheet.w / 16)];
+            if (!c || z <= depth[y * N + x]) continue;
+            depth[y * N + x] = z;
+            color[y * N + x] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) * LIGHT[side]);
+          }
+        }
+      }
+    }
+
+    const art = canvas(SIZE, SIZE), ctx = art.getContext('2d'), out = ctx.createImageData(SIZE, SIZE);
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        const sum = [0, 0, 0];
+        let n = 0;
+        for (let k = 0; k < FINE * FINE; k++) {
+          const c = color[(y * FINE + Math.floor(k / FINE)) * N + x * FINE + k % FINE];
+          if (c) { n++; c.forEach((w, i) => { sum[i] += w; }); }
+        }
+        if (n) out.data.set([...sum.map((w) => Math.round(w / n)), Math.round(255 * n / (FINE * FINE))], (y * SIZE + x) * 4);
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    document.getElementById('art').appendChild(art);
+    ready();
+  })().catch((e) => console.error(e.message));
+</script>
+</body>
+</html>

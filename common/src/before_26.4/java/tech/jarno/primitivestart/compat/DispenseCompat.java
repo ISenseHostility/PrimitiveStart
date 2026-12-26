@@ -24,6 +24,11 @@ public final class DispenseCompat {
         return properties.component(DataComponents.TOOL, ShearsItem.createToolProperties());
     }
 
+    /** Nothing to do: dispensers put on anything that has an equipment slot. */
+    public static Item.Properties equipment(Item.Properties properties) {
+        return properties;
+    }
+
     /** Dispensers shoot bone arrows and shear sheep, pumpkins and beehives with bone shears. */
     public static void registerDispenseBehaviors() {
         DispenserBlock.registerProjectileBehavior(ModItems.boneArrow);

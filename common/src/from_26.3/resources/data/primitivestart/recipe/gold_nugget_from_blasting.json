@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    "primitivestart:plated_bone_sword",
+    "primitivestart:plated_bone_pickaxe",
+    "primitivestart:plated_bone_axe",
+    "primitivestart:plated_bone_shovel",
+    "primitivestart:plated_bone_hoe",
+    "primitivestart:plated_bone_spear",
+    "primitivestart:plated_bone_shears"
+  ],
+  "result": {
+    "id": "minecraft:gold_nugget"
+  }
+}

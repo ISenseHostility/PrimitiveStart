@@ -24,7 +24,11 @@ public final class DispenseCompat {
                 .dispensed(DispenseBehaviorIds.SHEARS);
     }
 
-    /** Nothing to do: {@link #arrow} and {@link #shears} already gave the items their dispenser behaviour. */
+    public static Item.Properties equipment(Item.Properties properties) {
+        return properties.dispensed(DispenseBehaviorIds.EQUIPMENT);
+    }
+
+    /** Nothing to do: {@link #arrow}, {@link #shears} and {@link #equipment} already gave the items their dispenser behaviour. */
     public static void registerDispenseBehaviors() {
     }
 }

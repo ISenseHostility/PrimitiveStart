@@ -43,9 +43,10 @@ const badges = [
 
 // Every item gets a 64 px icon for the tables on the mod pages, straight from its in-game texture.
 const TEXTURES = path.join(REPO, 'common/src/main/resources/assets/primitivestart/textures');
+const modelled = ['bone_shield']; // its texture is a sheet for a 3D model
 const items = [
   ...fs.readdirSync(path.join(TEXTURES, 'item'))
-    .filter((f) => f.endsWith('.png') && !f.startsWith('empty_slot') && !f.endsWith('_in_hand.png'))
+    .filter((f) => f.endsWith('.png') && !f.startsWith('empty_slot') && !f.endsWith('_in_hand.png') && !modelled.includes(f.slice(0, -4)))
     .map((f) => [f.slice(0, -4), 'item/' + f.slice(0, -4)]),
   ['improvised_planks', 'block/improvised_planks'],
 ];
@@ -61,6 +62,7 @@ const jobs = [
   ...headers.map(([file, title, icon]) => ({ page: 'header.html', query: { title, icon }, out: `headers/${file}.png` })),
   ...badges.map(([file, kind, q]) => ({ page: 'badge.html', query: { kind, ...q }, out: `badges/${file}.png` })),
   ...items.map(([item, texture]) => ({ page: 'item.html', query: { texture }, out: `items/${item}.png` })),
+  ...modelled.map((item) => ({ page: 'model.html', query: { model: 'item/' + item }, out: `items/${item}.png` })),
 ];
 
 (async () => {

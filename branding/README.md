@@ -19,7 +19,7 @@ changes.
 | [`footer.png`](footer.png) | 1600 × 208 | Closing banner |
 | [`headers/`](headers) | 1600 × 160 | Section headers |
 | [`badges/`](badges) | 80 px high | Download, loader, version and dependency badges. Show them at `height="40"` |
-| [`items/`](items) | 64 × 64 | Every inventory texture at 4×, plus the improvised planks, for the tables on the mod pages. Show them at 32 px |
+| [`items/`](items) | 64 × 64 | Every inventory texture at 4×, plus the improvised planks and the bone shield (drawn from its 3D model), for the tables on the mod pages. Show them at 32 px |
 | [`../common/src/main/resources/primitivestart.png`](../common/src/main/resources/primitivestart.png) | 256 × 256 | The in-game mod icon (mod list, Mod Menu) |
 
 The full-width images share the same width, so they line up when shown at 100%.
@@ -64,6 +64,7 @@ when a texture changes.
 | [`src/header.html`](src/header.html) | Section headers, `?title=…&icon=…` |
 | [`src/badge.html`](src/badge.html) | Badges, `?kind=platform\|loader\|requires\|minecraft` |
 | [`src/item.html`](src/item.html) | One item texture, scaled up, `?texture=…` |
+| [`src/model.html`](src/model.html) | An item with a 3D model, turned the way an inventory slot shows it |
 | [`src/footer.html`](src/footer.html) | The footer |
 | [`src/sprites.html`](src/sprites.html) | A preview sheet of every sprite (not published) |
 

@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reinforced_bone_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_sword"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_pickaxe"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_axe"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_shovel"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_hoe"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_spear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_spear"
+          }
+        ]
+      }
+    },
+    "has_reinforced_bone_shears": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "primitivestart:reinforced_bone_shears"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "primitivestart:copper_nugget_from_smelting"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_reinforced_bone_sword",
+      "has_reinforced_bone_pickaxe",
+      "has_reinforced_bone_axe",
+      "has_reinforced_bone_shovel",
+      "has_reinforced_bone_hoe",
+      "has_reinforced_bone_spear",
+      "has_reinforced_bone_shears",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "primitivestart:copper_nugget_from_smelting"
+    ]
+  }
+}

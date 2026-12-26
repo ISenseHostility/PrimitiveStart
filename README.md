@@ -36,7 +36,8 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🦴 Bones from animals:** cows, pigs, sheep, chickens and other animals drop up to two extra bones, and Looting adds more.
 - **⛏️ Bone tools:** a sword, pickaxe, axe, shovel, hoe, shears and arrows (and a spear on 26.x), all made from bones and sticks and about as good as wood.
 - **🟠 Copper reinforcement:** stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.
-- **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron.
+- **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron. One template recipe is enough for two tools, and a worn plated tool still smelts into a gold nugget.
+- **🛡️ Bone shield:** three bones and four planks make a shield before you have any iron. It blocks like the vanilla one, but wears out almost three times as fast (120 durability instead of 336) and can't have a banner.
 - **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers and with Infinity. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
@@ -86,10 +87,12 @@ For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, i
 
 **Spears (26.x):** every tier has a spear as well. They swing and charge like the vanilla wooden, copper and iron spear, and last as long as the other tools of their tier.
 
+**Worn tools:** smelt a plated tool in a furnace or blast furnace and you get a gold nugget back, like with vanilla's golden tools. On 26.x reinforced tools give a copper nugget the same way.
+
 <a name="recipes"></a>
 <img src="branding/headers/recipes.png" alt="Recipes" width="100%">
 
-Bone tools and arrows need a crafting table; improvised planks, the crafting table and bone shears fit in your inventory grid. Click a group to open it.
+Bone tools, the bone shield and arrows need a crafting table; improvised planks, the crafting table and bone shears fit in your inventory grid. Click a group to open it.
 
 <details open>
 <summary><b>🪵 Getting started</b></summary>
@@ -103,7 +106,7 @@ Bone tools and arrows need a crafting table; improvised planks, the crafting tab
 </details>
 
 <details>
-<summary><b>🦴 Bone tools</b> (8 items)</summary>
+<summary><b>🦴 Bone tools and shield</b> (9 items)</summary>
 
 The same shapes as the wooden tools, with bones where the planks would go.
 
@@ -117,6 +120,7 @@ The same shapes as the wooden tools, with bones where the planks would go.
 | <img src="branding/items/bone_spear.png" alt="" width="32" height="32"> **Bone Spear** (26.x) | Bone + 2 Sticks, diagonally |
 | <img src="branding/items/bone_shears.png" alt="" width="32" height="32"> **Bone Shears** | 2 Bones, diagonally |
 | <img src="branding/items/bone_arrow.png" alt="" width="32" height="32"> **Bone Arrow** ×4 | Bone + Stick + Feather, stacked |
+| <img src="branding/items/bone_shield.png" alt="" width="32" height="32"> **Bone Shield** | 3 Bones in the middle column, with 4 Planks left and right of the top two |
 
 </details>
 
@@ -136,7 +140,7 @@ The same shapes as the wooden tools, with bones where the planks would go.
 
 | Item | Recipe |
 | --- | --- |
-| <img src="branding/items/plating_upgrade_smithing_template.png" alt="" width="32" height="32"> **Plating Upgrade** | Raw Gold, Gold Ingot, Raw Gold, stacked |
+| <img src="branding/items/plating_upgrade_smithing_template.png" alt="" width="32" height="32"> **Plating Upgrade** ×2 | Raw Gold, Gold Ingot, Raw Gold, stacked |
 | <img src="branding/items/plated_bone_sword.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_pickaxe.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_axe.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_shovel.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_hoe.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_spear.png" alt="" width="32" height="32"><img src="branding/items/plated_bone_shears.png" alt="" width="32" height="32"><br>**Plated Bone** tools, spear (26.x) and shears | Smithing Table: Plating Upgrade + the reinforced version + Gold Ingot |
 | <img src="branding/items/plated_bone_arrow.png" alt="" width="32" height="32"> **Plated Bone Arrow** ×8 | 8 Reinforced Bone Arrows around a Gold Nugget |
 
@@ -230,11 +234,12 @@ primitiveBonusChest = true
 - **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
 - **Bonus chest:** its contents are the loot table `primitivestart:chests/bonus_chest`, so a datapack can change them. Vanilla's own table, `minecraft:chests/spawn_bonus_chest`, stays as it is and is used while `primitiveBonusChest` is off.
 - **Feather pluckers:** any shears can pluck a chicken. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
-- **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `spears` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them.
+- **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `spears` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them. The bone shield is in the shared shield tag, `#c:tools/shield` (`#forge:tools/shields` and `#c:shields` on 1.20.1).
 - **Recipe viewers:** [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) and [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
 - **Block info:** [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.
 - **Creative menu:** besides its own tab, the mod's items are in the vanilla tabs, each right after the vanilla item it compares to. If a modpack removes that item from the tab, they go to the end of it.
 - **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
+- **Shield:** the bone shield works like the vanilla one on every loader: axes disable it, dispensers put it on, and it takes Unbreaking and Mending. It's repaired with bones.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).
 

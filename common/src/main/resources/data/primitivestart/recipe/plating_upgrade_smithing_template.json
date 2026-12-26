@@ -11,6 +11,7 @@
     "y": "#primitivestart:gold_ingots"
   },
   "result": {
-    "id": "primitivestart:plating_upgrade_smithing_template"
+    "id": "primitivestart:plating_upgrade_smithing_template",
+    "count": 2
   }
 }
