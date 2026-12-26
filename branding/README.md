@@ -11,15 +11,15 @@ changes.
 
 | File | Size | Used for |
 | --- | --- | --- |
-| [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge and Modrinth |
+| [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge |
 | [`logo.png`](logo.png) | 1139 × 300 | Icon and wordmark, transparent background |
-| [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and mod pages |
+| [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and the CurseForge page |
 | [`first-day.png`](first-day.png) | 1600 × 384 | The five steps from leaves to bone tools |
 | [`tiers.png`](tiers.png) | 1600 × 344 | Every tool in its three tiers (without the spears, which only 26.x has), and how each tier is made, using the in-game textures |
 | [`footer.png`](footer.png) | 1600 × 208 | Closing banner |
 | [`headers/`](headers) | 1600 × 160 | Section headers |
 | [`badges/`](badges) | 80 px high | Download, loader, version and dependency badges. Show them at `height="40"` |
-| [`items/`](items) | 64 × 64 | Every inventory texture at 4×, plus the improvised planks and the bone shield (drawn from its 3D model), for the tables on the mod pages. Show them at 32 px |
+| [`items/`](items) | 64 × 64 | Every inventory texture at 4×, plus the improvised planks and the bone shield (drawn from its 3D model), for the tables in the README and on the CurseForge page. Show them at 32 px |
 | [`../common/src/main/resources/primitivestart.png`](../common/src/main/resources/primitivestart.png) | 256 × 256 | The in-game mod icon (mod list, Mod Menu) |
 
 The full-width images share the same width, so they line up when shown at 100%.
@@ -29,9 +29,8 @@ high-density screens.
 ## Where they're used
 
 - [`README.md`](../README.md) uses relative paths.
-- [`modpage.md`](../modpage.md) (the Modrinth description) and
-  [`curseforge.html`](../curseforge.html) (pasted into CurseForge's description
-  editor in source mode) load the images from
+- [`curseforge.html`](../curseforge.html) (pasted into CurseForge's description
+  editor in source mode) loads the images from
   `https://raw.githubusercontent.com/ISenseHostility/PrimitiveStart/HEAD/branding/…`
   (`HEAD` is the repository's default branch), so they only show up once this
   folder is on the default branch.
@@ -87,6 +86,7 @@ when a texture changes.
   [Silkscreen](https://fonts.google.com/specimen/Silkscreen) and
   [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans), under the
   SIL Open Font License 1.1 (see [`src/fonts/OFL.txt`](src/fonts/OFL.txt)).
-- CurseForge, Modrinth and GitHub glyphs: [Simple Icons](https://simpleicons.org/) (CC0).
+- CurseForge and GitHub glyphs: [Simple Icons](https://simpleicons.org/) (CC0).
   The names and logos belong to their owners.
-- Everything else (pixel art, layouts, item textures) is part of Primitive Start.
+- Everything else (pixel art, layouts, item textures) is part of Primitive Start, under the
+  [MIT License](../LICENSE).

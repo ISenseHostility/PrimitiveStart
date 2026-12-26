@@ -31,7 +31,6 @@ const headers = [
 
 const badges = [
   ['curseforge', 'platform', { platform: 'curseforge' }],
-  ['modrinth', 'platform', { platform: 'modrinth' }],
   ['github', 'platform', { platform: 'github' }],
   ['fabric', 'loader', { loader: 'fabric' }],
   ['forge', 'loader', { loader: 'forge' }],
@@ -41,7 +40,7 @@ const badges = [
   ['minecraft', 'minecraft', { versions: '1.20.1 · 1.21.1 · 26.x' }],
 ];
 
-// Every item gets a 64 px icon for the tables on the mod pages, straight from its in-game texture.
+// Every item gets a 64 px icon for the tables in the README and on the CurseForge page, straight from its in-game texture.
 const TEXTURES = path.join(REPO, 'common/src/main/resources/assets/primitivestart/textures');
 const modelled = ['bone_shield']; // its texture is a sheet for a 3D model
 const items = [

@@ -3,18 +3,16 @@
 <img src="branding/banner.png" alt="Primitive Start" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/616035?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=0f2421&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/primitive-start)
-[![Modrinth downloads](https://img.shields.io/modrinth/dt/F00ltNEw?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=0f2421&color=1bb35f)](https://modrinth.com/mod/primitive-start)
-[![Minecraft 1.20.1, 1.21.1 and 26.x](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.x-4fbfa5?style=for-the-badge&labelColor=0f2421)](https://modrinth.com/mod/primitive-start/versions)
-[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-e2773d?style=for-the-badge&labelColor=0f2421)](LICENSE)
+[![Minecraft 1.20.1, 1.21.1 and 26.x](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.x-4fbfa5?style=for-the-badge&labelColor=0f2421)](https://www.curseforge.com/minecraft/mc-mods/primitive-start/files)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e2773d?style=for-the-badge&labelColor=0f2421)](LICENSE)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/primitive-start"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
-<a href="https://modrinth.com/mod/primitive-start"><img src="branding/badges/modrinth.png" alt="Download on Modrinth" height="40"></a>
 <br>
 <a href="https://fabricmc.net/use/"><img src="branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
 <a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
 <a href="https://neoforged.net/"><img src="branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
-<a href="https://modrinth.com/mod/primitive-start/versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.x" height="40"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/primitive-start/files"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.x" height="40"></a>
 
 [Features](#features) · [Your first day](#your-first-day) · [Tool tiers](#tool-tiers) · [Recipes](#recipes) · [Installation](#installation) · [Configuration](#configuration) · [FAQ](#faq) · [Building](#building-from-source) · [Support](#support)
 
@@ -149,7 +147,7 @@ The same shapes as the wooden tools, with bones where the planks would go.
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
-Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/primitive-start) or [Modrinth](https://modrinth.com/mod/primitive-start) and put it in your `mods` folder together with its dependencies:
+Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/primitive-start) and put it in your `mods` folder together with its dependencies:
 
 | Loader | Minecraft | Also needs |
 | --- | --- | --- |
@@ -309,6 +307,6 @@ Advancements are written in the 26.1 format; the build renames `recipe` to `reci
 
 Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/PrimitiveStart/issues). Please include your Minecraft version, mod loader and a log if something crashed.
 
-Primitive Start is © 2022 ISenseHostility, all rights reserved. See [LICENSE](LICENSE).
+Primitive Start is © 2022 ISenseHostility and released under the [MIT License](LICENSE).
 
 <img src="branding/footer.png" alt="Happy hunting" width="100%">
