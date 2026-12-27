@@ -76,6 +76,9 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,
   `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
   versions work too.
+- The mod's pickaxes are in `#minecraft:cluster_max_harvestables`, so they get all four shards from an amethyst cluster.
+- The three shot arrows are in the entity type tag `#minecraft:arrows`, so Power and Punch work with them, and they
+  break decorated pots and chorus flowers and count for the Take Aim advancement.
 
 ## Recipe viewers, Jade and creative tabs
 
