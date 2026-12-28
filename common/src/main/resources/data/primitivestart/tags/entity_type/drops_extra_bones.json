@@ -26,6 +26,242 @@
     "minecraft:strider",
     "minecraft:trader_llama",
     "minecraft:turtle",
-    "minecraft:zombie_horse"
+    "minecraft:zombie_horse",
+    {
+      "id": "minecraft:camel_husk",
+      "required": false
+    },
+    {
+      "id": "minecraft:happy_ghast",
+      "required": false
+    },
+    {
+      "id": "aether:aerbunny",
+      "required": false
+    },
+    {
+      "id": "aether:flying_cow",
+      "required": false
+    },
+    {
+      "id": "aether:moa",
+      "required": false
+    },
+    {
+      "id": "aether:phyg",
+      "required": false
+    },
+    {
+      "id": "aether:sheepuff",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:otter",
+      "required": false
+    },
+    {
+      "id": "ecologics:penguin",
+      "required": false
+    },
+    {
+      "id": "ecologics:squirrel",
+      "required": false
+    },
+    {
+      "id": "environmental:deer",
+      "required": false
+    },
+    {
+      "id": "environmental:duck",
+      "required": false
+    },
+    {
+      "id": "environmental:reindeer",
+      "required": false
+    },
+    {
+      "id": "environmental:tapir",
+      "required": false
+    },
+    {
+      "id": "environmental:yak",
+      "required": false
+    },
+    {
+      "id": "environmental:zebra",
+      "required": false
+    },
+    {
+      "id": "environmental:zonkey",
+      "required": false
+    },
+    {
+      "id": "environmental:zorse",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:moobloom",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:penguin",
+      "required": false
+    },
+    {
+      "id": "meadow:water_buffalo",
+      "required": false
+    },
+    {
+      "id": "meadow:wooly_cow",
+      "required": false
+    },
+    {
+      "id": "naturalist:alligator",
+      "required": false
+    },
+    {
+      "id": "naturalist:bear",
+      "required": false
+    },
+    {
+      "id": "naturalist:black_bear",
+      "required": false
+    },
+    {
+      "id": "naturalist:boar",
+      "required": false
+    },
+    {
+      "id": "naturalist:deer",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:elephant",
+      "required": false
+    },
+    {
+      "id": "naturalist:giraffe",
+      "required": false
+    },
+    {
+      "id": "naturalist:hippo",
+      "required": false
+    },
+    {
+      "id": "naturalist:kangaroo",
+      "required": false
+    },
+    {
+      "id": "naturalist:lion",
+      "required": false
+    },
+    {
+      "id": "naturalist:mammoth",
+      "required": false
+    },
+    {
+      "id": "naturalist:moose",
+      "required": false
+    },
+    {
+      "id": "naturalist:ostrich",
+      "required": false
+    },
+    {
+      "id": "naturalist:rhino",
+      "required": false
+    },
+    {
+      "id": "naturalist:tiger",
+      "required": false
+    },
+    {
+      "id": "naturalist:turkey",
+      "required": false
+    },
+    {
+      "id": "naturalist:zebra",
+      "required": false
+    },
+    {
+      "id": "promenade:capybara",
+      "required": false
+    },
+    {
+      "id": "promenade:duck",
+      "required": false
+    },
+    {
+      "id": "upgrade_aquatic:goose",
+      "required": false
+    },
+    {
+      "id": "wildernature:beaver",
+      "required": false
+    },
+    {
+      "id": "wildernature:bison",
+      "required": false
+    },
+    {
+      "id": "wildernature:boar",
+      "required": false
+    },
+    {
+      "id": "wildernature:cassowary",
+      "required": false
+    },
+    {
+      "id": "wildernature:deer",
+      "required": false
+    },
+    {
+      "id": "wildernature:elephant",
+      "required": false
+    },
+    {
+      "id": "wildernature:giraffe",
+      "required": false
+    },
+    {
+      "id": "wildernature:hippo",
+      "required": false
+    },
+    {
+      "id": "wildernature:lion",
+      "required": false
+    },
+    {
+      "id": "wildernature:minisheep",
+      "required": false
+    },
+    {
+      "id": "wildernature:squirrel",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey",
+      "required": false
+    },
+    {
+      "id": "wilderwild:moobloom",
+      "required": false
+    },
+    {
+      "id": "wilderwild:ostrich",
+      "required": false
+    },
+    {
+      "id": "wilderwild:penguin",
+      "required": false
+    }
   ]
 }

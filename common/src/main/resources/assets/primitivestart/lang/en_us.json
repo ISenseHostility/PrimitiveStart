@@ -53,7 +53,7 @@
   "message.primitivestart.log_hint.sticks": "Logs need an axe. Try breaking leaves for sticks.",
   "message.primitivestart.iron_hint": "%s needs a reinforced bone pickaxe.",
   "message.primitivestart.copper_hint": "%s needs a stone pickaxe.",
-  "message.primitivestart.feathers_regrowing": "This chicken's feathers are still growing back.",
+  "message.primitivestart.feathers_regrowing": "This chicken's feathers grow back in %s.",
   "info.primitivestart.sticks": "Leaves sometimes drop a stick when you break them, with or without a tool.",
   "info.primitivestart.bones": "Adult cows, pigs, sheep and most other animals can drop this when they die, on top of their normal drops.",
   "info.primitivestart.bones.player_kill": "They only do when a player kills them.",
