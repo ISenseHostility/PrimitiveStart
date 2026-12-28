@@ -52,7 +52,8 @@ Turning `requireCopperForIron` off lets stone tools mine iron ore again. It work
 `#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
 get their tags from the server, so the server's value counts for everyone.
 
-Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back. An animal can drop up
+Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back, and the
+action bar says how long when you try too early. An animal can drop up
 to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the
 killer's weapon adds `boneDropLootingBonus` (1) more. With `boneDropsRequirePlayerKill` they only drop when a player killed
 the animal. Baby animals never drop them.
@@ -66,7 +67,9 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
   `#minecraft:mineable/axe`, because without that no axe could harvest it; the mod ignores it otherwise.
 - `#primitivestart:drops_sticks` (blocks): have a chance to drop a stick. By default `#minecraft:leaves`.
 - `#primitivestart:drops_extra_bones` (entity types): have a chance to drop extra bones. By default every vanilla animal
-  except pets (wolves, cats and parrots) and hoglins. Animals from other mods have to be added; any mob works.
+  except pets (wolves, cats and parrots) and hoglins, and most land animals of Alex's Mobs, Autumnity, Critters and
+  Companions, Ecologics, Environmental, Friends&Foes, [Let's Do] Meadow, [Let's Do] WilderNature, Naturalist, Promenade,
+  The Aether, Upgrade Aquatic, Vanilla Backport and Wilder Wild. Others have to be added; any mob works.
 - `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
