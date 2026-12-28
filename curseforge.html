@@ -21,12 +21,12 @@
 <li><strong>🌳 No more punching trees:</strong> logs only drop when you use an axe. Without one they break slowly and drop nothing.</li>
 <li><strong>🍃 Sticks from leaves:</strong> breaking leaves has a 15% chance to drop a stick, so you can get started before you have any wood.</li>
 <li><strong>🪵 Improvised planks:</strong> four sticks make a rough block of planks, and four of those make a crafting table. They burn like regular planks, too.</li>
-<li><strong>🦴 Bones from animals:</strong> cows, pigs, sheep, chickens and other animals drop up to two extra bones, and Looting adds more.</li>
+<li><strong>🦴 Bones from animals:</strong> cows, pigs, sheep, chickens and other animals drop up to two extra bones, and Looting adds more. Animals from popular animal mods do too.</li>
 <li><strong>⛏️ Bone tools:</strong> a sword, pickaxe, axe, shovel, hoe, shears and arrows (and a spear on 26.x), all made from bones and sticks and about as good as wood.</li>
 <li><strong>🟠 Copper reinforcement:</strong> stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.</li>
 <li><strong>🟡 Gold plating:</strong> plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron. One template recipe is enough for two tools, and a worn plated tool still smelts into a gold nugget.</li>
 <li><strong>🛡️ Bone shield:</strong> three bones and four planks make a shield before you have any iron. It blocks like the vanilla one, but wears out almost three times as fast (120 durability instead of 336) and can't have a banner.</li>
-<li><strong>🪶 Feather plucking:</strong> use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes.</li>
+<li><strong>🪶 Feather plucking:</strong> use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes. Try it too early and a message says how long it still takes.</li>
 <li><strong>🏹 Bone arrows:</strong> a bone, a stick and a feather make four arrows. They work in dispensers, and Power, Punch and Infinity bows treat them like normal arrows. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.</li>
 <li><strong>🧭 Shows you the way:</strong> an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.</li>
 <li><strong>📖 Recipe viewer pages:</strong> look up sticks, bones, feathers, raw iron or logs in <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> and an info page explains how to get them.</li>
@@ -168,7 +168,7 @@
 <tr><td><code>showCopperHint</code></td><td><code>true</code></td><td>The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world.</td></tr>
 <tr><td><code>enablePlucking</code></td><td><code>true</code></td><td>Shears pluck a feather from a chicken without hurting it. Chicks can't be plucked.</td></tr>
 <tr><td><code>featherDropItem</code></td><td><code>minecraft:feather</code></td><td>The item a plucked chicken drops.</td></tr>
-<tr><td><code>featherRegrowSeconds</code></td><td><code>300</code></td><td>How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says so.</td></tr>
+<tr><td><code>featherRegrowSeconds</code></td><td><code>300</code></td><td>How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says how long it still takes.</td></tr>
 <tr><td><code>enableBoneDrops</code></td><td><code>true</code></td><td>Animals can drop extra bones when they die.</td></tr>
 <tr><td><code>boneDropItem</code></td><td><code>minecraft:bone</code></td><td>The item dropped as the extra bone.</td></tr>
 <tr><td><code>boneDropCount</code></td><td><code>2</code></td><td>How many extra bones an animal can drop, from <code>0</code> to <code>64</code>.</td></tr>
@@ -186,9 +186,9 @@
 <ul>
 <li><strong>Other mods' materials:</strong> recipes accept anything in the shared tags for bones, sticks, feathers, copper and gold, so copper and gold from other mods work too.</li>
 <li><strong>Modded logs and leaves:</strong> logs from other mods need an axe as well, and leaves from other mods drop sticks. Modpacks can change which blocks do with <code>#primitivestart:needs_axe</code> and <code>#primitivestart:drops_sticks</code>.</li>
-<li><strong>Modded animals:</strong> animals from other mods drop extra bones once a modpack adds them to the entity type tag <code>#primitivestart:drops_extra_bones</code>.</li>
+<li><strong>Modded animals:</strong> most land animals of Ecologics, Friends&amp;Foes, Naturalist, Promenade and Wilder Wild drop extra bones too. On 1.20.1 and 1.21.1 so do those of The Aether, Autumnity, Critters and Companions, Environmental, [Let's Do] Meadow, [Let's Do] WilderNature, Upgrade Aquatic and Vanilla Backport, and on 1.20.1 those of Alex's Mobs. Modpacks can add other animals to the entity type tag <code>#primitivestart:drops_extra_bones</code>.</li>
 <li><strong>Modded ores:</strong> modpacks can add blocks to <code>#primitivestart:needs_copper_tool</code> to make them need a reinforced bone tool (or iron and up).</li>
-<li><strong>Feather pluckers:</strong> any shears can pluck a chicken, and modpacks can add other items to <code>#primitivestart:feather_plucker</code>.</li>
+<li><strong>Feather pluckers:</strong> any shears can pluck a chicken (on 26.x they cut the lead of a leashed one first), and modpacks can add other items to <code>#primitivestart:feather_plucker</code>.</li>
 <li><strong>Recipe viewers:</strong> <a href="https://www.curseforge.com/minecraft/mc-mods/jei">JEI</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items">REI</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/emi">EMI</a> show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.</li>
 <li><strong>Block info:</strong> <a href="https://www.curseforge.com/minecraft/mc-mods/jade">Jade</a> shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.</li>
 <li><strong>Shears:</strong> the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.</li>

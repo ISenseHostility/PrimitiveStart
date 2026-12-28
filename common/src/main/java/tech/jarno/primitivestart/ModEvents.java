@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.player.Player;
@@ -190,15 +191,21 @@ public final class ModEvents {
             return InteractionResult.PASS;
         }
 
+        // Shears cut leads first, like on a sheep: the chicken's own, and those of animals tied to it
+        if (chicken.isLeashed() || !Leashable.leashableLeashedTo(chicken).isEmpty()) {
+            return InteractionResult.PASS;
+        }
+
         if (!(level instanceof ServerLevel serverLevel)) {
             // Only the server knows when a chicken was plucked, so it decides and swings the hand, like for a sheep
             return InteractionResult.CONSUME;
         }
 
-        if (!hasFeathers(chicken, serverLevel)) {
+        long regrowTicks = ticksUntilRegrown(chicken, serverLevel);
+        if (regrowTicks > 0) {
             // Unlike a sheared sheep, a plucked chicken looks the same as any other, so say why nothing happens
             if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.sendOverlayMessage(Component.translatable("message.primitivestart.feathers_regrowing"));
+                serverPlayer.sendOverlayMessage(Component.translatable("message.primitivestart.feathers_regrowing", minutesAndSeconds(regrowTicks)));
             }
             return InteractionResult.CONSUME;
         }
@@ -215,13 +222,21 @@ public final class ModEvents {
         return InteractionResult.SUCCESS_SERVER;
     }
 
-    /** Whether a chicken was never plucked, or long enough ago for its feathers to have grown back. */
-    private static boolean hasFeathers(Chicken chicken, Level level) {
+    /** How long a chicken's feathers still need to grow back, or 0 when it can be plucked. */
+    private static long ticksUntilRegrown(Chicken chicken, Level level) {
         long pluckedAt = ((PluckableChicken) chicken).primitivestart$getPluckedAt();
         long sincePlucked = level.getGameTime() - pluckedAt;
         // Below 0 when the chicken was copied from a world that has been running for longer
-        return pluckedAt == PluckableChicken.NEVER_PLUCKED || sincePlucked < 0
-                || sincePlucked >= PrimitiveStart.config().featherRegrowSeconds * 20L;
+        if (pluckedAt == PluckableChicken.NEVER_PLUCKED || sincePlucked < 0) {
+            return 0;
+        }
+        return Math.max(0, PrimitiveStart.config().featherRegrowSeconds * 20L - sincePlucked);
+    }
+
+    /** For example 4:05, rounded up so it never says 0:00. */
+    private static String minutesAndSeconds(long ticks) {
+        long seconds = (ticks + 19) / 20;
+        return seconds / 60 + ":" + (seconds % 60 < 10 ? "0" : "") + seconds % 60;
     }
 
     /** Any shears, plus whatever is in {@code #primitivestart:feather_plucker}. */
