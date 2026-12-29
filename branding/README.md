@@ -12,6 +12,7 @@ changes.
 | File | Size | Used for |
 | --- | --- | --- |
 | [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge |
+| [`icon.gif`](icon.gif) | 512 × 512 | The same icon, animated. Its first frame is `icon.png` |
 | [`logo.png`](logo.png) | 1139 × 300 | Icon and wordmark, transparent background |
 | [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and the CurseForge page |
 | [`first-day.png`](first-day.png) | 1600 × 384 | The five steps from leaves to bone tools |
