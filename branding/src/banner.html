@@ -32,13 +32,10 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, sprite, outline, S, frame, scaled, heights, tree, grain, rng, dither, textures, ready } = PX;
+  const { C, px, vGradient, glow, draw, sprite, outline, S, frame, heights, tree, grain, rng, dither, textures, clock, sway, loop, during, flicker, glint, sparks, drip, eyes, show } = PX;
   const W = 200, H = 64, SCALE = 8;
 
-  textures(['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe']).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
-
+  textures(['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe']).then((tex) => show(W, H, SCALE, (c) => {
     // Floor: blocky, flat where the camp and the log are.
     const floor = heights(W, 17, 55, 2, 1, [[1, 70, 55], [146, 199, 54]]);
     const wall = (x, y) => y < floor[x];
@@ -68,7 +65,7 @@
 
     // Firelight on the wall around the camp.
     const fire = { x: 46, y: 45 };
-    glow(c, fire.x, fire.y, 36, [C.t3, '#2b3a2c', '#47402d', '#6a4a31', '#8b5634'], rock, 0.85);
+    glow(c, fire.x, fire.y, 36 + 1.1 * flicker(), [C.t3, '#2b3a2c', '#47402d', '#6a4a31', '#8b5634'], rock, 0.85);
 
     // Stalactites, lit on the side facing the fire.
     const stalactite = (x, len, w) => {
@@ -82,8 +79,12 @@
     };
     [[6, 7, 4], [14, 4, 2], [27, 5, 2], [64, 8, 4], [72, 4, 2], [146, 6, 4], [158, 9, 4], [167, 4, 2]]
       .forEach(([x, len, w]) => stalactite(x, len, w));
+    drip(c, 64, 8, 50, 16);
+    eyes(c, 8, 26, 6);
+    eyes(c, 154, 31, 25);
 
-    // A cave painting: a hunter after something with plenty of bones in it.
+    // A cave painting: a hunter after something with plenty of bones in it. In the light of the fire they seem to run.
+    const stride = (rows, legs) => (loop(4) < 0.5 ? rows : rows.slice(0, -legs.length).concat(legs));
     const paint = (rows, x0, y0, seed) => {
       const rand = rng(seed);
       rows.forEach((r, j) => [...r].forEach((ch, i) => {
@@ -91,7 +92,7 @@
         px(c, x0 + i, y0 + j, rand() < 0.3 ? C.ochreDark : C.ochre);
       }));
     };
-    paint([
+    paint(stride([
       '..........o',
       '..oo.....o.',
       '..oo....o..',
@@ -102,8 +103,12 @@
       '..o.o......',
       '.o...o.....',
       'o.....o....',
-    ], 18, 12, 3);
-    paint([
+    ], [
+      '..oo.......',
+      '..o.o......',
+      '...o.o.....',
+    ]), 18, 12, 3);
+    paint(stride([
       'o.o..........',
       '.oooooooooo..',
       'ooooooooooooo',
@@ -111,7 +116,10 @@
       '..oooooooooo.',
       '..o.o...o.o..',
       '..o.o...o.o..',
-    ], 33, 15, 5);
+    ], [
+      '.o...o.o...o.',
+      'o.....o.....o',
+    ]), 33, 15, 5);
     paint(['o.o.o.o', 'o.o.o.o', 'o.o.o.o', 'o.o.o.o'], 52, 13, 9); // tally marks: days survived
 
     // Outside: sky, far hills, grass and trees.
@@ -129,12 +137,16 @@
       for (let y = hills[x]; y < 55; y++) if (inMouth(x, y)) px(c, x, y, y === hills[x] ? '#a9cf98' : C.hill);
       for (let y = 50; y < 55; y++) if (inMouth(x, y)) px(c, x, y, y === 50 ? C.leafLight : (y === 51 ? C.leaf : C.leafDark));
     }
-    // A few white clouds.
-    [[186, 12, 7], [194, 18, 5]].forEach(([x, y, w]) => {
+    // A few white clouds, and a bird on its way past them.
+    const drift = Math.round(1.6 * sway(0.5));
+    [[186 + drift, 12, 7], [194 + drift, 18, 5]].forEach(([x, y, w]) => {
       for (let i = 0; i < w; i++) { if (inMouth(x + i, y)) px(c, x + i, y, C.white); if (i > 1 && i < w - 1 && inMouth(x + i, y - 1)) px(c, x + i, y - 1, C.white); }
     });
-    tree(c, 192, 50, 9, { trunk: C.woodDark, trunkDark: C.woodDeep, leaf: C.leaf, leafLight: C.leafLight, leafDark: C.leafDark }, 4);
-    tree(c, 182, 50, 4, { trunk: C.woodDark, leaf: C.leafDark, leafLight: C.leaf, leafDark: C.leafDeep }, 9);
+    const fly = Math.round(200 - 28 * during(0.4, 0.55)), high = 22 - Math.round(6 * during(0.4, 0.55)), wing = clock.at % 6 < 3 ? -1 : 1;
+    if (loop() > 0.4) [[-2, wing], [-1, 0], [0, 0], [1, 0], [2, wing]].forEach(([i, j]) => { if (inMouth(fly + i, high + j)) px(c, fly + i, high + j, C.t5); });
+    const wind = Math.round(0.7 * sway(0.5)); // the tall tree leans first
+    tree(c, 192, 50, 9, { trunk: C.woodDark, trunkDark: C.woodDeep, leaf: C.leaf, leafLight: C.leafLight, leafDark: C.leafDark }, 4, wind);
+    tree(c, 182, 50, 4, { trunk: C.woodDark, leaf: C.leafDark, leafLight: C.leaf, leafDark: C.leafDeep }, 9, Math.max(0, wind));
     // Rocky rim around the opening, lit by the day outside.
     const n4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     for (let y = 1; y < H - 1; y++) {
@@ -163,7 +175,7 @@
     // The camp: three pickaxes leaning on the wall, from bone to copper to gold,
     // a fire, and the bones that started it all.
     const picks = ['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe'];
-    picks.forEach((name, i) => draw(c, outline(tex[name]), 2 + i * 10, 55 - 17));
+    picks.forEach((name, i) => draw(c, glint(outline(tex[name]), during(0.08 + i * 0.1, 0.2)), 2 + i * 10, 55 - 17));
     draw(c, S.campfire(), 38, 55 - 14);
     draw(c, S.bone(11), 54, 55 - 6 - 9, { flip: true });
     draw(c, S.boneFlat(12), 55, 55 - 5);
@@ -197,17 +209,14 @@
       b: { fill: C.bone, light: C.boneLight, dark: C.boneDark },
       w: { fill: C.wood, light: C.woodLight, dark: C.woodDark },
     });
-    draw(c, axe, stumpX + 1, stumpY - axe.h + 2);
+    draw(c, glint(axe, during(0.6, 0.2)), stumpX + 1, stumpY - axe.h + 2);
     draw(c, stump, stumpX, stumpY);
 
     // Sparks from the fire.
-    [[45, 33, C.flameHot], [42, 29, C.flame], [50, 26, C.flameHot], [47, 21, C.flame], [39, 35, C.ember]]
-      .forEach(([x, y, col]) => px(c, x, y, col));
+    sparks(c, [[45, 33, C.flameHot], [42, 29, C.flame], [50, 26, C.flameHot], [47, 21, C.flame], [39, 35, C.ember]], 41, 13, 1);
 
     frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>

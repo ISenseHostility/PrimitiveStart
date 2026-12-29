@@ -26,7 +26,7 @@
 <body>
 <div id="art"><div class="layer" id="labels"></div></div>
 <script>
-  const { C, canvas, px, rect, vGradient, draw, S, frame, scaled, textures, ready } = PX;
+  const { C, px, rect, vGradient, draw, S, frame, textures, during, glint, show } = PX;
   const SCALE = 4, W = 400, ROW = 26, SLOT = 21, X0 = 100, HOW = 256;
 
   const TOOLS = ['sword', 'pickaxe', 'axe', 'shovel', 'hoe', 'shears', 'arrow'];
@@ -45,19 +45,17 @@
     .concat(['item/reinforcement_upgrade_smithing_template', 'item/plating_upgrade_smithing_template']);
 
   textures(names).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
-
+    show(W, H, SCALE, (c) => {
     vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t3, C.t2]);
     const inside = frame(c, W, H, 4, C.ink, null);
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.t6); px(c, x, H - 2, C.t1); }
 
     // An inventory-style slot with something in it.
-    const slot = (sx, sy, spr) => {
+    const slot = (sx, sy, spr, up = 0) => {
       rect(c, sx, sy, 20, 20, C.t1);
       rect(c, sx, sy, 20, 1, C.ink); rect(c, sx, sy, 1, 20, C.ink);
       rect(c, sx + 1, sy + 19, 19, 1, C.t5); rect(c, sx + 19, sy + 1, 1, 19, C.t5);
-      if (spr) draw(c, spr, sx + 2 + Math.floor((16 - spr.w) / 2), sy + 2 + Math.floor((16 - spr.h) / 2));
+      if (spr) draw(c, spr, sx + 2 + Math.floor((16 - spr.w) / 2), sy + 2 + Math.floor((16 - spr.h) / 2) - up);
     };
     const custom = { bone: () => S.bone(13), stick: () => S.stick(), rawCopper: () => S.rawCopper(), ingot: () => S.ingot() };
 
@@ -69,14 +67,25 @@
       for (let y = y0 + 4; y < y0 + ROW - 4; y++) { px(c, 4, y, C.ink); px(c, 5, y, tier.accent); px(c, 6, y, tier.accent); px(c, 7, y, C.ink); }
       px(c, 5, y0 + 3, C.ink); px(c, 6, y0 + 3, C.ink); px(c, 5, y0 + ROW - 4, C.ink); px(c, 6, y0 + ROW - 4, C.ink);
 
-      TOOLS.forEach((tool, i) => slot(X0 + i * SLOT, y0 + 3, tex['item/' + tier.prefix + tool]));
+      // A shine runs over the tools, one tier after the other, and on to what you need for them. They hop up as it passes.
+      const passed = (i) => during(0.02 + r * 0.24 + i * 0.035, 0.16);
+      const put = (sx, spr, i) => slot(sx, y0 + 3, glint(spr, passed(i)), passed(i) > 0.2 && passed(i) < 0.8 ? 1 : 0);
+      TOOLS.forEach((tool, i) => put(X0 + i * SLOT, tex['item/' + tier.prefix + tool], i));
 
       // How you get there: two slots and a plus.
       const [a, b] = tier.how.map((h) => (custom[h] ? custom[h]() : tex[h]));
-      slot(HOW, y0 + 3, a);
+      put(HOW, a, 8);
       draw(c, S.plus(), HOW + 22, y0 + 3 + 6);
-      slot(HOW + 32, y0 + 3, b);
+      put(HOW + 32, b, 9);
+    });
+    // Divider between the tools and the recipe.
+    for (let y = 3; y < H - 3; y++) { px(c, HOW - 6, y, C.t1); px(c, HOW - 5, y, C.t5); }
 
+    frame(c, W, H, 4, C.ink, null);
+    }, 48);
+
+    TIERS.forEach((tier, r) => {
+      const y0 = 4 + r * ROW;
       const label = document.createElement('div');
       label.className = 'label ' + tier.key;
       label.style.top = (y0 + 7) * SCALE + 'px';
@@ -90,12 +99,6 @@
       how.innerHTML = `<b>${tier.where}</b><span>${tier.what}</span>`;
       document.getElementById('labels').appendChild(how);
     });
-    // Divider between the tools and the recipe.
-    for (let y = 3; y < H - 3; y++) { px(c, HOW - 6, y, C.t1); px(c, HOW - 5, y, C.t5); }
-
-    frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
   }).catch((e) => console.error(e.message));
 </script>
 </body>
