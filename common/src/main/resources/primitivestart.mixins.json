@@ -8,9 +8,9 @@
     "BlockMixin",
     "BlockStateBaseMixin",
     "BonusChestFeatureMixin",
-    "ChickenMixin",
     "EnchantmentHelperMixin",
     "LivingEntityMixin",
+    "PluckableMobMixin",
     "ServerPlayerGameModeMixin",
     "TagLoaderMixin"
   ],

@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -27,7 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import tech.jarno.primitivestart.entity.PluckableChicken;
+import tech.jarno.primitivestart.entity.PluckableMob;
 
 import java.util.Map;
 import java.util.Optional;
@@ -164,60 +165,66 @@ public final class ModEvents {
     }
 
     /**
-     * Shears (or anything in {@code #primitivestart:feather_plucker}) on a chicken pluck a feather. Called from the
+     * Shears (or anything in {@code #primitivestart:feather_plucker}) on a chicken, or on a mob in
+     * {@code #primitivestart:pluckable}, pluck a feather. Called from the
      * Forge/NeoForge EntityInteract event and from a Fabric mixin on Player#interactOn (the same place Forge fires its
      * event), because Balm has no common event for it.
      * <p>
-     * It works like shearing a sheep: it doesn't hurt the chicken, chicks can't be plucked, and the feathers have to grow
-     * back before the next pluck.
+     * It works like shearing a sheep: it doesn't hurt the bird, baby birds can't be plucked, and the feathers have to
+     * grow back before the next pluck.
      *
      * @return a consuming result when the interaction was handled, otherwise {@link InteractionResult#PASS}
      */
     public static InteractionResult onEntityInteract(Player player, Level level, InteractionHand hand, Entity target) {
-        if (player.isSpectator() || !(target instanceof Chicken chicken) || !PrimitiveStart.config().enablePlucking) {
+        if (player.isSpectator() || !(target instanceof Mob bird) || !isPluckable(bird) || !PrimitiveStart.config().enablePlucking) {
             return InteractionResult.PASS;
         }
 
         ItemStack stack = player.getItemInHand(hand);
-        if (!isFeatherPlucker(stack) || !chicken.isAlive() || chicken.isBaby()) {
+        if (!isFeatherPlucker(stack) || !bird.isAlive() || bird.isBaby()) {
             return InteractionResult.PASS;
         }
 
         if (level.isClientSide()) {
-            // Only the server knows when a chicken was plucked, so it decides and swings the hand, like for a sheep
+            // Only the server knows when a bird was plucked, so it decides and swings the hand, like for a sheep
             return InteractionResult.CONSUME;
         }
 
-        long regrowTicks = ticksUntilRegrown(chicken, level);
+        long regrowTicks = ticksUntilRegrown(bird, level);
         if (regrowTicks > 0) {
-            // Unlike a sheared sheep, a plucked chicken looks the same as any other, so say why nothing happens
+            // Unlike a sheared sheep, a plucked bird looks the same as any other, so say why nothing happens
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.displayClientMessage(Component.translatable("message.primitivestart.feathers_regrowing", minutesAndSeconds(regrowTicks)), true);
             }
             return InteractionResult.CONSUME;
         }
 
-        ((PluckableChicken) chicken).primitivestart$setPluckedAt(level.getGameTime());
+        ((PluckableMob) bird).primitivestart$setPluckedAt(level.getGameTime());
         Item featherItem = configItem("featherDropItem", PrimitiveStart.config().featherDropItem);
         if (featherItem != Items.AIR) {
-            chicken.spawnAtLocation(new ItemStack(featherItem));
+            bird.spawnAtLocation(new ItemStack(featherItem));
         }
-        level.playSound(null, chicken, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, bird, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
         // Like shearing a sheep, so sculk sensors pick it up
-        chicken.gameEvent(GameEvent.SHEAR, player);
+        bird.gameEvent(GameEvent.SHEAR, player);
         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         return InteractionResult.SUCCESS;
     }
 
-    /** How long a chicken's feathers still need to grow back, or 0 when it can be plucked. */
-    private static long ticksUntilRegrown(Chicken chicken, Level level) {
-        long pluckedAt = ((PluckableChicken) chicken).primitivestart$getPluckedAt();
+    /** How long a bird's feathers still need to grow back, or 0 when it can be plucked. */
+    private static long ticksUntilRegrown(Mob bird, Level level) {
+        long pluckedAt = ((PluckableMob) bird).primitivestart$getPluckedAt();
         long sincePlucked = level.getGameTime() - pluckedAt;
-        // Below 0 when the chicken was copied from a world that has been running for longer
-        if (pluckedAt == PluckableChicken.NEVER_PLUCKED || sincePlucked < 0) {
+        // Below 0 when the bird was copied from a world that has been running for longer
+        if (pluckedAt == PluckableMob.NEVER_PLUCKED || sincePlucked < 0) {
             return 0;
         }
         return Math.max(0, PrimitiveStart.config().featherRegrowSeconds * 20L - sincePlucked);
+    }
+
+    /** Chickens, also other mods' kinds of them, plus whatever is in {@code #primitivestart:pluckable}. */
+    private static boolean isPluckable(Mob bird) {
+        return bird instanceof Chicken || bird.getType().is(ModTags.PLUCKABLE);
     }
 
     /** For example 4:05, rounded up so it never says 0:00. */
