@@ -30,13 +30,13 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 
 - **🌳 No more punching trees:** logs only drop when you use an axe. Without one they break slowly and drop nothing.
 - **🍃 Sticks from leaves:** breaking leaves has a 15% chance to drop a stick, so you can get started before you have any wood.
-- **🪵 Improvised planks:** four sticks make a rough block of planks, and four of those make a crafting table. They burn like regular planks, too.
+- **🪵 Improvised planks:** four sticks make a rough block of planks, and four of those make a crafting table. They burn like regular planks, too, and one block turns back into four sticks.
 - **🦴 Bones from animals:** cows, pigs, sheep, chickens and other animals drop up to two extra bones, and Looting adds more. Animals from [popular animal mods](#compatibility) do too.
 - **⛏️ Bone tools:** a sword, pickaxe, axe, shovel, hoe, shears and arrows (and a spear on 26.x), all made from bones and sticks and about as good as wood.
 - **🟠 Copper reinforcement:** stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.
 - **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron. One template recipe is enough for two tools, and a worn plated tool still smelts into a gold nugget.
 - **🛡️ Bone shield:** three bones and four planks make a shield before you have any iron. It blocks like the vanilla one, but wears out almost three times as fast (120 durability instead of 336) and can't have a banner.
-- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. It doesn't hurt the chicken, and the feather grows back in five minutes. Try it too early and a message says how long it still takes.
+- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. Ducks, turkeys, ostriches and other birds from [popular animal mods](#compatibility) work too. It doesn't hurt the bird, and the feather grows back in five minutes. Try it too early and a message says how long it still takes.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers, and Power, Punch and Infinity bows treat them like normal arrows. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore.
 - **📖 Recipe viewer pages:** look up sticks, bones, feathers, raw iron or logs in [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) or [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) and an info page explains how to get them.
@@ -98,6 +98,7 @@ Bone tools, the bone shield and arrows need a crafting table; improvised planks,
 | Item | Recipe |
 | --- | --- |
 | <img src="branding/items/improvised_planks.png" alt="" width="32" height="32"> **Improvised Planks** | 4 Sticks in a square |
+| **Stick** ×4 | Improvised Planks |
 | **Crafting Table** | 4 Improvised Planks in a square (regular planks still work) |
 | **Smithing Table** | 2 Copper Ingots on top of 4 Planks (iron still works) |
 
@@ -175,11 +176,11 @@ requireCopperForIron = true
 showIronHint = true
 # The first time a player hits copper ore with a pickaxe that can't mine it, tell them on the action bar that it needs a stone one.
 showCopperHint = true
-# Use shears on a chicken to pluck a feather from it.
+# Use shears on a chicken, or another bird in the entity type tag #primitivestart:pluckable, to pluck a feather from it.
 enablePlucking = true
-# Item ID dropped when plucking a chicken (e.g. 'minecraft:feather').
+# Item ID dropped when plucking a bird (e.g. 'minecraft:feather').
 featherDropItem = "minecraft:feather"
-# How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again.
+# How many seconds a plucked bird's feathers take to grow back. Until then it can't be plucked again.
 featherRegrowSeconds = 300
 # Animals (the entity type tag #primitivestart:drops_extra_bones) have a chance to drop extra bones when they die.
 enableBoneDrops = true
@@ -208,9 +209,9 @@ primitiveBonusChest = true
 | `requireCopperForIron` | `true` | Iron ore only drops for a reinforced bone tool, a copper one (26.x), iron or better. Turn it off to let stone tools mine it again. A change counts after a restart of the game or server. |
 | `showIronHint` | `true` | The first time a player hits iron ore with a pickaxe that can't mine it, the action bar tells them which ones can. Each player sees it once per world; `/tag <player> remove primitivestart.iron_hint_seen` shows it again. |
 | `showCopperHint` | `true` | The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world; `/tag <player> remove primitivestart.copper_hint_seen` shows it again. |
-| `enablePlucking` | `true` | Shears pluck a feather from a chicken without hurting it. Chicks can't be plucked. |
-| `featherDropItem` | `minecraft:feather` | The item a plucked chicken drops. |
-| `featherRegrowSeconds` | `300` | How many seconds a plucked chicken's feathers take to grow back. Until then it can't be plucked again, and the action bar says how long it still takes. |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken, or a [bird from another mod](#compatibility), without hurting it. Baby birds can't be plucked. |
+| `featherDropItem` | `minecraft:feather` | The item a plucked bird drops. |
+| `featherRegrowSeconds` | `300` | How many seconds a plucked bird's feathers take to grow back. Until then it can't be plucked again, and the action bar says how long it still takes. |
 | `enableBoneDrops` | `true` | Animals can drop extra bones when they die. |
 | `boneDropItem` | `minecraft:bone` | The item dropped as the extra bone. |
 | `boneDropCount` | `2` | How many extra bones an animal can drop, from `0` to `64`. |
@@ -231,10 +232,14 @@ primitiveBonusChest = true
   - On every version these mods have: Ecologics, Friends&Foes, Naturalist, Promenade and Wilder Wild.
   - On 1.20.1 and 1.21.1: The Aether, Autumnity, Critters and Companions, Environmental, [Let's Do] Meadow, [Let's Do] WilderNature, Upgrade Aquatic and Vanilla Backport.
   - On 1.20.1: Alex's Mobs.
+- **Plucking:** chickens can always be plucked, and so can the mobs in the entity type tag `#primitivestart:pluckable`. By default it holds the birds of these mods that drop feathers. Add others if you want; any mob works.
+  - On every version these mods have: the penguin of Friends&Foes, the duck, ostrich and turkey of Naturalist, the duck of Promenade, and the ostrich and penguin of Wilder Wild (on 1.20.1 only the ostrich).
+  - On 1.20.1 and 1.21.1: the moa of The Aether, the turkey of Autumnity, the duck of Environmental, and the cassowary and turkey of [Let's Do] WilderNature.
+  - On 1.20.1: the emu of Alex's Mobs, and the flamingo, pelican and penguin of [Let's Do] WilderNature.
 - **Modded ores:** add a block to `#primitivestart:needs_copper_tool` to make it need a reinforced bone tool (or iron and up). By default it holds iron ore, deepslate iron ore, raw iron blocks (they generate in iron ore veins) and other mods' iron ores from `#c:ores/iron`. While `requireCopperForIron` is off, the tag is empty, also for blocks you added.
-- **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
+- **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals and birds), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
 - **Bonus chest:** its contents are the loot table `primitivestart:chests/bonus_chest`, so a datapack can change them. Vanilla's own table, `minecraft:chests/spawn_bonus_chest`, stays as it is and is used while `primitiveBonusChest` is off.
-- **Feather pluckers:** any shears can pluck a chicken. On 26.x, where shears also cut leads, they cut the lead of a leashed chicken first. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
+- **Feather pluckers:** any shears can pluck a bird. On 26.x, where shears also cut leads, they cut the lead of a leashed bird first. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
 - **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `spears` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them. The pickaxes are also in `#minecraft:cluster_max_harvestables`, so they get all four shards from an amethyst cluster, and the shot arrows are in the entity type tag `#minecraft:arrows`, so they break chorus flowers (and decorated pots, except on 1.20.1) and count for the Take Aim advancement. The bone shield is in the shared shield tag, `#c:tools/shield` (`#forge:tools/shields` and `#c:shields` on 1.20.1).
 - **Recipe viewers:** [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) and [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
 - **Block info:** [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.

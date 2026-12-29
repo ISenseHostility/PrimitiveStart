@@ -16,6 +16,9 @@ public final class ModTags {
     /** Mobs that have a chance to drop extra bones while {@code enableBoneDrops} is on. */
     public static final TagKey<EntityType<?>> DROPS_EXTRA_BONES = TagKey.create(Registries.ENTITY_TYPE, PrimitiveStart.id("drops_extra_bones"));
 
+    /** Mobs besides chickens that can be plucked while {@code enablePlucking} is on. */
+    public static final TagKey<EntityType<?>> PLUCKABLE = TagKey.create(Registries.ENTITY_TYPE, PrimitiveStart.id("pluckable"));
+
     /** Blocks that need at least a reinforced (copper) tool to drop anything. Empty while {@code requireCopperForIron} is off. */
     public static final TagKey<Block> NEEDS_COPPER_TOOL = TagKey.create(Registries.BLOCK, PrimitiveStart.id("needs_copper_tool"));
 
@@ -27,7 +30,7 @@ public final class ModTags {
     public static final TagKey<Item> BONES = TagKey.create(Registries.ITEM, PrimitiveStart.id("bones"));
     public static final TagKey<Item> RAW_COPPERS = TagKey.create(Registries.ITEM, PrimitiveStart.id("raw_coppers"));
     public static final TagKey<Item> GOLD_INGOTS = TagKey.create(Registries.ITEM, PrimitiveStart.id("gold_ingots"));
-    /** Items besides shears that pluck a feather from a chicken. */
+    /** Items besides shears that pluck a feather from a chicken or another bird. */
     public static final TagKey<Item> FEATHER_PLUCKERS = TagKey.create(Registries.ITEM, PrimitiveStart.id("feather_plucker"));
 
     private ModTags() {
