@@ -21,19 +21,18 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, dither, draw, compose, outline, S, frame, scaled, rng, texture, ready, param } = PX;
+  const { C, px, vGradient, glow, dither, draw, compose, outline, S, frame, rng, textures, sway, loop, during, glint, show, param } = PX;
   const W = 200, H = 20, SCALE = 8;
   const title = param('title', 'Section');
   const iconName = param('icon', 'star');
   document.querySelector('.back').textContent = title;
   document.querySelector('.front i').textContent = title;
 
-  Promise.all([document.fonts.ready, texture('item/bone_pickaxe')]).then(([, pickaxe]) => paint(pickaxe))
+  const TIERS = ['item/bone_pickaxe', 'item/reinforced_bone_pickaxe', 'item/plated_bone_pickaxe'];
+  Promise.all([document.fonts.ready, textures(TIERS)]).then(([, tex]) => show(W, H, SCALE, (c) => paint(c, tex), 24))
     .catch((e) => console.error(e.message));
 
-  function paint(pickaxe) {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  function paint(c, tex) {
     vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t2]);
     const inside = frame(c, W, H, 3, C.ink, null);
 
@@ -43,12 +42,12 @@
     // A slice of the ground slides in from the right: grass, dirt, then stone
     // with copper, iron and gold the deeper you dig.
     const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
-    const rand = rng(title.length * 13 + 7);
+    const rand = rng(title.length * 13 + 7), when = rng(title.length + 80);
     const ores = [];
     for (let x = titleEnd + 20; x < W - 22; x += 7 + Math.floor(rand() * 7)) {
       const y = 9 + Math.floor(rand() * 6);
       const kind = y < 11 ? 'copper' : y < 13 ? 'iron' : 'gold';
-      ores.push([x, y, kind]);
+      ores.push([x, y, kind, 0.05 + when() * 0.7]);
     }
     const ORE = {
       copper: [C.copperLight, C.copper, C.patina],
@@ -56,13 +55,14 @@
       gold: [C.goldLight, C.gold, C.goldDark],
     };
     const layer = (x, y) => {
-      if (y === 3) return (x % 5 === 2) ? C.leaf : C.leafLight;
-      if (y === 4) return (x % 3 === 0) ? C.leafDark : C.leaf;
+      const windy = Math.abs(x - titleEnd + 8 - loop() * (W - titleEnd + 20)) < 5; // a breeze runs over the grass
+      if (y === 3) return (x % 5 === 2) !== windy ? C.leaf : C.leafLight;
+      if (y === 4) return (x % 3 === 0) ? (windy ? C.leaf : C.leafDark) : C.leaf;
       if (y === 5) return (x % 4 === 1) ? C.leafDark : C.e5;
       if (y < 8) return dither(x, y, 0.35, C.e5, C.e6);
       if (y === 8) return dither(x, y, 0.5, C.e4, C.s4);
-      for (const [ox, oy, kind] of ores) {
-        const [l, f, d] = ORE[kind];
+      for (const [ox, oy, kind, start] of ores) {
+        const [l, f, d] = loop() > start && loop() < start + 0.2 ? [C.white, ORE[kind][0], ORE[kind][1]] : ORE[kind]; // it catches the light
         if (x === ox && y === oy) return l;
         if ((x === ox + 1 && y === oy) || (x === ox && y === oy + 1)) return f;
         if (x === ox + 1 && y === oy + 1) return d;
@@ -82,34 +82,42 @@
       if (dither(x, H - 3, t, false, true)) px(c, x, H - 3, C.ink);
     }
     // A bone buried in the dirt at the end.
-    draw(c, S.boneFlat(11), W - 19, 6);
+    draw(c, glint(S.boneFlat(11), during(0.45, 0.4)), W - 19, 6);
 
-    // Icon slot on the left.
+    // Icon slot on the left. Every icon moves a little.
+    const bob = Math.round(0.8 * sway());
     const icons = {
-      bone: () => S.bone(13),
-      star: () => S.star(),
+      bone: () => glint(S.bone(13), during(0.05, 0.45)),
+      star: () => {
+        // Twinkles in two corners.
+        const shine = sway(), dot = (color) => ({ w: 1, h: 1, data: [[color]] }), parts = [[S.star(), 2, 2]];
+        [[2, 3], [12, 11]].forEach(([x, y]) => {
+          if (shine > 0.75) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, j]) => parts.push([dot(C.goldLight), x + i, y + j]));
+          if (shine > 0.3) parts.push([dot(C.white), x, y]);
+        });
+        return compose(15, 15, parts);
+      },
       campfire: () => S.campfire(),
-      pickaxe: () => outline(pickaxe),
-      table: () => S.craftingTable(),
-      gear: () => S.gear(15),
+      pickaxe: () => outline(tex[TIERS[Math.floor(loop() * 3)]]),
+      table: () => glint(S.craftingTable(), during(0.05, 0.6)),
+      gear: () => S.gear(15, loop() * Math.PI / 4),
       puzzle: () => S.puzzle(),
       question: () => S.question(),
       hammer: () => S.hammer(),
-      bubble: () => S.bubble(),
+      bubble: () => S.bubble([3, 0, 1, 2][Math.floor(loop() * 4)]),
       scroll: () => S.scroll(),
       arrow: () => {
         const a = S.arrow(), t = S.tray();
-        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, bob]]);
       },
     };
     const spr = icons[iconName]();
     const slot = { x: 3, y: 1, w: 18, h: 18 };
     glow(c, slot.x + slot.w / 2, slot.y + slot.h / 2, 11, [C.t4, C.t5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
-    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.floor((slot.h - spr.h) / 2));
+    const [right, down] = { bone: [0, bob], puzzle: [Math.max(0, bob), 0], question: [0, bob], hammer: [0, sway(2) > 0.6 ? 1 : 0] }[iconName] || [0, 0];
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2) + right, slot.y + Math.floor((slot.h - spr.h) / 2) + down);
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
   }
 </script>
 </body>

@@ -28,12 +28,10 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, outline, S, frame, scaled, grain, heights, textures, ready } = PX;
+  const { C, px, vGradient, glow, draw, outline, S, frame, grain, heights, textures, during, flicker, glint, sparks, eyes, show } = PX;
   const W = 200, H = 26, SCALE = 8;
 
-  textures(['item/bone_pickaxe', 'item/bone_sword']).then((tex) => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  textures(['item/bone_pickaxe', 'item/bone_sword']).then((tex) => show(W, H, SCALE, (c) => {
     const floor = heights(W, 5, 23, 1, 1, [[150, 198, 23], [1, 40, 23]]);
     vGradient(c, 0, 0, W, H, [C.t1, C.t2, C.t3, C.t4]);
     const inside = frame(c, W, H, 3, C.ink, null);
@@ -42,7 +40,7 @@
     grain(c, 1, 1, W - 2, H - 2, 12, 0.03, [C.t1, C.t4], rock);
 
     // A small fire on the right, warming the rock around it.
-    glow(c, 176, 18, 22, [C.t3, '#2b3a2c', '#47402d', '#6a4a31'], rock, 0.8);
+    glow(c, 176, 18, 22 + 0.9 * flicker(), [C.t3, '#2b3a2c', '#47402d', '#6a4a31'], rock, 0.8);
     for (let x = 1; x < W - 1; x++) {
       for (let y = floor[x]; y < H - 1; y++) {
         if (!inner(x, y)) continue;
@@ -52,16 +50,18 @@
     }
     draw(c, S.campfire(), 168, 23 - 14);
     draw(c, S.boneFlat(10), 186, 23 - 5);
-    [[175, 6, C.flameHot], [179, 3, C.flame], [171, 4, C.ember]].forEach(([x, y, col]) => px(c, x, y, col));
+    sparks(c, [[175, 6, C.flameHot], [179, 3, C.flame], [171, 4, C.ember]], 9, 0, 2, inner);
+
+    // Two pairs of eyes in the dark.
+    eyes(c, 50, 11, 5);
+    eyes(c, 146, 9, 25);
 
     // Tools left by the wall on the left.
-    draw(c, outline(tex['item/bone_sword']), 6, 23 - 17);
-    draw(c, outline(tex['item/bone_pickaxe']), 20, 23 - 17);
+    draw(c, glint(outline(tex['item/bone_sword']), during(0.2, 0.2)), 6, 23 - 17);
+    draw(c, glint(outline(tex['item/bone_pickaxe']), during(0.32, 0.2)), 20, 23 - 17);
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  }).catch((e) => console.error(e.message));
+  }, 48)).catch((e) => console.error(e.message));
 </script>
 </body>
 </html>

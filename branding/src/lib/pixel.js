@@ -141,6 +141,12 @@
       Math.round(parseInt(hex.slice(1 + i, 3 + i), 16) * f))).toString(16).padStart(2, '0')).join('');
   }
 
+  /** Mixes two hex colours: 0 gives `a`, 1 gives `b`. */
+  function mix(a, b, t) {
+    return '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t)
+      .toString(16).padStart(2, '0')).join('');
+  }
+
   // ------------------------------------------------------------- dithering
   const BAYER4 = [
     [0, 8, 2, 10],
@@ -581,8 +587,8 @@
     '..a..',
   ], { a: rim, b: color, c: core });
 
-  /** A campfire: two crossed logs in a ring of stones, with a crackling fire. */
-  S.campfire = () => sprite([
+  /** The flames of the campfire, licking up in four steps. */
+  const FLAMES = [[
     '.......a.........',
     '......aba........',
     '.....abba..a.....',
@@ -593,6 +599,44 @@
     '..abccdddcccba...',
     '..abcdddddccba...',
     '...abcddddcba....',
+  ], [
+    '.................',
+    '.......aa........',
+    '......aba..a.....',
+    '.....abbba.a.....',
+    '....abcccbaba....',
+    '...abccdcbabba...',
+    '...abcddccbbcba..',
+    '..abccdddcccba...',
+    '..abcdddddccba...',
+    '...abcddddcba....',
+  ], [
+    '........a........',
+    '.......ba........',
+    '......abba.......',
+    '..a..abccb.......',
+    '..ba.abccba.a....',
+    '..abbbcdccbaba...',
+    '...abcddcccbba...',
+    '..abccddddccba...',
+    '..abccddddccba...',
+    '...abcddddcba....',
+  ], [
+    '......a..........',
+    '.....ab..........',
+    '.....abba........',
+    '....abcbaa.a.....',
+    '....abccba.ba....',
+    '...abccccbabba...',
+    '...abcddccbcbba..',
+    '..abccdddcccba...',
+    '..abcdddddcba....',
+    '...abcddddcba....',
+  ]];
+
+  /** A campfire: two crossed logs in a ring of stones, with a crackling fire. */
+  S.campfire = () => sprite([
+    ...FLAMES[Math.floor(clock.at / 3) % 4],
     '..LlabcccbaLLl...',
     '.oLLlLabbaLLl.o..',
     'oSoWWwLlLLlwWWoSo',
@@ -767,12 +811,12 @@
     '..##...',
   ], { fill: C.bone, light: C.boneLight, dark: C.boneDark, outline: C.ink });
 
-  S.gear = (d = 13) => {
+  S.gear = (d = 13, turned = 0) => {
     const c = d / 2;
     const inside = (x, y) => {
       const dx = x + 0.5 - c, dy = y + 0.5 - c;
       const r = Math.hypot(dx, dy);
-      const a = Math.atan2(dy, dx) + Math.PI / 8;
+      const a = Math.atan2(dy, dx) + Math.PI / 8 - turned;
       const tooth = ((a / (Math.PI / 4)) % 1 + 1) % 1 < 0.5;
       if (r < d * 0.16) return false;
       return r <= d * 0.36 || (r <= d * 0.5 && tooth);
@@ -799,7 +843,7 @@
     '############....',
   ], { fill: C.patina, light: C.patinaLight, dark: C.patinaDark, outline: C.ink });
 
-  S.bubble = () => {
+  S.bubble = (typed = 3) => {
     const inside = (x, y) => {
       const X = x + 0.5, Y = y + 0.5;
       const inRect = (X >= 1 && X <= 14 && Y >= 0 && Y <= 9) && !(
@@ -807,7 +851,7 @@
       const tail = Y > 9 && Y <= 12 && X >= 3 && X <= 3 + (12 - Y) * 1.4 + 0.5;
       return inRect || tail;
     };
-    const dots = [[4, 4], [5, 4], [7, 4], [8, 4], [10, 4], [11, 4], [4, 5], [5, 5], [7, 5], [8, 5], [10, 5], [11, 5]];
+    const dots = [[4, 4], [5, 4], [4, 5], [5, 5], [7, 4], [8, 4], [7, 5], [8, 5], [10, 4], [11, 4], [10, 5], [11, 5]].slice(0, typed * 4);
     return bevel(15, 12, inside, {
       fill: C.bone, light: C.boneLight, dark: C.boneDark, outline: C.ink,
       paint: (x, y) => (dots.some(([a, b]) => a === x && b === y) ? C.e3 : null),
@@ -843,6 +887,87 @@
     '.oooooooooooo.',
   ], { o: C.ink, B: C.boneDim, b: C.boneLight, w: C.bone, d: C.boneDark, D: C.boneDeep, k: C.boneDeep });
 
+  // ------------------------------------------------------------- movement
+  /** Where the loop is: frame `at` of `frames`. `show` sets it and everything that moves reads it. A PNG is frame 0. */
+  const clock = { at: 0, frames: 24 };
+
+  /** A sine wave from -1 to 1 that fits `times` whole periods into 24 frames. It is 0 on the first frame. */
+  function sway(times = 1) {
+    return Math.sin(2 * Math.PI * clock.at * times / 24);
+  }
+
+  /** How far (0..1) something is on its way that starts over `times` times per loop. It is `phase` on the first frame. */
+  function loop(times = 1, phase = 0) {
+    return ((clock.at * times / clock.frames + phase) % 1 + 1) % 1;
+  }
+
+  /** How far (0..1) something is that happens once per loop, from `start` and for `length` (both parts of the loop). */
+  function during(start, length) {
+    return Math.max(0, Math.min(1, (loop() - start) / length));
+  }
+
+  /** A flame that breathes: -1 low, 0 as on the PNG, 1 high. */
+  function flicker() {
+    return Math.round(0.9 * sway() + 0.9 * sway(3));
+  }
+
+  /** A shine that sweeps over a sprite once per loop, from the top left. `t` is how far it is. */
+  function glint(spr, t = loop(), color = '#ffffff', keep = C.ink) {
+    const at = Math.round(t * (spr.w + spr.h + 6)) - 3;
+    return { w: spr.w, h: spr.h, data: spr.data.map((row, y) => row.map((c, x) => (
+      c && c !== keep && at > 0 && x + y >= at && x + y < at + 3 ? mix(c, color, x + y === at + 1 ? 0.6 : 0.3) : c))) };
+  }
+
+  /**
+   * Sparks above a fire, one per [x, y, colour] on the first frame. They rise from `base` to `top`, where they burn
+   * out, and go round `times` times per loop.
+   */
+  function sparks(ctx, list, base, top, times, mask = () => true) {
+    list.forEach(([x, y, color], i) => {
+      const t = loop(times, (base - y) / (base - top)), X = x + Math.round(1.2 * (Math.sin(2 * Math.PI * loop(2) + i) - Math.sin(i)));
+      const Y = base - Math.round(t * (base - top));
+      if (mask(X, Y)) px(ctx, X, Y, clock.at === 0 ? color : t < 0.2 ? C.flameHot : t > 0.85 ? C.ember : color);
+    });
+  }
+
+  /** A drop of water that swells under a stalactite at (x, y), falls to `ground` and splashes there. */
+  function drip(ctx, x, y, ground, start) {
+    const age = clock.at - start, fall = Math.round(0.5 * Math.max(0, age - 9) ** 2);
+    if (age < 0) return;
+    if (y + fall < ground) {
+      px(ctx, x, y + fall, C.patinaLight);
+      if (age > 5) px(ctx, x, y + fall + 1, C.patina);
+    } else {
+      const since = age - 9 - Math.ceil(Math.sqrt(2 * (ground - y)));
+      if (since < 4) [-1, 1].forEach((side) => px(ctx, x + side * (1 + since), ground - [1, 2, 2, 1][Math.max(0, since)], since < 2 ? C.patinaLight : C.patina));
+    }
+  }
+
+  /** Something in the dark that opens its eyes at frame `start`, blinks, and closes them again. */
+  function eyes(ctx, x, y, start) {
+    const age = clock.at - start;
+    if (age < 0 || age > 19 || age === 9 || age === 10) return;
+    [x, x + 2].forEach((X) => px(ctx, X, y, age === 0 || age === 19 ? C.goldDeep : C.gold));
+  }
+
+  /** Paints the art `scale` times as big into `into`, and lets the renderer ask for every other frame of the loop. */
+  function show(w, h, scale, paint, frames = 1, into = document.getElementById('art')) {
+    const big = canvas(w * scale, h * scale), out = big.getContext('2d');
+    out.imageSmoothingEnabled = false;
+    into.prepend(big);
+    global.FRAMES = frames;
+    global.renderFrame = (at) => {
+      clock.at = at;
+      clock.frames = frames;
+      const art = canvas(w, h);
+      paint(art.getContext('2d', { willReadFrequently: true }));
+      out.clearRect(0, 0, big.width, big.height);
+      out.drawImage(art, 0, 0, big.width, big.height);
+    };
+    global.renderFrame(0);
+    ready();
+  }
+
   // ------------------------------------------------------------- scenery
   /** Blocky heightmap: steps of random width, flat across `flats` ([x0, x1, y]). */
   function heights(w, seed, base, spread, step, flats = []) {
@@ -861,9 +986,9 @@
 
   /**
    * A tree: a trunk under a lumpy crown made of three overlapping blobs, lit
-   * from the top left.
+   * from the top left. `wind` moves the crown that many pixels to the right.
    */
-  function tree(ctx, x, ground, h, col, seed = 1) {
+  function tree(ctx, x, ground, h, col, seed = 1, wind = 0) {
     const rand = rng(seed);
     const r = Math.max(3, Math.round(h * 0.6));
     const cy = ground - h - r + 2;
@@ -880,7 +1005,7 @@
         let c = col.leaf;
         if (col.leafLight && (!inCrown(I, J - 1) || !inCrown(I - 1, J)) && I < r * 0.5) c = col.leafLight;
         else if (col.leafDark && (!inCrown(I, J + 1) || !inCrown(I + 1, J) || J > r * 0.55)) c = col.leafDark;
-        px(ctx, x + I, cy + J, c);
+        px(ctx, x + I + wind, cy + J, c);
       }
     }
   }
@@ -997,7 +1122,8 @@
   }
 
   global.PX = {
-    C, rng, canvas, px, rect, scaled, shade, dither, vGradient, glow, sprite, bevel, mask, draw, compose,
-    outline, shaded, spriteCanvas, texture, textures, S, heights, tree, grain, ore, frame, icon, ready, param,
+    C, rng, canvas, px, rect, scaled, shade, mix, dither, vGradient, glow, sprite, bevel, mask, draw, compose,
+    outline, shaded, spriteCanvas, texture, textures, S, heights, tree, grain, ore, frame, icon,
+    clock, sway, loop, during, flicker, glint, sparks, drip, eyes, show, ready, param,
   };
 })(window);

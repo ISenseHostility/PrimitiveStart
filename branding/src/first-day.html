@@ -23,20 +23,30 @@
 <body>
 <div id="art"><div class="layer" id="labels"></div></div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, outline, bevel, S, frame, scaled, shade, textures, ready } = PX;
+  const { C, px, vGradient, glow, draw, outline, bevel, S, frame, textures, clock, during, glint, show } = PX;
   const SCALE = 8, W = 200, H = 48, CARD = 28, GAP = 10, X0 = 10, Y0 = 4, CH = 26;
 
   textures(['block/improvised_planks', 'item/bone_axe']).then((tex) => {
+    // One thing after the other hops up with a shine. Leaves shake until a stick comes loose, and the axe chops twice.
+    const hop = (from, high = 2) => -Math.round(high * Math.sin(Math.PI * during(from, 0.14)));
+    const shaken = () => (clock.at > 2 && clock.at < 13 ? [1, 1, 0, -1, -1, 0][clock.at % 6] : 0);
+    const chop = () => ({ 7: [0, -1], 8: [0, -1], 9: [0, -2], 10: [0, -2], 11: [0, -2], 12: [1, 1], 13: [2, 2], 14: [2, 2], 15: [2, 2], 16: [1, 1] }[clock.at % 24] || [0, 0]);
+    // Bits that fly from (x, y) at frame `start`, one per [right, down, colour]. They stay inside the card.
+    const bits = (c, x, y, start, list) => list.forEach(([right, down, color]) => {
+      const t = clock.at - start, X = Math.round(x + right * t), Y = Math.round(y + down * t + 0.12 * t * t);
+      if (t > 0 && t < 9 && Y < Y0 + CH - 2 && (X - X0) % (CARD + GAP) < CARD - 2) px(c, X, Y, color);
+    });
     const STEPS = [
-      { title: 'Break leaves', detail: '15% chance of a stick', icons: [[S.leaves(), -4, -3], [S.stick(), 5, 4]] },
-      { title: 'Improvised Planks', detail: '4 sticks in a square', icons: [[outline(tex['block/improvised_planks']), 0, 0]] },
-      { title: 'Crafting Table', detail: '4 improvised planks', icons: [[S.craftingTable(), 0, 0]] },
-      { title: 'Bones', detail: 'Animals drop extra', icons: [[S.bone(15), 0, 0]] },
-      { title: 'Bone tools', detail: 'Now you can chop logs', icons: [[S.log(12), 5, 4], [outline(tex['item/bone_axe']), -4, -3]] },
+      { title: 'Break leaves', detail: '15% chance of a stick', icons: () => [[S.leaves(), -4 + shaken(), -3], [S.stick(), 5, 4 + hop(0.24, 3)]],
+        bits: (c, x, y) => [4, 8].forEach((start) => bits(c, x - 5, y + 5, start, [[-0.4, 0, C.leafLight], [0.2, 0.1, C.leaf], [0.9, -0.2, C.leafLight]])) },
+      { title: 'Improvised Planks', detail: '4 sticks in a square', icons: () => [[glint(outline(tex['block/improvised_planks']), during(0.36, 0.2)), 0, hop(0.36)]] },
+      { title: 'Crafting Table', detail: '4 improvised planks', icons: () => [[glint(S.craftingTable(), during(0.5, 0.2)), 0, hop(0.5)]] },
+      { title: 'Bones', detail: 'Animals drop extra', icons: () => [[glint(S.bone(15), during(0.64, 0.2)), 0, hop(0.64)]] },
+      { title: 'Bone tools', detail: 'Now you can chop logs', icons: () => [[S.log(12), 5, 4], [outline(tex['item/bone_axe']), -4 + chop()[0], -3 + chop()[1]]],
+        bits: (c, x, y) => [12, 36].forEach((start) => bits(c, x + 5, y - 4, start, [[0.8, -0.8, C.woodLight], [0.3, -1.1, '#c99a63'], [1, -0.4, C.woodLight]])) },
     ];
 
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+    show(W, H, SCALE, (c) => {
     vGradient(c, 0, 0, W, H, [C.t4, C.t3, C.t3, C.t2]);
     const inside = frame(c, W, H, 4, C.ink, null);
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.t6); px(c, x, H - 2, C.t1); }
@@ -49,7 +59,8 @@
       draw(c, card, x0, Y0);
       const cx = x0 + CARD / 2, cy = Y0 + CH / 2 + 1;
       glow(c, cx, cy, 11, [C.t2, C.t3, C.t4], (x, y) => x > x0 + 1 && x < x0 + CARD - 2 && y > Y0 + 1 && y < Y0 + CH - 2);
-      step.icons.forEach(([spr, dx, dy]) => draw(c, spr, Math.round(cx - spr.w / 2 + dx), Math.round(cy - spr.h / 2 + dy)));
+      step.bits?.(c, cx, cy);
+      step.icons().forEach(([spr, dx, dy]) => draw(c, spr, Math.round(cx - spr.w / 2 + dx), Math.round(cy - spr.h / 2 + dy)));
 
       // Step number on a copper tile in the corner.
       const tile = bevel(5, 5, (x, y) => !((x === 0 || x === 4) && (y === 0 || y === 4)), { fill: C.copper, light: C.copperLight, dark: C.copperDark, outline: C.ink });
@@ -59,7 +70,12 @@
         const arrow = S.next();
         draw(c, arrow, x0 + CARD + Math.floor((GAP - arrow.w) / 2), Y0 + Math.floor((CH - arrow.h) / 2));
       }
+    });
+    frame(c, W, H, 4, C.ink, null);
+    }, 48);
 
+    STEPS.forEach((step, i) => {
+      const x0 = X0 + i * (CARD + GAP);
       const label = document.createElement('div');
       label.className = 'step';
       label.style.left = ((x0 + CARD / 2) * SCALE - 144) + 'px';
@@ -74,10 +90,6 @@
       num.textContent = i + 1;
       document.getElementById('labels').appendChild(num);
     });
-
-    frame(c, W, H, 4, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
   }).catch((e) => console.error(e.message));
 </script>
 </body>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="branding/banner.png" alt="Primitive Start" width="100%">
+<img src="branding/banner.gif" alt="Primitive Start" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/616035?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=0f2421&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/primitive-start)
 [![Minecraft 1.20.1, 1.21.1 and 26.x](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.x-4fbfa5?style=for-the-badge&labelColor=0f2421)](https://www.curseforge.com/minecraft/mc-mods/primitive-start/files)
@@ -19,14 +19,14 @@
 </div>
 
 <a name="about"></a>
-<img src="branding/headers/about.png" alt="About" width="100%">
+<img src="branding/headers/about.gif" alt="About" width="100%">
 
 **Primitive Start** changes how a new world begins. **Punching a tree doesn't get you anywhere any more:** logs only drop for an axe. Instead you gather sticks from leaves, hunt animals for their bones, and put together your first crafting table and a set of **bone tools**. Stone can't mine iron now either, so **copper** becomes your way into the mid-game: reinforce your bone tools with it, then plate them with **gold**.
 
 It's a short detour at the start of every world, not a whole new tech tree. Once you have a reinforced pickaxe, the game carries on as usual.
 
 <a name="features"></a>
-<img src="branding/headers/features.png" alt="Features" width="100%">
+<img src="branding/headers/features.gif" alt="Features" width="100%">
 
 - **🌳 No more punching trees:** logs only drop when you use an axe. Without one they break slowly and drop nothing.
 - **🍃 Sticks from leaves:** breaking leaves has a 15% chance to drop a stick, so you can get started before you have any wood.
@@ -46,9 +46,9 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
 <a name="your-first-day"></a>
-<img src="branding/headers/first-day.png" alt="Your first day" width="100%">
+<img src="branding/headers/first-day.gif" alt="Your first day" width="100%">
 
-<img src="branding/first-day.png" alt="Break leaves for sticks, turn sticks into improvised planks and those into a crafting table, hunt animals for bones, then craft bone tools and chop logs" width="100%">
+<img src="branding/first-day.gif" alt="Break leaves for sticks, turn sticks into improvised planks and those into a crafting table, hunt animals for bones, then craft bone tools and chop logs" width="100%">
 
 1. **Find some leaves.** Every leaf block you break has a 15% chance to drop a stick. Four sticks make one block of Improvised Planks, so a crafting table takes 16 sticks. (Planks you find in villages and other structures work too.)
 2. **Build a crafting table** from four Improvised Planks.
@@ -59,9 +59,9 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 The **Primitive Start** advancement tab follows the same steps, from your first stick to your first plated tool.
 
 <a name="tool-tiers"></a>
-<img src="branding/headers/tool-tiers.png" alt="Tool tiers" width="100%">
+<img src="branding/headers/tool-tiers.gif" alt="Tool tiers" width="100%">
 
-<img src="branding/tiers.png" alt="Bone tools are crafted from bones and sticks, reinforced tools on a smithing table with a template and raw copper, and plated tools with a template and a gold ingot" width="100%">
+<img src="branding/tiers.gif" alt="Bone tools are crafted from bones and sticks, reinforced tools on a smithing table with a template and raw copper, and plated tools with a template and a gold ingot" width="100%">
 
 Every tool comes in three tiers. You craft the bone tier, then upgrade each tool on a smithing table, the same way you'd upgrade diamond to netherite. Each upgrade uses up one smithing template and keeps the tool's enchantments. Arrows are upgraded in a crafting table instead, eight at a time (see [Recipes](#recipes)).
 
@@ -88,7 +88,7 @@ For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, i
 **Worn tools:** smelt a plated tool in a furnace or blast furnace and you get a gold nugget back, like with vanilla's golden tools. On 26.x reinforced tools give a copper nugget the same way.
 
 <a name="recipes"></a>
-<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+<img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 Bone tools, the bone shield and arrows need a crafting table; improvised planks, the crafting table and bone shears fit in your inventory grid. Click a group to open it.
 
@@ -145,7 +145,7 @@ The same shapes as the wooden tools, with bones where the planks would go.
 </details>
 
 <a name="installation"></a>
-<img src="branding/headers/installation.png" alt="Installation" width="100%">
+<img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
 Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/primitive-start) and put it in your `mods` folder together with its dependencies:
 
@@ -160,7 +160,7 @@ One jar covers 26.1, 26.1.1 and 26.1.2, and one covers 26.4 and 26.4.1. On Forge
 For multiplayer, install it on the server and on every client.
 
 <a name="configuration"></a>
-<img src="branding/headers/configuration.png" alt="Configuration" width="100%">
+<img src="branding/headers/configuration.gif" alt="Configuration" width="100%">
 
 The config file is created the first time you start the game, at `config/primitivestart-common.toml` (on NeoForge for 26.3 and newer: `config/primitivestart-local.toml`). On a server, the server's values for `requireAxeForLogs` and `enablePlucking` are sent to every player, and its `requireCopperForIron` counts for everyone.
 
@@ -222,7 +222,7 @@ primitiveBonusChest = true
 | `primitiveBonusChest` | `true` | The bonus chest of a new world holds bones, sticks and food instead of vanilla's axe, pickaxe and wood. |
 
 <a name="compatibility"></a>
-<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+<img src="branding/headers/compatibility.gif" alt="Compatibility" width="100%">
 
 - **Other mods' materials:** recipes use the tags `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`, `raw_golds`, `copper_nuggets` and `gold_nuggets`. Each holds the vanilla item plus the loaders' shared tags for it, so copper and gold from other mods work too.
 - **Logs:** everything in the block tag `#primitivestart:needs_axe` only drops for an axe. By default that's `#minecraft:logs`, so logs from other mods need an axe as well. A block you add also has to be in `#minecraft:mineable/axe`, because without that no axe could harvest it; the mod ignores it otherwise.
@@ -245,7 +245,7 @@ primitiveBonusChest = true
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).
 
 <a name="faq"></a>
-<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+<img src="branding/headers/faq.gif" alt="FAQ" width="100%">
 
 **Can I still punch trees?**<br>
 Not by default: logs only drop for an axe, and the bone axe is the first one you can make. The first time you try, a message on the action bar reminds you. Set `requireAxeForLogs` to `false` to bring tree punching back.
@@ -266,7 +266,7 @@ Yes. In multiplayer, install it on the server and on every client.
 Older Forge-only builds for 1.18.2 and 1.19.2 are still on the files page. This page describes the 1.20.1, 1.21.1 and 26.x versions.
 
 <a name="building-from-source"></a>
-<img src="branding/headers/building.png" alt="Building from source" width="100%">
+<img src="branding/headers/building.gif" alt="Building from source" width="100%">
 
 Gradle has to run on Java 25.
 
@@ -306,10 +306,10 @@ Advancements are written in the 26.1 format; the build renames `recipe` to `reci
 | [`branding/`](branding) | Logo, banners, diagrams, headers and badges, rendered from code |
 
 <a name="support"></a>
-<img src="branding/headers/support.png" alt="Support" width="100%">
+<img src="branding/headers/support.gif" alt="Support" width="100%">
 
 Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/PrimitiveStart/issues). Please include your Minecraft version, mod loader and a log if something crashed.
 
 Primitive Start is © 2022 ISenseHostility and released under the [MIT License](LICENSE).
 
-<img src="branding/footer.png" alt="Happy hunting" width="100%">
+<img src="branding/footer.gif" alt="Happy hunting" width="100%">
