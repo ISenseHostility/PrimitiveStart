@@ -52,7 +52,7 @@ Turning `requireCopperForIron` off lets stone tools mine iron ore again. It work
 `#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
 get their tags from the server, so the server's value counts for everyone.
 
-Plucking a chicken doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back, and the
+Plucking a chicken or another bird doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back, and the
 action bar says how long when you try too early. An animal can drop up
 to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the
 killer's weapon adds `boneDropLootingBonus` (1) more. With `boneDropsRequirePlayerKill` they only drop when a player killed
@@ -70,7 +70,12 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
   except pets (wolves, cats and parrots) and hoglins, and most land animals of Alex's Mobs, Autumnity, Critters and
   Companions, Ecologics, Environmental, Friends&Foes, [Let's Do] Meadow, [Let's Do] WilderNature, Naturalist, Promenade,
   The Aether, Upgrade Aquatic, Vanilla Backport and Wilder Wild. Others have to be added; any mob works.
-- `#primitivestart:feather_plucker`: items that pluck a feather from a chicken, on top of any shears.
+- `#primitivestart:pluckable` (entity types): can be plucked, on top of chickens. By default the birds of other mods that
+  drop feathers: the moa of The Aether, the emu of Alex's Mobs, the turkey of Autumnity, the duck of
+  Environmental, the penguin of Friends&Foes, the cassowary, flamingo, pelican, penguin and turkey of [Let's Do]
+  WilderNature, the duck, ostrich and turkey of Naturalist, the duck of Promenade, and the ostrich of Wilder Wild.
+  Others have to be added; any mob works.
+- `#primitivestart:feather_plucker`: items that pluck a feather from a bird, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
   On Forge the tool tiers are ranked in the `TierSortingRegistry` (bone next to wood, reinforced as `primitivestart:copper`

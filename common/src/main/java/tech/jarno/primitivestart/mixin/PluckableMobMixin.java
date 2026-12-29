@@ -2,17 +2,20 @@ package tech.jarno.primitivestart.mixin;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.Mob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import tech.jarno.primitivestart.entity.PluckableChicken;
+import tech.jarno.primitivestart.entity.PluckableMob;
 
-/** Remembers when a chicken was last plucked, also after the world is reloaded, so its feathers take time to grow back. */
-@Mixin(Chicken.class)
-public abstract class ChickenMixin implements PluckableChicken {
+/**
+ * Remembers when a bird was last plucked, also after the world is reloaded, so its feathers take time to grow back. On
+ * every mob, because {@code #primitivestart:pluckable} can hold any of them. Only plucked ones save anything.
+ */
+@Mixin(Mob.class)
+public abstract class PluckableMobMixin implements PluckableMob {
 
     @Unique
     private static final String primitivestart$PLUCKED_AT_KEY = "primitivestart:plucked_at";
