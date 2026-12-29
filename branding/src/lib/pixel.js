@@ -478,7 +478,7 @@
    * trees doesn't work any more. The blade is a wedge of bone with knobs at
    * the back, bound to the handle with copper wire.
    */
-  S.axeInStump = () => {
+  S.axeInStump = (angle = 33) => {
     const parts = [];
 
     // The stump: a ring of bark with the cut top facing up.
@@ -501,10 +501,11 @@
 
     // The axe: the handle rises up and to the right from the head, whose blade
     // has bitten into the top of the stump. (S, T) are across and along the handle.
-    const th = 33 * Math.PI / 180;
+    // Below 33 degrees the axe swings up out of the wood, around the hand at the far end of the handle.
+    const th = angle * Math.PI / 180, rest = 33 * Math.PI / 180, reach = 16;
     const vx = Math.cos(th), vy = -Math.sin(th); // up the handle
     const ux = Math.sin(th), uy = Math.cos(th);  // towards the blade's edge
-    const ex = 10.8, ey = 13.6;                  // where the handle meets the head
+    const ex = 10.8 + reach * (Math.cos(rest) - vx), ey = 13.6 - reach * (Math.sin(rest) + vy); // where the handle meets the head
     const local = (X, Y) => [(X - ex) * ux + (Y - ey) * uy, (X - ex) * vx + (Y - ey) * vy];
     const toScreen = (h) => h && { ...h, nx: h.nx * ux + h.ny * vx, ny: h.nx * uy + h.ny * vy };
     const blade = plate((S, T) => Math.max(
@@ -521,6 +522,8 @@
       paint: (x, y, k, ramp) => (Math.round((x + 0.5 - ex) * vx + (y + 0.5 - ey) * vy) % 2 === 0 ? Math.min(ramp.length - 1, k + 2) : k) });
 
     const spr = solids(32, 32, parts);
+    // The cut it leaves behind.
+    if (angle < 33) [[13, 22], [14, 22], [15, 21], [16, 21]].forEach(([x, y]) => { if (spr.cell[y][x].group === 'top') spr.data[y][x] = C.woodDeep; });
     // A dark slit where the blade goes into the wood.
     for (let y = 1; y < 32; y++) for (let x = 0; x < 32; x++) {
       const here = spr.cell[y][x], above = spr.cell[y - 1][x];
@@ -928,8 +931,14 @@
     return inside;
   }
 
+  /** The icon moves in icon.gif: this many frames, then it starts over. The first frame is icon.png. */
+  const ICON_FRAMES = 24;
+
+  /** The angle of the axe on every frame of the icon: it is worked loose, pulled up, and comes down again. */
+  const CHOP = [33, 33, 33, 33, 33, 33, 31, 33, 31, 27, 20, 13, 8, 5, 4, 4, 5, 14, 26, 33, 33, 33, 33, 33];
+
   /** The 32×32 mod icon: a bone axe sunk into a stump, on a bevelled tile of copper-green rock. */
-  function icon() {
+  function icon(f = 0) {
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d', { willReadFrequently: true });
@@ -954,12 +963,17 @@
     }
 
     // The stump and axe, with their shadow on the rock.
-    const art = S.axeInStump();
+    const art = S.axeInStump(CHOP[f]);
     snap();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (inner(x, y) && art.data[y] && art.data[y][x]) px(c, x, y, shade(at(x, y), 0.5));
     }
     draw(c, art, -1, -1);
+    // Chips fly from the frame the axe lands on.
+    [[-1.7, -2.4], [-0.8, -3], [0.9, -2.8], [1.7, -2], [-2.2, -1.2]].forEach(([vx, vy], i) => {
+      const t = f - 18, x = Math.round(14 + vx * t), y = Math.round(20 + vy * t + 0.42 * t * t);
+      if (t > 0 && inner(x, y)) px(c, x, y, i % 2 ? '#e0b67c' : C.woodLight);
+    });
 
     // Bevelled edge: lit along the top and left, in shadow along the bottom and right.
     frame(c, W, H, 3, C.ink, null);
