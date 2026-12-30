@@ -48,6 +48,10 @@ again).
 `showIronHint` does the same (`primitivestart.iron_hint_seen`) for the first time they hit iron ore with a pickaxe that
 can't mine it, and `showCopperHint` (`primitivestart.copper_hint_seen`) for copper ore.
 
+Vanilla's tutorial popups, which a new installation shows, tell players to punch a tree and to make planks from it. While
+logs need an axe and leaves drop sticks, mixins (`mixin.client`) make them point to leaves, sticks and Improvised Planks
+instead, and those complete the steps too.
+
 Turning `requireCopperForIron` off lets stone tools mine iron ore again. It works by loading
 `#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
 get their tags from the server, so the server's value counts for everyone.
@@ -112,11 +116,12 @@ Besides the mod's own creative tab, its items are in the vanilla tabs, each righ
 | Arrow damage | 1.5 | 2 | 2.5 |
 | Repaired with | Bones | Raw copper | Gold ingot |
 
-The smithing upgrades keep enchantments, and the shears of each tier can be repaired with the same material. Arrows are
-upgraded in a crafting table instead: 8 bone arrows around raw copper make 8 reinforced arrows, and 8 reinforced arrows
-around a gold nugget make 8 plated ones. One Plating Upgrade recipe makes two templates, and a plated tool smelts or
-blasts into a gold nugget. The reinforced and plated pickaxes say in their tooltip that they mine iron
-ore, and the `primitivestart:guide` advancement tab walks through the start, from the first stick to a plated tool.
+The smithing upgrades keep enchantments, and the shears of each tier can be repaired with the same material and take
+Efficiency on an anvil. Arrows are upgraded in a crafting table instead: 8 bone arrows around raw copper make 8
+reinforced arrows, and 8 reinforced arrows around a gold nugget make 8 plated ones. One Plating Upgrade recipe makes
+two templates, and a plated tool smelts or blasts into a gold nugget. The reinforced and plated pickaxes say in their
+tooltip that they mine iron ore, and the `primitivestart:guide` advancement tab walks through the start, from the first
+stick to a plated tool.
 
 ## Bone shield
 

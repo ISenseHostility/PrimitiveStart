@@ -15,7 +15,11 @@
     "ServerPlayerGameModeMixin",
     "TagLoaderMixin"
   ],
-  "client": [],
+  "client": [
+    "client.CraftPlanksTutorialStepMixin",
+    "client.FindTreeTutorialStepInstanceMixin",
+    "client.PunchTreeTutorialStepInstanceMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
