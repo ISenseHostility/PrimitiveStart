@@ -51,6 +51,10 @@ again).
 `showIronHint` does the same (`primitivestart.iron_hint_seen`) for the first time they hit iron ore with a pickaxe that
 can't mine it, and `showCopperHint` (`primitivestart.copper_hint_seen`) for copper ore.
 
+Vanilla's tutorial popups, which a new installation shows, tell players to punch a tree and to make planks from it. While
+logs need an axe and leaves drop sticks, mixins (`mixin.client`) make them point to leaves, sticks and Improvised Planks
+instead, and those complete the steps too.
+
 Turning `requireCopperForIron` off lets stone tools mine iron ore again. It works by loading
 `#primitivestart:needs_copper_tool` as an empty tag, so a change counts after a restart of the game or server. Clients
 get their tags from the server, so the server's value counts for everyone.
@@ -81,6 +85,8 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
 - `#primitivestart:feather_plucker`: items that pluck a feather from a bird, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
+- Reinforced and plated tools can't mine anything in `#minecraft:incorrect_for_iron_tool`, where other mods put blocks
+  that are too hard for iron tools.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,
   `raw_golds` and `gold_nuggets`. Each one holds the vanilla item plus the loaders' shared tags for it, so other mods'
   versions work too.
