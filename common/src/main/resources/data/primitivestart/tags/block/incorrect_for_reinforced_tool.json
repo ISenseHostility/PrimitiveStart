@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:needs_iron_tool",
-    "#minecraft:needs_diamond_tool"
+    "#minecraft:incorrect_for_copper_tool"
   ]
 }
