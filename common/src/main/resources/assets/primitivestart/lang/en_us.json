@@ -49,6 +49,7 @@
   "itemGroup.primitivestart.primitivestart": "Primitive Start",
   "item.primitivestart.tooltip.can_mine_iron_ore": "Can mine iron ore",
   "tag.item.primitivestart.gold_nuggets": "Gold Nuggets",
+  "tag.item.primitivestart.copper_pickaxes": "Copper Pickaxes",
   "message.primitivestart.log_hint": "Logs need an axe.",
   "message.primitivestart.log_hint.sticks": "Logs need an axe. Try breaking leaves for sticks.",
   "message.primitivestart.iron_hint": "%s needs a reinforced bone pickaxe.",
