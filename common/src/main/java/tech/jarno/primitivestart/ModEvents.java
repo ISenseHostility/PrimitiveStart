@@ -89,7 +89,9 @@ public final class ModEvents {
                     config.enableStickDrops ? "message.primitivestart.log_hint.sticks" : "message.primitivestart.log_hint"));
         }
         if (config.showIronHint && state.is(ModTags.NEEDS_COPPER_TOOL) && isTooWeakPickaxe(tool, state)) {
-            showHintOnce(player, IRON_HINT_SEEN_TAG, Component.translatable("message.primitivestart.iron_hint", state.getBlock().getName()));
+            // Only point to copper pickaxes when they can be made
+            showHintOnce(player, IRON_HINT_SEEN_TAG, Component.translatable(
+                    config.craftableCopperTools ? "message.primitivestart.iron_hint" : "message.primitivestart.iron_hint.reinforced", state.getBlock().getName()));
         }
         // The message names the stone pickaxe, so it stays away when a modpack made copper ore need a better one
         if (config.showCopperHint && state.is(BlockTags.COPPER_ORES) && isTooWeakPickaxe(tool, state)

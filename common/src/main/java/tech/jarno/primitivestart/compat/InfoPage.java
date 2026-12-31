@@ -55,7 +55,7 @@ public record InfoPage(String name, List<Item> items, List<Component> text) {
         List<Item> iron = blockItems(state -> state.is(ModTags.NEEDS_COPPER_TOOL));
         if (!iron.isEmpty()) {
             iron.add(0, Items.RAW_IRON);
-            pages.add(new InfoPage("iron", iron, text(List.of("iron"))));
+            pages.add(new InfoPage("iron", iron, text(List.of(config.craftableCopperTools ? "iron" : "iron.reinforced"))));
         }
 
         List<Item> logs = blockItems(state -> state.is(BlockTags.LOGS) && ModEvents.needsAxe(state));

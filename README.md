@@ -41,7 +41,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore. The tutorial popups of a new installation point to leaves, sticks and improvised planks instead of telling you to punch a tree.
 - **📖 Recipe viewer pages:** look up sticks, bones, feathers, raw iron or logs in [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) or [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) and an info page explains how to get them.
 - **🎁 A bonus chest that fits:** turn on the bonus chest for a new world and it holds bones, sticks and food, not an axe that skips the start.
-- **⚙️ Configurable:** the axe rule, the iron rule, the hints, plucking, bone drops, stick drops and the bonus chest can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
+- **⚙️ Configurable:** the axe rule, the iron rule, the hints, plucking, bone drops, stick drops, the bonus chest and, on 26.x, the recipes for copper tools can each be switched off, and you can change the drop chances, the number of bones, how fast feathers grow back and the dropped items.
 - **🤝 Plays nicely:** recipes accept other mods' bones, sticks, feathers, copper and gold through the common tags, and the new tools are in the vanilla tool tags.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and on 26.1 to 26.4.1 (Forge from 26.1.1 on, and not on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
@@ -81,7 +81,7 @@ For comparison: wooden tools have 59 uses and mining speed 2, stone 131 and 4, i
 > [!TIP]
 > Iron ore needs a reinforced bone tool, or a copper (26.x), iron or better one, and so do the raw iron blocks in iron ore veins. Stone, gold and bone tools break them without dropping anything. Gold ore still needs an iron pickaxe, so plating comes after your first iron, which is why plated tools outlast iron ones.
 
-**Copper tools (26.x):** Minecraft 26.x has copper tools of its own, and with this mod a copper pickaxe mines iron ore as well. They're about as good as reinforced ones (190 uses, mining speed 5), so either one gets you to iron. Reinforcing takes a little less copper there, because one recipe makes two Reinforcement Upgrades, and it has one thing copper tools don't: the upgrade keeps the enchantments of your bone tool, and plating keeps them again.
+**Copper tools (26.x):** Minecraft 26.x has copper tools of its own, and with this mod a copper pickaxe mines iron ore as well. They're about as good as reinforced ones (190 uses, mining speed 5), so either one gets you to iron. Reinforcing takes a little less copper there, because one recipe makes two Reinforcement Upgrades, and it has one thing copper tools don't: the upgrade keeps the enchantments of your bone tool, and plating keeps them again. Want reinforcing to be the way to iron? Set `craftableCopperTools` to `false` and copper tools can't be crafted any more. The ones you find in chests still work.
 
 **Spears (26.x):** every tier has a spear as well. They swing and charge like the vanilla wooden, copper and iron spear, and last as long as the other tools of their tier.
 
@@ -172,6 +172,8 @@ requireAxeForLogs = true
 showLogHint = true
 # Iron ore (the block tag #primitivestart:needs_copper_tool) can only be harvested with a reinforced bone tool, a copper tool or better. Turn this off to let stone tools mine it again. A change counts after a restart of the game or server.
 requireCopperForIron = true
+# Only on 26.x: Minecraft's own copper tools can be crafted. Turn this off if you want to need reinforced bone tools: copper tools you find still work. A change counts after a restart of the game or server.
+craftableCopperTools = true
 # The first time a player hits iron ore with a pickaxe that can't mine it, tell them on the action bar which ones can.
 showIronHint = true
 # The first time a player hits copper ore with a pickaxe that can't mine it, tell them on the action bar that it needs a stone one.
@@ -207,6 +209,7 @@ primitiveBonusChest = true
 | `requireAxeForLogs` | `true` | Logs only drop when broken with an axe. Turn it off to punch trees again. |
 | `showLogHint` | `true` | The first time a player hits a log without an axe, the action bar tells them logs need one (and, if leaves drop sticks, to try those). Each player sees it once per world; `/tag <player> remove primitivestart.log_hint_seen` shows it again. |
 | `requireCopperForIron` | `true` | Iron ore only drops for a reinforced bone tool, a copper one (26.x), iron or better. Turn it off to let stone tools mine it again. A change counts after a restart of the game or server. |
+| `craftableCopperTools` (26.x) | `true` | Minecraft's own copper sword, pickaxe, axe, shovel, hoe and spear can be crafted. Turn it off if you want to need reinforced bone tools instead. Copper tools you find still work, and copper armor isn't affected. A change counts after a restart of the game or server. |
 | `showIronHint` | `true` | The first time a player hits iron ore with a pickaxe that can't mine it, the action bar tells them which ones can. Each player sees it once per world; `/tag <player> remove primitivestart.iron_hint_seen` shows it again. |
 | `showCopperHint` | `true` | The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world; `/tag <player> remove primitivestart.copper_hint_seen` shows it again. |
 | `enablePlucking` | `true` | Shears pluck a feather from a chicken, or a [bird from another mod](#compatibility), without hurting it. Baby birds can't be plucked. |
@@ -237,6 +240,7 @@ primitiveBonusChest = true
   - On 1.20.1 and 1.21.1: the moa of The Aether, the turkey of Autumnity, the duck of Environmental, and the cassowary and turkey of [Let's Do] WilderNature.
   - On 1.20.1: the emu of Alex's Mobs, and the flamingo, pelican and penguin of [Let's Do] WilderNature.
 - **Modded ores:** add a block to `#primitivestart:needs_copper_tool` to make it need a reinforced bone tool (or iron and up). By default it holds iron ore, deepslate iron ore, raw iron blocks (they generate in iron ore veins) and other mods' iron ores from `#c:ores/iron`. While `requireCopperForIron` is off, the tag is empty, also for blocks you added.
+- **Copper pickaxes of other mods:** on 1.20.1 and 1.21.1, the copper pickaxe that Vanilla Backport and Copper Age Backport add mines iron ore, like Minecraft's own on 26.x. Add others that are only as good as stone to the item tag `#primitivestart:copper_pickaxes` to let them mine it too.
 - **Harder blocks:** plated tools can't mine what other mods keep from iron tools, and reinforced ones can't mine what they keep from copper tools (iron ones on 1.21.1). They follow the vanilla block tags `#minecraft:incorrect_for_iron_tool` and `#minecraft:incorrect_for_copper_tool`.
 - **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals and birds), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
 - **Bonus chest:** its contents are the loot table `primitivestart:chests/bonus_chest`, so a datapack can change them. Vanilla's own table, `minecraft:chests/spawn_bonus_chest`, stays as it is and is used while `primitiveBonusChest` is off.
@@ -258,6 +262,9 @@ Not by default: logs only drop for an axe, and the bone axe is the first one you
 
 **Why does my stone pickaxe break iron ore without dropping anything?**<br>
 Iron needs copper first: use a reinforced bone pickaxe, or a copper one on 26.x. Set `requireCopperForIron` to `false` to let stone pickaxes mine iron again.
+
+**Can I make players use reinforced tools instead of copper ones?**<br>
+Yes, on 26.x: set `craftableCopperTools` to `false`, and Minecraft's copper tools can't be crafted any more.
 
 **Why won't my bone pickaxe mine copper ore?**<br>
 Bone tools mine like wooden ones. Use a stone pickaxe for copper, then reinforce your bone pickaxe for iron.
@@ -289,7 +296,7 @@ cd PrimitiveStart
 **Version-specific code:** where Minecraft changed an API the mod uses, a project has `src/before_<version>` and `src/from_<version>` folders next to `src/main`, and the build adds the ones that match the target. The boundaries are listed in `buildSrc/src/main/groovy/multiloader-common.gradle`:
 
 - `26.2`: `ItemPredicate` moved to another package, and the Fabric shears mixins handle the new sulfur cube.
-- `26.3`: axes, shovels and hoes became plain items, furnace fuel became an item component, loot tables use a single `condition`, NeoForge replaced its `furnace_fuels` data map with a `flammable` one, and the Forge workaround for Balm below.
+- `26.3`: recipes became a registry, axes, shovels and hoes became plain items, furnace fuel became an item component, loot tables use a single `condition`, NeoForge replaced its `furnace_fuels` data map with a `flammable` one, and the Forge workaround for Balm below.
 - `26.4`: dispenser behaviours became an item component.
 
 Advancements are written in the 26.1 format; the build renames `recipe` to `recipes` in their `recipe_unlocked` criteria for 26.3 and newer.
