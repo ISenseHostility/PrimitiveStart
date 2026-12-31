@@ -49,6 +49,7 @@
   "tag.item.primitivestart.feathers": "羽毛",
   "item.primitivestart.tooltip.can_mine_iron_ore": "可以开采铁矿石",
   "tag.item.primitivestart.gold_nuggets": "金粒",
+  "tag.item.primitivestart.copper_pickaxes": "铜镐",
   "message.primitivestart.log_hint": "原木需要用斧头采集。",
   "message.primitivestart.log_hint.sticks": "原木需要用斧头采集。试试破坏树叶来获取木棍。",
   "message.primitivestart.iron_hint": "%s需要用强化骨镐开采。",

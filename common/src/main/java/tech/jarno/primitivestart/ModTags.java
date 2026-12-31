@@ -32,6 +32,11 @@ public final class ModTags {
     public static final TagKey<Item> GOLD_INGOTS = TagKey.create(Registries.ITEM, PrimitiveStart.id("gold_ingots"));
     /** Items besides shears that pluck a feather from a chicken or another bird. */
     public static final TagKey<Item> FEATHER_PLUCKERS = TagKey.create(Registries.ITEM, PrimitiveStart.id("feather_plucker"));
+    /**
+     * Copper pickaxes of other mods that mine like stone ones. They can harvest {@link #NEEDS_COPPER_TOOL} all the same. By
+     * default the one that mods bring over from newer versions, which they all register as {@code minecraft:copper_pickaxe}.
+     */
+    public static final TagKey<Item> COPPER_PICKAXES = TagKey.create(Registries.ITEM, PrimitiveStart.id("copper_pickaxes"));
 
     private ModTags() {
     }

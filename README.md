@@ -85,6 +85,8 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
 - `#primitivestart:feather_plucker`: items that pluck a feather from a bird, on top of any shears.
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
+- `#primitivestart:copper_pickaxes` (items): pickaxes of other mods that are only as good as stone, but mine the blocks
+  above all the same. By default `minecraft:copper_pickaxe`, the one that Vanilla Backport and Copper Age Backport add.
 - Reinforced and plated tools can't mine anything in `#minecraft:incorrect_for_iron_tool`, where other mods put blocks
   that are too hard for iron tools.
 - Recipes use `#primitivestart:bones`, `sticks`, `feathers`, `copper_ingots`, `gold_ingots`, `raw_coppers`,

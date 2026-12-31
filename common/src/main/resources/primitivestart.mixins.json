@@ -9,6 +9,7 @@
     "BlockStateBaseMixin",
     "BonusChestFeatureMixin",
     "EnchantmentHelperMixin",
+    "ItemStackMixin",
     "LivingEntityMixin",
     "PluckableMobMixin",
     "ServerPlayerGameModeMixin",
