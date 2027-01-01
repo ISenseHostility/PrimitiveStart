@@ -60,7 +60,8 @@ Turning `requireCopperForIron` off lets stone tools mine iron ore again. It work
 get their tags from the server, so the server's value counts for everyone.
 
 Plucking a chicken or another bird doesn't hurt it, but the feathers take `featherRegrowSeconds` (300) to grow back, and the
-action bar says how long when you try too early. An animal can drop up
+action bar says how long when you try too early. A dispenser with shears plucks the birds in front of it by the same rules, when there is
+nothing else to shear (`ShearsDispenseItemBehaviorMixin`). An animal can drop up
 to `boneDropCount` (2) extra bones, each with a chance of `boneDropChance` (50) percent, and every level of Looting on the
 killer's weapon adds `boneDropLootingBonus` (1) more. With `boneDropsRequirePlayerKill` they only drop when a player killed
 the animal. Baby animals never drop them.
@@ -82,7 +83,9 @@ With `primitiveBonusChest` on, the bonus chest of a new world uses the loot tabl
   Friends&Foes, the cassowary and turkey of [Let's Do] WilderNature, the duck, ostrich and turkey of Naturalist, the duck
   of Promenade, and the ostrich and penguin of Wilder Wild.
   Others have to be added; any mob works.
-- `#primitivestart:feather_plucker`: items that pluck a feather from a bird, on top of any shears.
+- `#primitivestart:feather_plucker`: items that pluck a feather from a bird in a player's hand, on top of any shears.
+- The bone shears match every loot table that asks for `minecraft:shears`, also those of other mods
+  (`ItemPredicateMixin`).
 - `#primitivestart:needs_copper_tool`: blocks that need a reinforced (copper) tool or better to drop anything. By
   default iron ores, raw iron blocks (they generate in iron ore veins) and the loaders' shared iron ore tags.
 - `#primitivestart:copper_pickaxes` (items): pickaxes of other mods that are only as good as stone, but mine the blocks

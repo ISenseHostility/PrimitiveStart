@@ -9,10 +9,12 @@
     "BlockStateBaseMixin",
     "BonusChestFeatureMixin",
     "EnchantmentHelperMixin",
+    "ItemPredicateMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
     "PluckableMobMixin",
     "ServerPlayerGameModeMixin",
+    "ShearsDispenseItemBehaviorMixin",
     "TagLoaderMixin"
   ],
   "client": [
