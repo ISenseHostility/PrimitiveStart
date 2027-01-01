@@ -31,7 +31,7 @@ public class PrimitiveStartConfig {
 
     // Synced so the client only leaves the interaction to the server when plucking is on.
     @Synced
-    @Comment("Use shears on a chicken, or another bird in the entity type tag #primitivestart:pluckable, to pluck a feather from it.")
+    @Comment("Use shears on a chicken, or another bird in the entity type tag #primitivestart:pluckable, to pluck a feather from it. Dispensers with shears do it, too.")
     public boolean enablePlucking = true;
 
     @Comment("Item ID dropped when plucking a bird (e.g. 'minecraft:feather').")

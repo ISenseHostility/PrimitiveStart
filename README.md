@@ -36,7 +36,7 @@ It's a short detour at the start of every world, not a whole new tech tree. Once
 - **🟠 Copper reinforcement:** stone tools can't mine iron ore any more. Reinforce a bone tool with raw copper on a smithing table and it can. Copper ingots also make a smithing table.
 - **🟡 Gold plating:** plate a reinforced tool with gold for iron-level tools that last longer and enchant better than iron. One template recipe is enough for two tools, and a worn plated tool still smelts into a gold nugget.
 - **🛡️ Bone shield:** three bones and four planks make a shield before you have any iron. It blocks like the vanilla one, but wears out almost three times as fast (120 durability instead of 336) and can't have a banner.
-- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. Ducks, turkeys, ostriches and other birds from [popular animal mods](#compatibility) work too. It doesn't hurt the bird, and the feather grows back in five minutes. Try it too early and a message says how long it still takes.
+- **🪶 Feather plucking:** use shears on a chicken to pluck a feather. Ducks, turkeys, ostriches and other birds from [popular animal mods](#compatibility) work too. It doesn't hurt the bird, and the feather grows back in five minutes. Try it too early and a message says how long it still takes. A dispenser with shears plucks the birds in front of it, too.
 - **🏹 Bone arrows:** a bone, a stick and a feather make four arrows. They work in dispensers, and Power, Punch and Infinity bows treat them like normal arrows. Surround a copper nugget (raw copper on 1.20.1 and 1.21.1) with eight of them for eight reinforced arrows, and a gold nugget with eight of those for plated ones.
 - **🧭 Shows you the way:** an advancement tab walks you from your first stick to a plated tool, a short message tells you why nothing drops the first time you punch a log or hit iron or copper ore with the wrong pickaxe, and the reinforced and plated pickaxes say in their tooltip that they mine iron ore. The tutorial popups of a new installation point to leaves, sticks and improvised planks instead of telling you to punch a tree.
 - **📖 Recipe viewer pages:** look up sticks, bones, feathers, raw iron or logs in [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) or [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) and an info page explains how to get them.
@@ -178,7 +178,7 @@ craftableCopperTools = true
 showIronHint = true
 # The first time a player hits copper ore with a pickaxe that can't mine it, tell them on the action bar that it needs a stone one.
 showCopperHint = true
-# Use shears on a chicken, or another bird in the entity type tag #primitivestart:pluckable, to pluck a feather from it.
+# Use shears on a chicken, or another bird in the entity type tag #primitivestart:pluckable, to pluck a feather from it. Dispensers with shears do it, too.
 enablePlucking = true
 # Item ID dropped when plucking a bird (e.g. 'minecraft:feather').
 featherDropItem = "minecraft:feather"
@@ -212,7 +212,7 @@ primitiveBonusChest = true
 | `craftableCopperTools` (26.x) | `true` | Minecraft's own copper sword, pickaxe, axe, shovel, hoe and spear can be crafted. Turn it off if you want to need reinforced bone tools instead. Copper tools you find still work, and copper armor isn't affected. A change counts after a restart of the game or server. |
 | `showIronHint` | `true` | The first time a player hits iron ore with a pickaxe that can't mine it, the action bar tells them which ones can. Each player sees it once per world; `/tag <player> remove primitivestart.iron_hint_seen` shows it again. |
 | `showCopperHint` | `true` | The first time a player hits copper ore with a pickaxe that can't mine it, the action bar tells them it needs a stone one. Each player sees it once per world; `/tag <player> remove primitivestart.copper_hint_seen` shows it again. |
-| `enablePlucking` | `true` | Shears pluck a feather from a chicken, or a [bird from another mod](#compatibility), without hurting it. Baby birds can't be plucked. |
+| `enablePlucking` | `true` | Shears pluck a feather from a chicken, or a [bird from another mod](#compatibility), without hurting it. Baby birds can't be plucked. Counts for dispensers with shears, too. |
 | `featherDropItem` | `minecraft:feather` | The item a plucked bird drops. |
 | `featherRegrowSeconds` | `300` | How many seconds a plucked bird's feathers take to grow back. Until then it can't be plucked again, and the action bar says how long it still takes. |
 | `enableBoneDrops` | `true` | Animals can drop extra bones when they die. |
@@ -244,12 +244,13 @@ primitiveBonusChest = true
 - **Harder blocks:** plated tools can't mine what other mods keep from iron tools, and reinforced ones can't mine what they keep from copper tools (iron ones on 1.21.1). They follow the vanilla block tags `#minecraft:incorrect_for_iron_tool` and `#minecraft:incorrect_for_copper_tool`.
 - **Changing a tag:** use a datapack. Add entries with a file like `data/primitivestart/tags/block/needs_axe.json` (`tags/entity_type` for the animals and birds), or set `"replace": true` in it to start from an empty list. The config's on/off switches still apply on top.
 - **Bonus chest:** its contents are the loot table `primitivestart:chests/bonus_chest`, so a datapack can change them. Vanilla's own table, `minecraft:chests/spawn_bonus_chest`, stays as it is and is used while `primitiveBonusChest` is off.
-- **Feather pluckers:** any shears can pluck a bird. On 26.x, where shears also cut leads, they cut the lead of a leashed bird first. Add other items to `#primitivestart:feather_plucker` to let them pluck as well.
+- **Feather pluckers:** any shears can pluck a bird. On 26.x, where shears also cut leads, they cut the lead of a leashed bird first. Add other items to `#primitivestart:feather_plucker` to let them pluck as well (in a player's hand).
 - **Tool tags:** the new tools are in the vanilla `#minecraft:swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `spears` and `arrows` tags and the shared tool tags, so enchantments and other mods recognise them. The pickaxes are also in `#minecraft:cluster_max_harvestables`, so they get all four shards from an amethyst cluster, and the shot arrows are in the entity type tag `#minecraft:arrows`, so they break chorus flowers (and decorated pots, except on 1.20.1) and count for the Take Aim advancement. The bone shield is in the shared shield tag, `#c:tools/shield` (`#forge:tools/shields` and `#c:shields` on 1.20.1).
 - **Recipe viewers:** [JEI](https://www.curseforge.com/minecraft/mc-mods/jei), [REI](https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items) and [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) show an info page for sticks, bones and feathers, since those come from leaves and animals instead of a recipe, and for logs and iron, which need a certain tool. A page is only there while that drop or rule is turned on. EMI has no 26.x version yet, so there it's JEI and REI.
 - **Block info:** [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) shows the reinforced pickaxe (the copper one on 26.x) as the tool for iron ore.
 - **Creative menu:** besides its own tab, the mod's items are in the vanilla tabs, each right after the vanilla item it compares to. If a modpack removes that item from the tab, they go to the end of it.
-- **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers.
+- **Shears:** the bone shears work as real shears on every loader: sheep, mooshrooms, snow golems, pumpkins, beehives, tripwire, leaves and cobwebs, and in dispensers. Plants and leaves of other mods that only drop for Minecraft's own shears drop for them as well.
+- **Dispensers:** a dispenser with any shears plucks a bird in front of it, by the same rules as a player. It shears sheep and other animals first.
 - **Shield:** the bone shield works like the vanilla one on every loader: axes disable it, dispensers put it on, and it takes Unbreaking and Mending. It's repaired with bones.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/PrimitiveStart/issues).
@@ -297,7 +298,7 @@ cd PrimitiveStart
 
 - `26.2`: `ItemPredicate` moved to another package, and the Fabric shears mixins handle the new sulfur cube.
 - `26.3`: recipes became a registry, axes, shovels and hoes became plain items, furnace fuel became an item component, loot tables use a single `condition`, NeoForge replaced its `furnace_fuels` data map with a `flammable` one, and the Forge workaround for Balm below.
-- `26.4`: dispenser behaviours became an item component.
+- `26.4`: dispenser behaviours became an item component, and the one for shears works differently.
 
 Advancements are written in the 26.1 format; the build renames `recipe` to `recipes` in their `recipe_unlocked` criteria for 26.3 and newer.
 

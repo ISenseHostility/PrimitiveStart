@@ -30,6 +30,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
+import org.jetbrains.annotations.Nullable;
 import tech.jarno.primitivestart.compat.DispenseCompat;
 import tech.jarno.primitivestart.entity.PluckableMob;
 
@@ -214,16 +216,41 @@ public final class ModEvents {
             return InteractionResult.CONSUME;
         }
 
-        ((PluckableMob) bird).primitivestart$setPluckedAt(serverLevel.getGameTime());
-        Item featherItem = configItem("featherDropItem", PrimitiveStart.config().featherDropItem);
-        if (featherItem != Items.AIR) {
-            bird.spawnAtLocation(serverLevel, new ItemStack(featherItem));
-        }
-        level.playSound(null, bird, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
-        // Like shearing a sheep, so sculk sensors pick it up
-        bird.gameEvent(GameEvent.SHEAR, player);
+        pluck(bird, serverLevel, player, SoundSource.PLAYERS);
         stack.hurtAndBreak(1, player, hand);
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    /**
+     * A dispenser with shears plucks the first bird in front of it whose feathers have grown back, by the same rules as a
+     * player. Called from {@code ShearsDispenseItemBehaviorMixin} when there was nothing else to shear.
+     *
+     * @return whether a bird was plucked
+     */
+    public static boolean pluckFromDispenser(ServerLevel level, BlockPos pos) {
+        if (!PrimitiveStart.config().enablePlucking) {
+            return false;
+        }
+
+        for (Mob bird : level.getEntitiesOfClass(Mob.class, new AABB(pos))) {
+            if (isPluckable(bird) && bird.isAlive() && !bird.isBaby() && ticksUntilRegrown(bird, level) == 0) {
+                pluck(bird, level, null, SoundSource.BLOCKS);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** @param player the one who plucks the bird, or null for a dispenser */
+    private static void pluck(Mob bird, ServerLevel level, @Nullable Player player, SoundSource soundSource) {
+        ((PluckableMob) bird).primitivestart$setPluckedAt(level.getGameTime());
+        Item featherItem = configItem("featherDropItem", PrimitiveStart.config().featherDropItem);
+        if (featherItem != Items.AIR) {
+            bird.spawnAtLocation(level, new ItemStack(featherItem));
+        }
+        level.playSound(null, bird, SoundEvents.SHEEP_SHEAR, soundSource, 1.0F, 1.0F);
+        // Like shearing a sheep, so sculk sensors pick it up
+        bird.gameEvent(GameEvent.SHEAR, player);
     }
 
     /** How long a bird's feathers still need to grow back, or 0 when it can be plucked. */
