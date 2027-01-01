@@ -7,7 +7,6 @@
   "mixins": [
     "BowItemMixin",
     "DiggingEnchantmentMixin",
-    "ItemPredicateMixin",
     "PlayerInteractOnMixin",
     "PlayerShieldMixin",
     "ShearsBlockCheckMixin",
